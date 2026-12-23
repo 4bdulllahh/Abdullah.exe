@@ -1,20 +1,20 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { mailLink, sendMessage } from './contact';
 
-const url = 'https://formsubmit.co/me@example.com';
+const url = 'https://api.web3forms.com/submit';
 const reply = (body: string) => vi.fn(() => Promise.resolve(new Response(body)));
 
 vi.spyOn(console, 'error').mockImplementation(() => {});
 afterEach(() => vi.unstubAllGlobals());
 
-test('sends to the ajax address and reports success', async () => {
-  const fetch = reply('{"success":"true"}');
+test('sends the form and reports success', async () => {
+  const fetch = reply('{"success":true}');
   vi.stubGlobal('fetch', fetch);
   expect(await sendMessage(url, new FormData())).toBe('sent');
-  expect(fetch).toHaveBeenCalledWith('https://formsubmit.co/ajax/me@example.com', expect.anything());
+  expect(fetch).toHaveBeenCalledWith(url, expect.anything());
 });
 
-test.each(['{"success":"false"}', '{}', 'null', '<html>'])('does not claim success for %s', async (body) => {
+test.each(['{"success":false}', '{}', 'null', '<html>'])('does not claim success for %s', async (body) => {
   vi.stubGlobal('fetch', reply(body));
   expect(await sendMessage(url, new FormData())).toBe('failed');
 });

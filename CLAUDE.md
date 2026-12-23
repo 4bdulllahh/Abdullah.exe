@@ -13,7 +13,7 @@ https://github.com/4bdulllahh/coding-preferences.** Those are my rules for all p
 | Choice    | This project                                                                 |
 | --------- | ---------------------------------------------------------------------------- |
 | Stack     | Vite, TypeScript, Tailwind 4, three.js for 3D. Real HTML pages, no framework |
-| Data      | None. The contact form goes to FormSubmit, then my inbox                     |
+| Data      | None. The contact form goes to Web3Forms, then my inbox                      |
 | Languages | English only                                                                 |
 | Themes    | Light (cream) by default, plus dark with neon blocks, with a switch          |
 | Design    | Keep the brutalist look: hard shadows, thick black borders, neon blocks      |

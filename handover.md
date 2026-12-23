@@ -40,7 +40,7 @@ carry on with the next milestone. The plan below is approved, including pushing 
 
 ## Current state
 
-- **Next:** nothing planned. The site is version 2.0.0. The user still has to test on real phones and Safari,
+- **Next:** nothing planned. The site is version 2.0.1. The user still has to test on real phones and Safari,
   and may send a new CV: replace `public/Assets/Resume/Abdullah_Kamran_CV.pdf` and keep its name.
 - **Main address:** `https://www.abdullahexe.online`. The one without `www` redirects to it.
 - **Head tags** (icons and share image) are in `src/partials/head.html`. `public/share.jpg` is a 1200 by 630
@@ -54,7 +54,6 @@ carry on with the next milestone. The plan below is approved, including pushing 
 - **Where things are:** `src/lib/letters.ts` (letter physics, tested), `src/three/headline.ts` (3D scene, loaded
   only on the main page), `src/lib/render-projects.ts` (project cards), block and theme styles at the top of `src/style.css`.
 - The 3D font is `src/assets/space-grotesk-bold.json` (A to Z, 0 to 9 and `.-&?!/_`). Reuse it for signs in the game.
-- **Contact form:** FormSubmit works (the user got the test message on 2026-12-23) but it is slow and often times
-  out: that message took 27 minutes. A failed send offers a button that opens the visitor's own email app. Moving to
-  Web3Forms is still a good idea and needs an access key from the user: post to `https://api.web3forms.com/submit`
-  with `access_key` and `botcheck`, update the CSP in `vercel.json`, then ask before sending one real test.
+- **Contact form:** Web3Forms (since 2.0.1, FormSubmit was too slow). The access key in `index.html` is public by
+  design. A failed send offers a button that opens the visitor's own email app. Ask before sending real tests.
+- **CV:** `public/Assets/Resume/Abdullah_Kamran_CV.pdf` is a copy of the Full Stack CV in the user's own CV folder.

@@ -71,7 +71,7 @@ All 28 projects are at [abdullahexe.online/work.html](https://www.abdullahexe.on
 
 [![CI](https://github.com/4bdulllahh/Abdullah.exe/actions/workflows/ci.yml/badge.svg)](https://github.com/4bdulllahh/Abdullah.exe/actions/workflows/ci.yml)
 
-This is the source for my portfolio, version 2.0.0, live at [abdullahexe.online](https://www.abdullahexe.online). It is a neo-brutalist site made with TypeScript, Vite, Tailwind CSS and Three.js, with no framework. See [what is new in 2.0.0](docs/releases/v2.0.0.md).
+This is the source for my portfolio, version 2.0.1, live at [abdullahexe.online](https://www.abdullahexe.online). It is a neo-brutalist site made with TypeScript, Vite, Tailwind CSS and Three.js, with no framework. See [what is new in 2.0.0](docs/releases/v2.0.0.md).
 
 - **A 3D headline** you can smash, drag and throw, with its own small physics engine.
 - **A hidden driving game** where every project is a building. I won't say how to get in.

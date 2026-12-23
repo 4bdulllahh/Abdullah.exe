@@ -56,7 +56,7 @@ Self-taught software engineer and Full Stack Developer based in the United Arab 
 - **Stack:** Twine core logic, custom engine HTML5 structure, semantic styling, and Adobe layout assets.
 
 ### 8. Trivia App (API-Driven Productivity Prototype)
-- **Code Repository:** https://github.com/CodeLab-II/skills-portfolio-4bdulllahh.git
+- **Code Repository:** Private university repository
 - **Description:** An interactive quiz application making automated third-party API queries to serve randomized trivia modules separated across complex operational difficulties.
 - **Stack:** Android Studio interface, Gradle builds, Kotlin routines, and asynchronous API integrations.
 

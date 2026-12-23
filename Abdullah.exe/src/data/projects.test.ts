@@ -10,7 +10,7 @@ test('the main page has exactly six projects', () => {
 
 test.each(PROJECTS)('$name is complete', (project) => {
   expect(PROJECTS.filter((p) => p.name === project.name)).toHaveLength(1);
-  expect(project.kinds.length && project.stack.length && project.links.length).toBeTruthy();
+  expect(project.kinds.length && project.stack.length && (project.links.length || project.note)).toBeTruthy();
   for (const { url } of project.links) expect(url).toMatch(/^https:\/\//);
   if (project.image) {
     expect(existsSync(resolve(import.meta.dirname, '../../public/Assets/images', project.image))).toBe(true);

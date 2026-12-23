@@ -406,10 +406,10 @@ export const PROJECTS: Project[] = [
     problem:
       'A template portfolio says nothing about how you build. I wanted the site itself to be the first project a visitor judges.',
     built:
-      'A neo-brutalist portfolio designed and coded by hand: a loading screen, page transitions, a draggable certificate rail that loops forever and filterable project cards. It respects reduced-motion settings, and a sitemap and an llms.txt keep it readable to search engines and AI.',
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind', 'SEO', 'Vercel'],
+      'A neo-brutalist 3D portfolio designed and coded by hand. You can smash the headline or throw its letters, wipe the page from light to dark, play notes on the skill keys and find a driving game hidden somewhere on the site. It works with a keyboard and a screen reader, and stays calm for people who prefer less motion.',
+    stack: ['TypeScript', 'Vite', 'Tailwind', 'Three.js', 'HTML5', 'CSS3', 'Vitest', 'SEO', 'Vercel'],
     links: [
-      { label: 'OPEN PROJECT', url: 'https://abdullahexe.online' },
+      { label: 'OPEN PROJECT', url: 'https://www.abdullahexe.online' },
       { label: 'VIEW CODE', url: 'https://github.com/4bdulllahh/Abdullah.exe' },
     ],
   },
@@ -480,7 +480,8 @@ export const PROJECTS: Project[] = [
     built:
       'A Kotlin app that pulls random trivia questions from a live REST API with selectable difficulty levels, handling loading states, errors and configuration changes properly.',
     stack: ['Kotlin', 'Android Studio', 'REST API', 'JSON', 'Gradle'],
-    links: [{ label: 'VIEW CODE', url: 'https://github.com/CodeLab-II/skills-portfolio-4bdulllahh' }],
+    note: 'The code is in a private university repository.',
+    links: [],
   },
   {
     name: 'Dragons & Knights',

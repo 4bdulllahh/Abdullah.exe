@@ -7,7 +7,7 @@ const MESSAGES: Record<SendResult, string> = {
   unknown: 'I could not confirm that your message arrived. To be safe, send it from your own email too.',
 };
 
-/** Without JavaScript the form still posts straight to FormSubmit. */
+/** Without JavaScript the form still posts straight to Web3Forms. */
 export function initContactForm() {
   const form = document.querySelector<HTMLFormElement>('#contact-form');
   const status = document.querySelector('#contact-status');

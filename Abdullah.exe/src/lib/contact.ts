@@ -2,17 +2,16 @@ const TIMEOUT_MS = 15_000;
 
 export type SendResult = 'sent' | 'failed' | 'unknown';
 
-/** Sends the form to FormSubmit. "unknown" means no answer came in time, so it may have arrived. */
+/** Sends the form to Web3Forms. "unknown" means no answer came in time, so it may have arrived. */
 export async function sendMessage(action: string, body: FormData): Promise<SendResult> {
   try {
-    const res = await fetch(action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+    const res = await fetch(action, {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     const data: unknown = await res.json();
-    // FormSubmit answers 200 with success "false" when it did not deliver.
     if (data && typeof data === 'object' && 'success' in data && String(data.success) === 'true') {
       return 'sent';
     }
