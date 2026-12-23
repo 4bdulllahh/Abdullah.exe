@@ -1,483 +1,437 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Logs | Abdullah Kamran</title>
 
-    <meta name="description" content="Work history, education and university achievements. Where I have worked, what I did there, and what I earned along the way.">
-    <meta name="keywords" content="Abdullah Kamran experience, developer CV, Bath Spa University computer science">
-    <link rel="canonical" href="https://abdullahexe.online/logs.html">
+    <meta
+      name="description"
+      content="Work history, education and university achievements. Where I have worked, what I did there, and what I earned along the way."
+    />
+    <meta
+      name="keywords"
+      content="Abdullah Kamran experience, developer CV, Bath Spa University computer science"
+    />
+    <link rel="canonical" href="https://abdullahexe.online/logs.html" />
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Logs | Abdullah Kamran">
-    <meta property="og:description" content="Work history, education and university achievements. Where I have worked, what I did there, and what I earned along the way.">
-    <meta property="og:url" content="https://abdullahexe.online/logs.html">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Logs | Abdullah Kamran" />
+    <meta
+      property="og:description"
+      content="Work history, education and university achievements. Where I have worked, what I did there, and what I earned along the way."
+    />
+    <meta property="og:url" content="https://abdullahexe.online/logs.html" />
 
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#121212" />
+    <link rel="icon" href="/Assets/images/title_icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script src="/boot.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/tailwind-config.js"></script>
+  <body class="font-display text-neo-black antialiased selection:bg-neo-black selection:text-neo-yellow">
+    <!-- include nav -->
 
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <header class="mx-auto max-w-7xl px-4 pt-36 pb-16">
+      <div class="mb-6 inline-block rotate-[-2deg] border-2 border-black bg-neo-white px-4 py-1 shadow-hard">
+        <span class="mr-2 bg-black px-2 font-mono font-bold text-neo-green">&#9679;</span>
+        <span class="font-mono font-bold">FILE: LOGS.TXT</span>
+      </div>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link type="logo" rel="icon" href="Assets/images/title_icon.png">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+      <h1
+        class="mb-8 text-[15vw] leading-[0.82] font-black tracking-tighter uppercase md:text-[length:min(11vw,13.2rem)]"
+      >
+        EXPERIENCE<br /><span class="text-white" style="-webkit-text-stroke: 3px black">&amp; LOGS</span>
+      </h1>
 
-    <link rel="stylesheet" href="css/style.css">
-
-    <script>
-        // Only arm the transition curtain when JS is running, so a visitor with
-        // scripts disabled never meets a black screen they cannot dismiss.
-        document.documentElement.classList.add('transition-page');
-    </script>
-</head>
-
-<body class="text-neo-black font-display antialiased selection:bg-neo-black selection:text-neo-yellow">
-
-    <!-- ============ PAGE TRANSITION CURTAIN ============ -->
-    <div id="page-transition" aria-hidden="true">
-        <span
-            class="relative z-10 whitespace-nowrap text-[12vw] md:text-[7vw] leading-none font-black uppercase tracking-tighter text-white">
-            Abdullah<span class="text-neo-green">.exe</span>
-        </span>
-    </div>
-
-    <div id="cursor" class="w-6 h-6 bg-white rounded-full border-2 border-black hidden lg:block"></div>
-
-    <div class="fixed top-0 left-0 h-2 bg-neo-green z-[60] border-b-2 border-black" id="progressBar" style="width: 0%">
-    </div>
-
-    <nav class="fixed top-0 w-full z-50 px-4 py-4 pointer-events-none">
-        <div class="max-w-7xl mx-auto pointer-events-auto">
-            <div class="flex justify-between items-center">
-                <a href="index.html"
-                    class="bg-neo-white border-2 border-black px-4 py-1 text-2xl font-black shadow-hard hover:bg-neo-yellow transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none cursor-hover">
-                    Abdullah.exe
-                </a>
-
-                <div class="hidden lg:flex gap-4 bg-white border-2 border-black p-2 shadow-hard">
-                    <a href="about.html"
-                        class="px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover">/ABOUT</a>
-                    <a href="skills.html"
-                        class="px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover">/SKILLS</a>
-                    <a href="logs.html"
-                        class="px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover bg-neo-black text-white">/LOGS</a>
-                    <a href="work.html"
-                        class="px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover">/WORKS</a>
-                    <a href="index.html#contact"
-                        class="px-3 py-1 font-mono font-bold text-sm bg-neo-yellow border border-black hover:bg-neo-pink transition-colors cursor-hover">/CONTACT
-                        ME</a>
-                </div>
-
-                <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
-                    aria-label="Toggle navigation menu"
-                    class="lg:hidden w-12 h-12 bg-neo-yellow border-2 border-black shadow-hard flex items-center justify-center active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-hover">
-                    <i class="ri-menu-line text-2xl"></i>
-                </button>
-            </div>
-
-            <div id="mobile-menu" class="lg:hidden mt-3">
-                <div class="bg-white border-2 border-black shadow-hard flex flex-col divide-y-2 divide-black">
-                    <a href="about.html"
-                        class="px-4 py-3 font-mono font-bold hover:bg-black hover:text-white transition-colors">/ABOUT</a>
-                    <a href="skills.html"
-                        class="px-4 py-3 font-mono font-bold hover:bg-black hover:text-white transition-colors">/SKILLS</a>
-                    <a href="logs.html"
-                        class="px-4 py-3 font-mono font-bold hover:bg-black hover:text-white transition-colors bg-neo-black text-white">/LOGS</a>
-                    <a href="work.html"
-                        class="px-4 py-3 font-mono font-bold hover:bg-black hover:text-white transition-colors">/WORKS</a>
-                    <a href="index.html#contact"
-                        class="px-4 py-3 font-mono font-bold bg-neo-yellow hover:bg-neo-pink transition-colors">/CONTACT
-                        ME</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <header class="pt-36 pb-16 px-4 max-w-7xl mx-auto">
-        <div class="inline-block bg-neo-white border-2 border-black px-4 py-1 mb-6 shadow-hard rotate-[-2deg]">
-            <span class="font-mono font-bold text-neo-green bg-black px-2 mr-2">&#9679;</span>
-            <span class="font-mono font-bold">FILE: LOGS.TXT</span>
-        </div>
-
-        <h1 class="text-[15vw] md:text-[length:min(11vw,13.2rem)] leading-[0.82] font-black uppercase tracking-tighter mb-8">
-            EXPERIENCE<br><span class="text-white" style="-webkit-text-stroke: 3px black;">&amp; LOGS</span>
-        </h1>
-
-        <p class="font-mono text-lg md:text-xl max-w-3xl bg-neo-yellow border-2 border-black p-5 shadow-hard rotate-1">
-            Where I've worked, what I actually did there, and what university has added on top. Listed in the order it happened, not the order that flatters me most.
-        </p>
+      <p
+        class="max-w-3xl rotate-1 border-2 border-black bg-neo-yellow p-5 font-mono text-lg shadow-hard md:text-xl"
+      >
+        Where I've worked, what I actually did there, and what university has added on top. Listed in the
+        order it happened, not the order that flatters me most.
+      </p>
     </header>
 
     <!-- ============ WORK ============ -->
-    <section class="py-16 px-4 max-w-7xl mx-auto">
-        <h2 class="text-4xl md:text-6xl font-black uppercase mb-14 tracking-tighter">
-            Work<wbr><span class="text-neo-red">_History</span>
-        </h2>
+    <section class="mx-auto max-w-7xl px-4 py-16">
+      <h2 class="mb-14 text-4xl font-black tracking-tighter uppercase md:text-6xl">
+        Work<wbr /><span class="text-neo-red">_History</span>
+      </h2>
 
-        <div class="relative border-l-4 border-black ml-4 md:ml-10 space-y-12">
-
-            <!-- TODO(abdullah): drop your real numbers into the OUTCOMES lists below
+      <div class="relative ml-4 space-y-12 border-l-4 border-black md:ml-10">
+        <!-- TODO(abdullah): drop your real numbers into the OUTCOMES lists below
                  (sites shipped, deal sizes, revenue, client count) and delete this comment. -->
 
-            <div class="reveal relative pl-8 md:pl-16">
-                <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-yellow border-4 border-black"></div>
-                <div class="bg-white border-4 border-black p-6 md:p-8 shadow-hard hover:shadow-hard-xl transition-all">
-                    <div
-                        class="flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-dashed border-gray-300 pb-4 mb-5 gap-3">
-                        <h3 class="text-2xl md:text-3xl font-black uppercase">Sales Manager</h3>
-                        <span class="font-mono font-bold bg-neo-black text-white px-2 py-1 shrink-0">JUN 2022 &mdash;
-                            PRESENT</span>
-                    </div>
-                    <p class="font-mono text-xl mb-5 text-neo-pink font-bold">@ Uniformers</p>
-
-                    <p class="font-mono text-gray-700 mb-5 leading-relaxed">
-                        Started as a regular sales guy with amateur tech experience and a drive to close deals. Ended up
-                        as the person who rebuilt how the company presents itself online, because I kept running into
-                        the same wall: a good pitch undone by a bad website.
-                    </p>
-
-                    <h4 class="font-mono font-bold text-xs uppercase tracking-widest text-gray-500 mb-2">What I did</h4>
-                    <ul class="list-disc list-inside font-mono text-gray-700 space-y-1 mb-5">
-                        <li>Owned the full sales cycle &mdash; prospecting, pitching, negotiating and closing B2B
-                            uniform contracts.</li>
-                        <li>Taught myself HTML, CSS and JavaScript on the job to solve real business problems rather
-                            than just talk about them.</li>
-                        <li>Designed and built the <a href="https://github.com/4bdulllahh/Uniformers" target="_blank"
-                                rel="noopener"
-                                class="hl-link cursor-hover">company website</a>, so
-                            prospects arrived already convinced.</li>
-                        <li>Built <a href="https://github.com/4bdulllahh/LeadPulse" target="_blank"
-                                rel="noopener"
-                                class="hl-link cursor-hover">LeadsVeri (now LeadPulse)</a>, a Python desktop app that
-                            verifies stale lead lists automatically instead of by hand.</li>
-                        <li>Built <a href="https://github.com/4bdulllahh/HomingPigeon" target="_blank" rel="noopener"
-                                class="hl-link cursor-hover">HomingPigeon</a> to make
-                            our outreach deliverable and compliant rather than a spam-folder lottery.</li>
-                    </ul>
-
-                    <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
-                        <span class="bg-neo-black text-white px-2 py-1">B2B Sales</span>
-                        <span class="bg-neo-black text-white px-2 py-1">HTML/CSS/JS</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Python</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Automation</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Client Relations</span>
-                    </div>
-                </div>
+        <div class="reveal relative pl-8 md:pl-16">
+          <div class="absolute top-2 -left-[14px] h-6 w-6 border-4 border-black bg-neo-yellow"></div>
+          <div
+            class="border-4 border-black bg-white p-6 shadow-hard transition-all hover:shadow-hard-xl md:p-8"
+          >
+            <div
+              class="mb-5 flex flex-col items-start justify-between gap-3 border-b-2 border-dashed border-gray-300 pb-4 md:flex-row md:items-center"
+            >
+              <h3 class="text-2xl font-black uppercase md:text-3xl">Sales Manager</h3>
+              <span class="shrink-0 bg-neo-black px-2 py-1 font-mono font-bold text-white"
+                >JUN 2022 &mdash; PRESENT</span
+              >
             </div>
+            <p class="mb-5 font-mono text-xl font-bold text-neo-pink">@ Uniformers</p>
 
-            <div class="reveal relative pl-8 md:pl-16">
-                <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-red border-4 border-black"></div>
-                <div class="bg-white border-4 border-black p-6 md:p-8 shadow-hard hover:shadow-hard-xl transition-all">
-                    <div
-                        class="flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-dashed border-gray-300 pb-4 mb-5 gap-3">
-                        <h3 class="text-2xl md:text-3xl font-black uppercase">Web Developer</h3>
-                        <span class="font-mono font-bold bg-neo-black text-white px-2 py-1 shrink-0">JUN 2023 &mdash;
-                            PRESENT</span>
-                    </div>
-                    <p class="font-mono text-xl mb-5 text-neo-red font-bold">@ Freelance</p>
+            <p class="mb-5 font-mono leading-relaxed text-gray-700">
+              Started as a regular sales guy with amateur tech experience and a drive to close deals. Ended up
+              as the person who rebuilt how the company presents itself online, because I kept running into
+              the same wall: a good pitch undone by a bad website.
+            </p>
 
-                    <p class="font-mono text-gray-700 mb-5 leading-relaxed">
-                        My first year of university, spent learning the "why" behind web design and building real sites
-                        for small businesses who had never had one. Sourcing my own leads taught me as much as the
-                        coding did.
-                    </p>
+            <h4 class="mb-2 font-mono text-xs font-bold tracking-widest text-gray-500 uppercase">
+              What I did
+            </h4>
+            <ul class="mb-5 list-inside list-disc space-y-1 font-mono text-gray-700">
+              <li>
+                Owned the full sales cycle &mdash; prospecting, pitching, negotiating and closing B2B uniform
+                contracts.
+              </li>
+              <li>
+                Taught myself HTML, CSS and JavaScript on the job to solve real business problems rather than
+                just talk about them.
+              </li>
+              <li>
+                Designed and built the
+                <a
+                  href="https://github.com/4bdulllahh/Uniformers"
+                  target="_blank"
+                  rel="noopener"
+                  class="hl-link cursor-hover"
+                  >company website</a
+                >, so prospects arrived already convinced.
+              </li>
+              <li>
+                Built
+                <a
+                  href="https://github.com/4bdulllahh/LeadPulse"
+                  target="_blank"
+                  rel="noopener"
+                  class="hl-link cursor-hover"
+                  >LeadsVeri (now LeadPulse)</a
+                >, a Python desktop app that verifies stale lead lists automatically instead of by hand.
+              </li>
+              <li>
+                Built
+                <a
+                  href="https://github.com/4bdulllahh/HomingPigeon"
+                  target="_blank"
+                  rel="noopener"
+                  class="hl-link cursor-hover"
+                  >HomingPigeon</a
+                >
+                to make our outreach deliverable and compliant rather than a spam-folder lottery.
+              </li>
+            </ul>
 
-                    <h4 class="font-mono font-bold text-xs uppercase tracking-widest text-gray-500 mb-2">What I did</h4>
-                    <ul class="list-disc list-inside font-mono text-gray-700 space-y-1 mb-5">
-                        <li>Hunted my own leads and turned vague client ideas into working, launched websites.</li>
-                        <li>Shipped <a href="https://github.com/4bdulllahh/Al-Habibi-Bakery.github.io" target="_blank"
-                                rel="noopener"
-                                class="hl-link cursor-hover">Al Habibi Bakery</a>, a
-                            local business site that became the start of my lead generation.</li>
-                        <li>Handled everything solo &mdash; copy, design, build, domain, deploy and the follow-up
-                            support calls.</li>
-                        <li>Learned to scope and quote honestly, and to say no to work that wasn't going to land well.
-                        </li>
-                    </ul>
-
-                    <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
-                        <span class="bg-neo-black text-white px-2 py-1">HTML5</span>
-                        <span class="bg-neo-black text-white px-2 py-1">CSS3</span>
-                        <span class="bg-neo-black text-white px-2 py-1">JavaScript</span>
-                        <span class="bg-neo-black text-white px-2 py-1">UI/UX</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Lead Generation</span>
-                    </div>
-                </div>
+            <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+              <span class="bg-neo-black px-2 py-1 text-white">B2B Sales</span>
+              <span class="bg-neo-black px-2 py-1 text-white">HTML/CSS/JS</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Python</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Automation</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Client Relations</span>
             </div>
-
-            <div class="reveal relative pl-8 md:pl-16">
-                <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-green border-4 border-black"></div>
-                <div class="bg-white border-4 border-black p-6 md:p-8 shadow-hard hover:shadow-hard-xl transition-all">
-                    <div
-                        class="flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-dashed border-gray-300 pb-4 mb-5 gap-3">
-                        <h3 class="text-2xl md:text-3xl font-black uppercase">Full Stack Developer</h3>
-                        <span class="font-mono font-bold bg-neo-black text-white px-2 py-1 shrink-0">DEC 2025 &mdash;
-                            PRESENT</span>
-                    </div>
-                    <p class="font-mono text-xl mb-5 text-neo-green font-bold">@ Self-Employed</p>
-
-                    <p class="font-mono text-gray-700 mb-5 leading-relaxed">
-                        Taking full ownership of projects end to end &mdash; designing the look, building the backend,
-                        shipping it, then keeping it alive. Balancing code, deadlines and client feedback without anyone
-                        above me to catch the dropped balls.
-                    </p>
-
-                    <h4 class="font-mono font-bold text-xs uppercase tracking-widest text-gray-500 mb-2">What I did</h4>
-                    <ul class="list-disc list-inside font-mono text-gray-700 space-y-1 mb-5">
-                        <li>Built <a href="work.html"
-                                class="hl-link cursor-hover">Dekor</a>, a Swedish
-                            furniture storefront with a product database and a working payment wall.</li>
-                        <li>Built <a href="work.html"
-                                class="hl-link cursor-hover">Prime Real Estate</a>,
-                            a property marketing site with 3D visuals and a listings database.</li>
-                        <li>Built <a href="work.html" class="hl-link cursor-hover">Hannah
-                                Morgan Homes</a> in Vue 3 with a CRM and an analytics dashboard behind it.</li>
-                        <li>Work directly with clients from first brief to launch, translating what they asked for into
-                            what they actually needed.</li>
-                        <li>Handle deployment, domains, performance and the maintenance nobody budgets for.</li>
-                    </ul>
-
-                    <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
-                        <span class="bg-neo-black text-white px-2 py-1">Vue 3</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Node.js</span>
-                        <span class="bg-neo-black text-white px-2 py-1">MongoDB</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Tailwind</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Three.js</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Vercel</span>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+
+        <div class="reveal relative pl-8 md:pl-16">
+          <div class="absolute top-2 -left-[14px] h-6 w-6 border-4 border-black bg-neo-red"></div>
+          <div
+            class="border-4 border-black bg-white p-6 shadow-hard transition-all hover:shadow-hard-xl md:p-8"
+          >
+            <div
+              class="mb-5 flex flex-col items-start justify-between gap-3 border-b-2 border-dashed border-gray-300 pb-4 md:flex-row md:items-center"
+            >
+              <h3 class="text-2xl font-black uppercase md:text-3xl">Web Developer</h3>
+              <span class="shrink-0 bg-neo-black px-2 py-1 font-mono font-bold text-white"
+                >JUN 2023 &mdash; PRESENT</span
+              >
+            </div>
+            <p class="mb-5 font-mono text-xl font-bold text-neo-red">@ Freelance</p>
+
+            <p class="mb-5 font-mono leading-relaxed text-gray-700">
+              My first year of university, spent learning the "why" behind web design and building real sites
+              for small businesses who had never had one. Sourcing my own leads taught me as much as the
+              coding did.
+            </p>
+
+            <h4 class="mb-2 font-mono text-xs font-bold tracking-widest text-gray-500 uppercase">
+              What I did
+            </h4>
+            <ul class="mb-5 list-inside list-disc space-y-1 font-mono text-gray-700">
+              <li>Hunted my own leads and turned vague client ideas into working, launched websites.</li>
+              <li>
+                Shipped
+                <a
+                  href="https://github.com/4bdulllahh/Al-Habibi-Bakery.github.io"
+                  target="_blank"
+                  rel="noopener"
+                  class="hl-link cursor-hover"
+                  >Al Habibi Bakery</a
+                >, a local business site that became the start of my lead generation.
+              </li>
+              <li>
+                Handled everything solo &mdash; copy, design, build, domain, deploy and the follow-up support
+                calls.
+              </li>
+              <li>
+                Learned to scope and quote honestly, and to say no to work that wasn't going to land well.
+              </li>
+            </ul>
+
+            <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+              <span class="bg-neo-black px-2 py-1 text-white">HTML5</span>
+              <span class="bg-neo-black px-2 py-1 text-white">CSS3</span>
+              <span class="bg-neo-black px-2 py-1 text-white">JavaScript</span>
+              <span class="bg-neo-black px-2 py-1 text-white">UI/UX</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Lead Generation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal relative pl-8 md:pl-16">
+          <div class="absolute top-2 -left-[14px] h-6 w-6 border-4 border-black bg-neo-green"></div>
+          <div
+            class="border-4 border-black bg-white p-6 shadow-hard transition-all hover:shadow-hard-xl md:p-8"
+          >
+            <div
+              class="mb-5 flex flex-col items-start justify-between gap-3 border-b-2 border-dashed border-gray-300 pb-4 md:flex-row md:items-center"
+            >
+              <h3 class="text-2xl font-black uppercase md:text-3xl">Full Stack Developer</h3>
+              <span class="shrink-0 bg-neo-black px-2 py-1 font-mono font-bold text-white"
+                >DEC 2025 &mdash; PRESENT</span
+              >
+            </div>
+            <p class="mb-5 font-mono text-xl font-bold text-neo-green">@ Self-Employed</p>
+
+            <p class="mb-5 font-mono leading-relaxed text-gray-700">
+              Taking full ownership of projects end to end &mdash; designing the look, building the backend,
+              shipping it, then keeping it alive. Balancing code, deadlines and client feedback without anyone
+              above me to catch the dropped balls.
+            </p>
+
+            <h4 class="mb-2 font-mono text-xs font-bold tracking-widest text-gray-500 uppercase">
+              What I did
+            </h4>
+            <ul class="mb-5 list-inside list-disc space-y-1 font-mono text-gray-700">
+              <li>
+                Built <a href="/work.html" class="hl-link cursor-hover">Dekor</a>, a Swedish furniture
+                storefront with a product database and a working payment wall.
+              </li>
+              <li>
+                Built <a href="/work.html" class="hl-link cursor-hover">Prime Real Estate</a>, a property
+                marketing site with 3D visuals and a listings database.
+              </li>
+              <li>
+                Built <a href="/work.html" class="hl-link cursor-hover">Hannah Morgan Homes</a> in Vue 3 with
+                a CRM and an analytics dashboard behind it.
+              </li>
+              <li>
+                Work directly with clients from first brief to launch, translating what they asked for into
+                what they actually needed.
+              </li>
+              <li>Handle deployment, domains, performance and the maintenance nobody budgets for.</li>
+            </ul>
+
+            <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+              <span class="bg-neo-black px-2 py-1 text-white">Vue 3</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Node.js</span>
+              <span class="bg-neo-black px-2 py-1 text-white">MongoDB</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Tailwind</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Three.js</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Vercel</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============ EDUCATION ============ -->
-    <section class="py-16 px-4 max-w-7xl mx-auto">
-        <h2 class="text-4xl md:text-6xl font-black uppercase mb-14 tracking-tighter">
-            Education<wbr><span class="text-neo-blue">_Log</span>
-        </h2>
+    <section class="mx-auto max-w-7xl px-4 py-16">
+      <h2 class="mb-14 text-4xl font-black tracking-tighter uppercase md:text-6xl">
+        Education<wbr /><span class="text-neo-blue">_Log</span>
+      </h2>
 
-        <div class="relative border-l-4 border-black ml-4 md:ml-10 space-y-12">
-            <div class="reveal relative pl-8 md:pl-16">
-                <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-blue border-4 border-black"></div>
-                <div class="bg-white border-4 border-black p-6 md:p-8 shadow-hard hover:shadow-hard-xl transition-all">
-                    <div
-                        class="flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-dashed border-gray-300 pb-4 mb-5 gap-3">
-                        <h3 class="text-2xl md:text-3xl font-black uppercase">BSc Computer Science</h3>
-                        <span class="font-mono font-bold bg-neo-black text-white px-2 py-1 shrink-0">2023 &mdash;
-                            2026</span>
-                    </div>
-                    <p class="font-mono text-xl mb-5 text-neo-blue font-bold">@ Bath Spa University</p>
-                    <p class="font-mono text-gray-700 leading-relaxed mb-4">
-                        The part that turned self-taught instinct into something structural &mdash; algorithms, data
-                        structures, databases, software engineering practice and machine learning. Coursework that made
-                        it out of the folder and onto this site includes the Android skills portfolio, the Kaggle stroke
-                        prediction model and a run of Arduino builds.
-                    </p>
-                    <!-- TODO(abdullah): add your grade / classification and dissertation topic here. -->
-                    <div class="flex gap-2 font-mono text-xs font-bold flex-wrap">
-                        <span class="bg-neo-black text-white px-2 py-1">Algorithms</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Databases</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Machine Learning</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Software Engineering</span>
-                        <span class="bg-neo-black text-white px-2 py-1">Mobile Development</span>
-                    </div>
-                </div>
+      <div class="relative ml-4 space-y-12 border-l-4 border-black md:ml-10">
+        <div class="reveal relative pl-8 md:pl-16">
+          <div class="absolute top-2 -left-[14px] h-6 w-6 border-4 border-black bg-neo-blue"></div>
+          <div
+            class="border-4 border-black bg-white p-6 shadow-hard transition-all hover:shadow-hard-xl md:p-8"
+          >
+            <div
+              class="mb-5 flex flex-col items-start justify-between gap-3 border-b-2 border-dashed border-gray-300 pb-4 md:flex-row md:items-center"
+            >
+              <h3 class="text-2xl font-black uppercase md:text-3xl">BSc Computer Science</h3>
+              <span class="shrink-0 bg-neo-black px-2 py-1 font-mono font-bold text-white"
+                >2023 &mdash; 2026</span
+              >
             </div>
-
-            <div class="reveal relative pl-8 md:pl-16">
-                <div class="absolute -left-[14px] top-2 w-6 h-6 bg-neo-yellow border-4 border-black"></div>
-                <div class="bg-white border-4 border-black p-6 md:p-8 shadow-hard hover:shadow-hard-xl transition-all">
-                    <div
-                        class="flex flex-col md:flex-row justify-between items-start md:items-center border-b-2 border-dashed border-gray-300 pb-4 mb-5 gap-3">
-                        <h3 class="text-2xl md:text-3xl font-black uppercase">Higher Education, General Science</h3>
-                        <span class="font-mono font-bold bg-neo-black text-white px-2 py-1 shrink-0">2010 &mdash;
-                            2022</span>
-                    </div>
-                    <p class="font-mono text-xl text-neo-pink font-bold">@ The English Private School</p>
-                </div>
+            <p class="mb-5 font-mono text-xl font-bold text-neo-blue">@ Bath Spa University</p>
+            <p class="mb-4 font-mono leading-relaxed text-gray-700">
+              The part that turned self-taught instinct into something structural &mdash; algorithms, data
+              structures, databases, software engineering practice and machine learning. Coursework that made
+              it out of the folder and onto this site includes the Android skills portfolio, the Kaggle stroke
+              prediction model and a run of Arduino builds.
+            </p>
+            <!-- TODO(abdullah): add your grade / classification and dissertation topic here. -->
+            <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+              <span class="bg-neo-black px-2 py-1 text-white">Algorithms</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Databases</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Machine Learning</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Software Engineering</span>
+              <span class="bg-neo-black px-2 py-1 text-white">Mobile Development</span>
             </div>
+          </div>
         </div>
+
+        <div class="reveal relative pl-8 md:pl-16">
+          <div class="absolute top-2 -left-[14px] h-6 w-6 border-4 border-black bg-neo-yellow"></div>
+          <div
+            class="border-4 border-black bg-white p-6 shadow-hard transition-all hover:shadow-hard-xl md:p-8"
+          >
+            <div
+              class="mb-5 flex flex-col items-start justify-between gap-3 border-b-2 border-dashed border-gray-300 pb-4 md:flex-row md:items-center"
+            >
+              <h3 class="text-2xl font-black uppercase md:text-3xl">Higher Education, General Science</h3>
+              <span class="shrink-0 bg-neo-black px-2 py-1 font-mono font-bold text-white"
+                >2010 &mdash; 2022</span
+              >
+            </div>
+            <p class="font-mono text-xl font-bold text-neo-pink">@ The English Private School</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============ UNIVERSITY ACHIEVEMENTS ============ -->
-    <section class="py-24 bg-neo-black text-neo-white border-y-4 border-black relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20"
-            style="background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px); background-size: 40px 40px;">
-        </div>
+    <section class="relative overflow-hidden border-y-4 border-black bg-neo-black py-24 text-neo-white">
+      <div
+        class="absolute inset-0 opacity-20"
+        style="
+          background-image:
+            linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px);
+          background-size: 40px 40px;
+        "
+      ></div>
 
-        <div class="max-w-7xl mx-auto px-4 relative z-10">
-            <h2 class="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4">
-                University<wbr><span class="text-neo-green">_Achievements</span>
-            </h2>
-            <p class="font-mono text-neo-green text-sm mb-14">/// VERIFIED_RECORDS</p>
+      <div class="relative z-10 mx-auto max-w-7xl px-4">
+        <h2 class="mb-4 text-4xl font-black tracking-tighter uppercase md:text-7xl">
+          University<wbr /><span class="text-neo-green">_Achievements</span>
+        </h2>
+        <p class="mb-14 font-mono text-sm text-neo-green">/// VERIFIED_RECORDS</p>
 
-            <!-- TODO(abdullah): add any awards, Dean's list, society roles, hackathon
+        <!-- TODO(abdullah): add any awards, Dean's list, society roles, hackathon
                  placements or scholarships here - I only listed what I could verify. -->
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="reveal border-2 border-white/20 p-8 hover:border-neo-green transition-colors">
-                    <div class="flex items-start justify-between gap-4 mb-4">
-                        <i class="ri-robot-2-line text-4xl text-neo-green"></i>
-                        <span class="font-mono text-xs text-gray-500 shrink-0">26 NOV 2025</span>
-                    </div>
-                    <h3 class="font-black text-2xl uppercase mb-2">Build Intelligent Agents</h3>
-                    <p class="font-mono text-neo-green text-xs mb-4">Google Developer Group &middot; Bath Spa University
-                        UAE</p>
-                    <p class="font-mono text-gray-400 text-sm leading-relaxed">
-                        Selected for the GDGoC workshop on building production AI agents with Google's Agent
-                        Development Kit &mdash; tool calling, multi-step reasoning and agent orchestration.
-                    </p>
-                </div>
-
-                <div class="reveal border-2 border-white/20 p-8 hover:border-neo-pink transition-colors">
-                    <div class="flex items-start justify-between gap-4 mb-4">
-                        <i class="ri-sword-line text-4xl text-neo-pink"></i>
-                        <span class="font-mono text-xs text-gray-500 shrink-0">09 FEB 2026</span>
-                    </div>
-                    <h3 class="font-black text-2xl uppercase mb-2">Dream vs Reality: AI Battle</h3>
-                    <p class="font-mono text-neo-pink text-xs mb-4">GDGoC &middot; Bath Spa University RAK</p>
-                    <p class="font-mono text-gray-400 text-sm leading-relaxed">
-                        Competed in the faculty AI challenge, building and defending an applied AI concept against
-                        other teams under time pressure.
-                    </p>
-                </div>
-
-                <div class="reveal border-2 border-white/20 p-8 hover:border-neo-blue transition-colors">
-                    <div class="flex items-start justify-between gap-4 mb-4">
-                        <i class="ri-line-chart-line text-4xl text-neo-blue"></i>
-                        <span class="font-mono text-xs text-gray-500 shrink-0">COURSEWORK</span>
-                    </div>
-                    <h3 class="font-black text-2xl uppercase mb-2">Stroke Prediction Model</h3>
-                    <p class="font-mono text-neo-blue text-xs mb-4">Machine Learning &middot; Published on Kaggle</p>
-                    <p class="font-mono text-gray-400 text-sm leading-relaxed">
-                        Trained a RandomForestClassifier on clinical data to flag stroke risk, handling class imbalance
-                        and messy real-world features. <a
-                            href="https://www.kaggle.com/code/abood186/stroke-prediction-using-randomforestclassifier"
-                            target="_blank" rel="noopener"
-                            class="hl-link cursor-hover">Read the notebook</a>.
-                    </p>
-                </div>
-
-                <div class="reveal border-2 border-white/20 p-8 hover:border-neo-orange transition-colors">
-                    <div class="flex items-start justify-between gap-4 mb-4">
-                        <i class="ri-smartphone-line text-4xl text-neo-orange"></i>
-                        <span class="font-mono text-xs text-gray-500 shrink-0">COURSEWORK</span>
-                    </div>
-                    <h3 class="font-black text-2xl uppercase mb-2">Android Skills Portfolio</h3>
-                    <p class="font-mono text-neo-orange text-xs mb-4">Mobile Development &middot; CodeLab-II</p>
-                    <p class="font-mono text-gray-400 text-sm leading-relaxed">
-                        A full Kotlin portfolio submission including the Trivia app, consuming a live REST API with
-                        selectable difficulty and proper lifecycle handling.
-                    </p>
-                </div>
-
-                <div class="reveal border-2 border-white/20 p-8 hover:border-neo-purple transition-colors">
-                    <div class="flex items-start justify-between gap-4 mb-4">
-                        <i class="ri-cpu-line text-4xl text-neo-purple"></i>
-                        <span class="font-mono text-xs text-gray-500 shrink-0">SELF-DIRECTED</span>
-                    </div>
-                    <h3 class="font-black text-2xl uppercase mb-2">Face-Tracking Turret</h3>
-                    <p class="font-mono text-neo-purple text-xs mb-4">Computer Vision &middot; Embedded Systems</p>
-                    <p class="font-mono text-gray-400 text-sm leading-relaxed">
-                        Built a 3D-printed two-servo turret driven by real-time OpenCV face detection over a serial
-                        link to an Arduino. CAD, firmware and vision pipeline, all mine.
-                    </p>
-                </div>
-
-                <div class="reveal border-2 border-white/20 p-8 hover:border-neo-yellow transition-colors">
-                    <div class="flex items-start justify-between gap-4 mb-4">
-                        <i class="ri-award-line text-4xl text-neo-yellow"></i>
-                        <span class="font-mono text-xs text-gray-500 shrink-0">2024 &mdash; 2026</span>
-                    </div>
-                    <h3 class="font-black text-2xl uppercase mb-2">Seven Certifications</h3>
-                    <p class="font-mono text-neo-yellow text-xs mb-4">LinkedIn Learning &middot; Sololearn &middot; GDG
-                        &middot; Great Learning</p>
-                    <p class="font-mono text-gray-400 text-sm leading-relaxed">
-                        Node.js, RESTful API design, JavaScript, Python, Tkinter and applied AI &mdash; studied
-                        alongside the degree. <a href="index.html#certificates"
-                            class="hl-link cursor-hover">See the records</a>.
-                    </p>
-                </div>
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div class="reveal border-2 border-white/20 p-8 transition-colors hover:border-neo-green">
+            <div class="mb-4 flex items-start justify-between gap-4">
+              <i class="ri-robot-2-line text-4xl text-neo-green"></i>
+              <span class="shrink-0 font-mono text-xs text-gray-500">26 NOV 2025</span>
             </div>
+            <h3 class="mb-2 text-2xl font-black uppercase">Build Intelligent Agents</h3>
+            <p class="mb-4 font-mono text-xs text-neo-green">
+              Google Developer Group &middot; Bath Spa University UAE
+            </p>
+            <p class="font-mono text-sm leading-relaxed text-gray-400">
+              Selected for the GDGoC workshop on building production AI agents with Google's Agent Development
+              Kit &mdash; tool calling, multi-step reasoning and agent orchestration.
+            </p>
+          </div>
+
+          <div class="reveal border-2 border-white/20 p-8 transition-colors hover:border-neo-pink">
+            <div class="mb-4 flex items-start justify-between gap-4">
+              <i class="ri-sword-line text-4xl text-neo-pink"></i>
+              <span class="shrink-0 font-mono text-xs text-gray-500">09 FEB 2026</span>
+            </div>
+            <h3 class="mb-2 text-2xl font-black uppercase">Dream vs Reality: AI Battle</h3>
+            <p class="mb-4 font-mono text-xs text-neo-pink">GDGoC &middot; Bath Spa University RAK</p>
+            <p class="font-mono text-sm leading-relaxed text-gray-400">
+              Competed in the faculty AI challenge, building and defending an applied AI concept against other
+              teams under time pressure.
+            </p>
+          </div>
+
+          <div class="reveal border-2 border-white/20 p-8 transition-colors hover:border-neo-blue">
+            <div class="mb-4 flex items-start justify-between gap-4">
+              <i class="ri-line-chart-line text-4xl text-neo-blue"></i>
+              <span class="shrink-0 font-mono text-xs text-gray-500">COURSEWORK</span>
+            </div>
+            <h3 class="mb-2 text-2xl font-black uppercase">Stroke Prediction Model</h3>
+            <p class="mb-4 font-mono text-xs text-neo-blue">Machine Learning &middot; Published on Kaggle</p>
+            <p class="font-mono text-sm leading-relaxed text-gray-400">
+              Trained a RandomForestClassifier on clinical data to flag stroke risk, handling class imbalance
+              and messy real-world features.
+              <a
+                href="https://www.kaggle.com/code/abood186/stroke-prediction-using-randomforestclassifier"
+                target="_blank"
+                rel="noopener"
+                class="hl-link cursor-hover"
+                >Read the notebook</a
+              >.
+            </p>
+          </div>
+
+          <div class="reveal border-2 border-white/20 p-8 transition-colors hover:border-neo-orange">
+            <div class="mb-4 flex items-start justify-between gap-4">
+              <i class="ri-smartphone-line text-4xl text-neo-orange"></i>
+              <span class="shrink-0 font-mono text-xs text-gray-500">COURSEWORK</span>
+            </div>
+            <h3 class="mb-2 text-2xl font-black uppercase">Android Skills Portfolio</h3>
+            <p class="mb-4 font-mono text-xs text-neo-orange">Mobile Development &middot; CodeLab-II</p>
+            <p class="font-mono text-sm leading-relaxed text-gray-400">
+              A full Kotlin portfolio submission including the Trivia app, consuming a live REST API with
+              selectable difficulty and proper lifecycle handling.
+            </p>
+          </div>
+
+          <div class="reveal border-2 border-white/20 p-8 transition-colors hover:border-neo-purple">
+            <div class="mb-4 flex items-start justify-between gap-4">
+              <i class="ri-cpu-line text-4xl text-neo-purple"></i>
+              <span class="shrink-0 font-mono text-xs text-gray-500">SELF-DIRECTED</span>
+            </div>
+            <h3 class="mb-2 text-2xl font-black uppercase">Face-Tracking Turret</h3>
+            <p class="mb-4 font-mono text-xs text-neo-purple">Computer Vision &middot; Embedded Systems</p>
+            <p class="font-mono text-sm leading-relaxed text-gray-400">
+              Built a 3D-printed two-servo turret driven by real-time OpenCV face detection over a serial link
+              to an Arduino. CAD, firmware and vision pipeline, all mine.
+            </p>
+          </div>
+
+          <div class="reveal border-2 border-white/20 p-8 transition-colors hover:border-neo-yellow">
+            <div class="mb-4 flex items-start justify-between gap-4">
+              <i class="ri-award-line text-4xl text-neo-yellow"></i>
+              <span class="shrink-0 font-mono text-xs text-gray-500">2024 &mdash; 2026</span>
+            </div>
+            <h3 class="mb-2 text-2xl font-black uppercase">Seven Certifications</h3>
+            <p class="mb-4 font-mono text-xs text-neo-yellow">
+              LinkedIn Learning &middot; Sololearn &middot; GDG &middot; Great Learning
+            </p>
+            <p class="font-mono text-sm leading-relaxed text-gray-400">
+              Node.js, RESTful API design, JavaScript, Python, Tkinter and applied AI &mdash; studied
+              alongside the degree.
+              <a href="/index.html#certificates" class="hl-link cursor-hover">See the records</a>.
+            </p>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section class="py-24 px-4 max-w-5xl mx-auto text-center">
-        <p class="font-mono text-xl md:text-2xl mb-10">The logs are the context. The projects are the proof.</p>
-        <a href="work.html"
-            class="inline-flex items-center gap-3 bg-neo-black text-white px-12 py-6 font-bold font-mono text-xl border-4 border-black shadow-hard-lg hover:bg-neo-blue hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-hover">
-            VIEW THE PROJECTS <i class="ri-arrow-right-line"></i>
-        </a>
+    <section class="mx-auto max-w-5xl px-4 py-24 text-center">
+      <p class="mb-10 font-mono text-xl md:text-2xl">The logs are the context. The projects are the proof.</p>
+      <a
+        href="/work.html"
+        class="cursor-hover inline-flex items-center gap-3 border-4 border-black bg-neo-black px-12 py-6 font-mono text-xl font-bold text-white shadow-hard-lg transition-all hover:translate-x-1 hover:translate-y-1 hover:bg-neo-blue hover:text-black hover:shadow-none"
+      >
+        VIEW THE PROJECTS <i class="ri-arrow-right-line"></i>
+      </a>
     </section>
 
-
-    <footer class="bg-black text-white py-16 px-4 border-t-8 border-neo-green font-mono relative overflow-hidden">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 relative z-10">
-            <div class="col-span-1 md:col-span-2">
-                <h2 class="text-4xl font-black mb-6">Abdullah.</h2>
-                <p class="text-gray-400 max-w-sm">
-                    Designing for the future with the raw aesthetics of the past. No cookies, no trackers, just code.
-                </p>
-            </div>
-
-            <div>
-                <h3 class="font-bold text-neo-green mb-4 border-b border-gray-700 pb-2">SITEMAP</h3>
-                <ul class="space-y-2 text-gray-400">
-                    <li><a href="index.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Home</a>
-                    </li>
-                    <li><a href="about.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">About</a>
-                    </li>
-                    <li><a href="skills.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Skills</a>
-                    </li>
-                    <li><a href="logs.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Logs</a>
-                    </li>
-                    <li><a href="work.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Works</a>
-                    </li>
-                    <li><a href="index.html#contact"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Contact</a>
-                    </li>
-                </ul>
-            </div>
-
-            <div>
-                <h3 class="font-bold text-neo-green mb-4 border-b border-gray-700 pb-2">SOCIALS</h3>
-                <div class="flex gap-4">
-                    <a href="https://www.instagram.com/4bdulllahh/" target="_blank" rel="noopener" aria-label="Instagram"
-                        class="text-2xl hover:text-neo-pink transition-colors cursor-hover"><i
-                            class="ri-instagram-fill"></i></a>
-                    <a href="https://github.com/4bdulllahh" target="_blank" rel="noopener" aria-label="GitHub"
-                        class="text-2xl hover:text-neo-yellow transition-colors cursor-hover"><i
-                            class="ri-github-fill"></i></a>
-                    <a href="https://www.linkedin.com/in/abzoola" target="_blank" rel="noopener" aria-label="LinkedIn"
-                        class="text-2xl hover:text-neo-purple transition-colors cursor-hover"><i
-                            class="ri-linkedin-fill"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="text-center mt-16 pt-8 border-t border-gray-800 text-gray-500 text-sm">
-            <p>&copy; 2026 Abdullah.exe // SYSTEM_END</p>
-        </div>
-
-        <div
-            class="absolute bottom-0 left-0 w-full text-[20vw] font-black text-white opacity-[0.03] leading-none select-none pointer-events-none text-center">
-            BRUTAL
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
-</body>
-
+    <!-- include footer -->
+  </body>
 </html>

@@ -1,0 +1,45 @@
+# Abdullah.exe: handover
+
+For the next Claude session. The user starts it with **"continue read the handover"**: read this
+file, check `git status` and `git log --oneline -5`, say in 2 or 3 lines where things stand, then
+carry on with the next milestone. The plan below is approved, including pushing to `main` after each one.
+
+## Agreed choices
+
+- **Main page:** headline, short about, 6 projects, skills highlights, short timeline, certificates, contact.
+- **The 6:** JackarooArena, QRscape, DocSanitize, Typencut, HomingPigeon, Face-Tracking Laser.
+- **New on Works:** JackarooArena, QRscape, Imbalance, ration, SkillBridge.
+- **3D:** big moments only (headline and game). Elsewhere thick blocks that tilt and press.
+- **Headline:** FULL STACK DEVELOPER in 3D letters that lean from the mouse, can be thrown, then snap back.
+- **Cursor:** a hard-edged block that stretches with speed, snaps to buttons, and shows OPEN or DRAG.
+- **Game:** drive a blocky car in a small brutalist city. Buildings are projects, landmarks are pages.
+  Found by clicking an odd block on the main page a few times, or typing a secret word. Touch works too.
+- **Sound:** off until switched on, remembered. **Text:** tighten it, keep the voice and facts.
+- **References:** uixmat.dev (controls lean away from the mouse), programatorio.com (GSAP, Lenis, WebGL
+  headline), alessiobiscotto.com (sail to project islands). Research more on Awwwards in M4.
+- New CV comes after the site is done.
+
+## Milestones
+
+| # | Milestone | Size | Status |
+| --- | --- | --- | --- |
+| M1 | Contact form really sends | S | Done, waiting for the inbox confirmation |
+| M2 | Vite and TypeScript base, same look | M | Done |
+| M3 | All projects in one list, plus the 5 new ones | M | Next |
+| M4 | Design base: 3D blocks, light and dark | M | |
+| M5 | Cursor, leaning buttons, smooth scroll, loading screen | M | |
+| M6 | Smashable 3D headline. **Stop for review** | M | |
+| M7 | Main page shortened | M | |
+| M8 | Works page | M | |
+| M9 | About, Skills and Logs | M | |
+| M10 | Sound switch and 404 page. **Stop for review** | S | |
+| M11 | Game: city, car, controls | M | |
+| M12 | Game: buildings, landmarks, clue. **Stop for review** | M | |
+| M13 | Device checks, speed, accessibility, icon, share image, README | M | |
+
+## Current state
+
+- **Next:** M3. Move the project cards in `work.html` and `index.html` into one typed list.
+- **Open question:** did the FormSubmit confirmation email arrive, and was it clicked? One real test was
+  sent on 2026-12-23 and got no answer within 30 seconds, because the service was slow. If it stays
+  slow or unreliable, suggest Web3Forms.

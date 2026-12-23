@@ -1,1025 +1,1091 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Skills | Abdullah Kamran</title>
 
-    <meta name="description" content="The full technical breakdown - frontend, backend, mobile, AI, hardware and design. Every skill backed by a shipped project.">
-    <meta name="keywords" content="Abdullah Kamran skills, React Vue Python Kotlin developer, full stack tech stack">
-    <link rel="canonical" href="https://abdullahexe.online/skills.html">
+    <meta
+      name="description"
+      content="The full technical breakdown - frontend, backend, mobile, AI, hardware and design. Every skill backed by a shipped project."
+    />
+    <meta
+      name="keywords"
+      content="Abdullah Kamran skills, React Vue Python Kotlin developer, full stack tech stack"
+    />
+    <link rel="canonical" href="https://abdullahexe.online/skills.html" />
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Skills | Abdullah Kamran">
-    <meta property="og:description" content="The full technical breakdown - frontend, backend, mobile, AI, hardware and design. Every skill backed by a shipped project.">
-    <meta property="og:url" content="https://abdullahexe.online/skills.html">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Skills | Abdullah Kamran" />
+    <meta
+      property="og:description"
+      content="The full technical breakdown - frontend, backend, mobile, AI, hardware and design. Every skill backed by a shipped project."
+    />
+    <meta property="og:url" content="https://abdullahexe.online/skills.html" />
 
-    <meta name="theme-color" content="#121212">
+    <meta name="theme-color" content="#121212" />
+    <link rel="icon" href="/Assets/images/title_icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script src="/boot.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/tailwind-config.js"></script>
+  <body class="font-display text-neo-black antialiased selection:bg-neo-black selection:text-neo-yellow">
+    <!-- include nav -->
 
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <header class="mx-auto max-w-7xl px-4 pt-36 pb-16">
+      <div class="mb-6 inline-block rotate-[-2deg] border-2 border-black bg-neo-white px-4 py-1 shadow-hard">
+        <span class="mr-2 bg-black px-2 font-mono font-bold text-neo-green">&#9679;</span>
+        <span class="font-mono font-bold">FILE: SKILLS.JSON</span>
+      </div>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link type="logo" rel="icon" href="Assets/images/title_icon.png">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+      <h1
+        class="mb-8 text-[15vw] leading-[0.82] font-black tracking-tighter uppercase md:text-[length:min(11vw,13.2rem)]"
+      >
+        TECH<br /><span class="text-white" style="-webkit-text-stroke: 3px black">STACK</span>
+      </h1>
 
-    <link rel="stylesheet" href="css/style.css">
-
-    <script>
-        // Only arm the transition curtain when JS is running, so a visitor with
-        // scripts disabled never meets a black screen they cannot dismiss.
-        document.documentElement.classList.add('transition-page');
-    </script>
-</head>
-
-<body class="text-neo-black font-display antialiased selection:bg-neo-black selection:text-neo-yellow">
-
-    <!-- ============ PAGE TRANSITION CURTAIN ============ -->
-    <div id="page-transition" aria-hidden="true">
-        <span
-            class="relative z-10 whitespace-nowrap text-[12vw] md:text-[7vw] leading-none font-black uppercase tracking-tighter text-white">
-            Abdullah<span class="text-neo-green">.exe</span>
-        </span>
-    </div>
-
-    <div id="cursor" class="w-6 h-6 bg-white rounded-full border-2 border-black hidden lg:block"></div>
-
-    <div class="fixed top-0 left-0 h-2 bg-neo-green z-[60] border-b-2 border-black" id="progressBar" style="width: 0%">
-    </div>
-
-    <nav class="fixed top-0 w-full z-50 px-4 py-4 pointer-events-none">
-        <div class="max-w-7xl mx-auto pointer-events-auto">
-            <div class="flex justify-between items-center">
-                <a href="index.html"
-                    class="bg-neo-white border-2 border-black px-4 py-1 text-2xl font-black shadow-hard hover:bg-neo-yellow transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none cursor-hover">
-                    Abdullah.exe
-                </a>
-
-                <div class="hidden lg:flex gap-4 bg-white border-2 border-black p-2 shadow-hard">
-                    <a href="about.html"
-                        class="px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover">/ABOUT</a>
-                    <a href="skills.html"
-                        class="px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover bg-neo-black text-white">/SKILLS</a>
-                    <a href="logs.html"
-                        class="px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover">/LOGS</a>
-                    <a href="work.html"
-                        class="px-3 py-1 font-mono font-bold text-sm hover:bg-black hover:text-white transition-colors cursor-hover">/WORKS</a>
-                    <a href="index.html#contact"
-                        class="px-3 py-1 font-mono font-bold text-sm bg-neo-yellow border border-black hover:bg-neo-pink transition-colors cursor-hover">/CONTACT
-                        ME</a>
-                </div>
-
-                <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
-                    aria-label="Toggle navigation menu"
-                    class="lg:hidden w-12 h-12 bg-neo-yellow border-2 border-black shadow-hard flex items-center justify-center active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-hover">
-                    <i class="ri-menu-line text-2xl"></i>
-                </button>
-            </div>
-
-            <div id="mobile-menu" class="lg:hidden mt-3">
-                <div class="bg-white border-2 border-black shadow-hard flex flex-col divide-y-2 divide-black">
-                    <a href="about.html"
-                        class="px-4 py-3 font-mono font-bold hover:bg-black hover:text-white transition-colors">/ABOUT</a>
-                    <a href="skills.html"
-                        class="px-4 py-3 font-mono font-bold hover:bg-black hover:text-white transition-colors bg-neo-black text-white">/SKILLS</a>
-                    <a href="logs.html"
-                        class="px-4 py-3 font-mono font-bold hover:bg-black hover:text-white transition-colors">/LOGS</a>
-                    <a href="work.html"
-                        class="px-4 py-3 font-mono font-bold hover:bg-black hover:text-white transition-colors">/WORKS</a>
-                    <a href="index.html#contact"
-                        class="px-4 py-3 font-mono font-bold bg-neo-yellow hover:bg-neo-pink transition-colors">/CONTACT
-                        ME</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <header class="pt-36 pb-16 px-4 max-w-7xl mx-auto">
-        <div class="inline-block bg-neo-white border-2 border-black px-4 py-1 mb-6 shadow-hard rotate-[-2deg]">
-            <span class="font-mono font-bold text-neo-green bg-black px-2 mr-2">&#9679;</span>
-            <span class="font-mono font-bold">FILE: SKILLS.JSON</span>
-        </div>
-
-        <h1 class="text-[15vw] md:text-[length:min(11vw,13.2rem)] leading-[0.82] font-black uppercase tracking-tighter mb-8">
-            TECH<br><span class="text-white" style="-webkit-text-stroke: 3px black;">STACK</span>
-        </h1>
-
-        <p class="font-mono text-lg md:text-xl max-w-3xl bg-neo-yellow border-2 border-black p-5 shadow-hard rotate-1">
-            Everything below is backed by something I shipped, broke or got certified in &mdash; not a list of things I read about once. Percentages are my own honest read on how deep I've gone.
-        </p>
+      <p
+        class="max-w-3xl rotate-1 border-2 border-black bg-neo-yellow p-5 font-mono text-lg shadow-hard md:text-xl"
+      >
+        Everything below is backed by something I shipped, broke or got certified in &mdash; not a list of
+        things I read about once. Percentages are my own honest read on how deep I've gone.
+      </p>
     </header>
 
-    <section class="py-20 bg-neo-black text-neo-white border-y-4 border-black relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20"
-            style="background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px); background-size: 40px 40px;">
+    <section class="relative overflow-hidden border-y-4 border-black bg-neo-black py-20 text-neo-white">
+      <div
+        class="absolute inset-0 opacity-20"
+        style="
+          background-image:
+            linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px);
+          background-size: 40px 40px;
+        "
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-[1400px] px-4">
+        <div class="mb-12 flex flex-col items-end justify-between border-b-4 border-white pb-4 md:flex-row">
+          <h2 class="text-5xl font-black tracking-tighter text-white uppercase md:text-7xl">
+            FULL<wbr /><span class="text-neo-green">_BREAKDOWN</span>
+          </h2>
+          <div class="mb-2 flex items-center gap-2 md:mb-4">
+            <div class="h-3 w-3 animate-pulse rounded-full bg-red-500"></div>
+            <p class="font-mono text-sm font-bold text-neo-green">/// 64 NODES ONLINE</p>
+          </div>
         </div>
 
-        <div class="max-w-[1400px] mx-auto px-4 relative z-10">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b-4 border-white pb-4">
-                <h2 class="text-5xl md:text-7xl font-black uppercase text-white tracking-tighter">
-                    FULL<wbr><span class="text-neo-green">_BREAKDOWN</span>
-                </h2>
-                <div class="flex items-center gap-2 mb-2 md:mb-4">
-                    <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                    <p class="font-mono text-neo-green text-sm font-bold">/// 64 NODES ONLINE</p>
-                </div>
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <section
+            class="reveal border-2 border-white/20 bg-white/[0.02] p-6 transition-colors hover:border-neo-blue md:p-8"
+          >
+            <div class="mb-8 flex items-center gap-4 border-b-2 border-white/20 pb-5">
+              <i class="ri-layout-masonry-line text-4xl text-neo-blue"></i>
+              <h2 class="font-display text-2xl font-black tracking-tight text-white uppercase md:text-3xl">
+                Frontend
+              </h2>
+              <span class="ml-auto font-mono text-xs text-gray-600">16 NODES</span>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <section class="reveal border-2 border-white/20 bg-white/[0.02] p-6 md:p-8 hover:border-neo-blue transition-colors">
-                <div class="flex items-center gap-4 mb-8 pb-5 border-b-2 border-white/20">
-                    <i class="ri-layout-masonry-line text-4xl text-neo-blue"></i>
-                    <h2 class="font-display font-black text-2xl md:text-3xl uppercase text-white tracking-tight">Frontend</h2>
-                    <span class="ml-auto font-mono text-xs text-gray-600">16 NODES</span>
+            <div class="space-y-5">
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">HTML5</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">95%</span>
                 </div>
-
-                <div class="space-y-5">
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">HTML5</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">95%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="95"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Every site here, hand-written, semantic and accessible.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">CSS3</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">92%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="92"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">This portfolio's neo-brutalist system, top to bottom.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">JavaScript</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">90%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="90"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Interaction layer on Dekor, Prime, Bound and this site.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">TypeScript</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">82%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="82"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">DocSanitize and Paperless, both written in strict mode.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Tailwind CSS</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">90%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="90"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">The design system behind DocSanitize, Paperless, Dekor and Prime.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">React</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">82%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="82"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">DocSanitize, Paperless and Bound's multiplayer client.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Vue 3</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">75%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="75"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Hannah Morgan Homes &mdash; CRM views and analytics dashboard.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Next.js</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">74%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="74"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">DocSanitize &mdash; App Router with a fully static export.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Three.js</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">72%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="72"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">3D product and property visuals on Dekor and Prime.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">GSAP</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">68%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="68"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Scroll and timeline animation on client marketing sites.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">SCSS</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Dekor, the Al Habibi Bakery site and my web dev coursework.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">React Router</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Page routing on Perfect Shades and Hannah Morgan Homes.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">React Three Fiber</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">70%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="70"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">The low-poly highway, cars and lighting in Typencut.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Canvas 2D</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">76%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="76"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Matrixii redraws every video frame as falling characters.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Web Audio API</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">74%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="74"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Typencut&#39;s engine sounds and fifteen music tracks, all synthesised in code.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">MediaRecorder &amp; getUserMedia</span>
-                            <span class="font-mono text-neo-blue text-xs shrink-0">72%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-blue" data-level="72"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Live webcam input and video export with sound in Matrixii.</p>
-                    </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="95"></div>
                 </div>
-            </section>
-
-            <section class="reveal border-2 border-white/20 bg-white/[0.02] p-6 md:p-8 hover:border-neo-green transition-colors">
-                <div class="flex items-center gap-4 mb-8 pb-5 border-b-2 border-white/20">
-                    <i class="ri-server-line text-4xl text-neo-green"></i>
-                    <h2 class="font-display font-black text-2xl md:text-3xl uppercase text-white tracking-tight">Backend &amp; Data</h2>
-                    <span class="ml-auto font-mono text-xs text-gray-600">16 NODES</span>
-                </div>
-
-                <div class="space-y-5">
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Python</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">90%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="90"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">HomingPigeon, LeadPulse, the stroke prediction model.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Node.js</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Dekor's payment flow and Bound's real-time game server.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Express</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">76%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="76"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">REST routing and middleware on Dekor.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Socket.IO</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">72%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="72"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Real-time lobbies and game state for Bound.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">REST APIs</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">85%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="85"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Certified by LinkedIn Learning; consumed in the Trivia app.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">MongoDB</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Dekor's product catalogue and order store.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">MySQL</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">74%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="74"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Relational listings data for Prime Real Estate.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">IndexedDB &amp; Local-First</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">75%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="75"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Paperless keeps every invoice on-device &mdash; no server at all.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">SQLite</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">HomingPigeon's local campaign and contact database.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">PDF Engineering</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">pdf-lib and pdf.js: redaction, signing and rendering in DocSanitize; invoices in Paperless.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">SQL</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">76%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="76"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Schema design and querying across coursework and projects.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">httpx, aiohttp &amp; asyncio</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Thousands of concurrent requests in GeoHarvest and LeadPulse.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Beautiful Soup</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">75%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="75"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Pulling company names, phones and LinkedIn links off home pages in LeadPulse.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">openpyxl</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Excel import and export across GeoHarvest and LeadPulse.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Tkinter</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">70%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="70"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">The custom installers for GeoHarvest and LeadPulse.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">PyInstaller</span>
-                            <span class="font-mono text-neo-green text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-green" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Ships HomingPigeon, GeoHarvest and LeadPulse as Windows apps.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="reveal border-2 border-white/20 bg-white/[0.02] p-6 md:p-8 hover:border-neo-purple transition-colors">
-                <div class="flex items-center gap-4 mb-8 pb-5 border-b-2 border-white/20">
-                    <i class="ri-brain-line text-4xl text-neo-purple"></i>
-                    <h2 class="font-display font-black text-2xl md:text-3xl uppercase text-white tracking-tight">Data &amp; AI</h2>
-                    <span class="ml-auto font-mono text-xs text-gray-600">7 NODES</span>
-                </div>
-
-                <div class="space-y-5">
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Pandas</span>
-                            <span class="font-mono text-neo-purple text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-purple" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Cleaning and feature engineering for the stroke dataset.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Scikit-learn</span>
-                            <span class="font-mono text-neo-purple text-xs shrink-0">76%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-purple" data-level="76"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">RandomForestClassifier trained and tuned on Kaggle.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Google Agent Dev Kit</span>
-                            <span class="font-mono text-neo-purple text-xs shrink-0">70%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-purple" data-level="70"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Certified at the GDG Bath Spa UAE agents workshop.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">LLM Training &amp; Prompting</span>
-                            <span class="font-mono text-neo-purple text-xs shrink-0">75%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-purple" data-level="75"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Agent workflows and prompt design in day-to-day builds.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">OpenCV</span>
-                            <span class="font-mono text-neo-purple text-xs shrink-0">72%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-purple" data-level="72"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Real-time face detection driving the laser turret.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Data Visualisation</span>
-                            <span class="font-mono text-neo-purple text-xs shrink-0">70%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-purple" data-level="70"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Matplotlib model reports and p5.js chart sketches.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">LLM APIs (Gemini, Claude, OpenAI)</span>
-                            <span class="font-mono text-neo-purple text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-purple" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">GeoHarvest scores every lead against your ideal customer.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="reveal border-2 border-white/20 bg-white/[0.02] p-6 md:p-8 hover:border-neo-orange transition-colors">
-                <div class="flex items-center gap-4 mb-8 pb-5 border-b-2 border-white/20">
-                    <i class="ri-smartphone-line text-4xl text-neo-orange"></i>
-                    <h2 class="font-display font-black text-2xl md:text-3xl uppercase text-white tracking-tight">Mobile</h2>
-                    <span class="ml-auto font-mono text-xs text-gray-600">5 NODES</span>
-                </div>
-
-                <div class="space-y-5">
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Kotlin</span>
-                            <span class="font-mono text-neo-orange text-xs shrink-0">82%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-orange" data-level="82"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Trivia app and the SuperCar wiki app.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Java</span>
-                            <span class="font-mono text-neo-orange text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-orange" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Android fundamentals and the SuperCar app's core.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Android SDK</span>
-                            <span class="font-mono text-neo-orange text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-orange" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Activities, fragments, lifecycle and Material UI.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Android Studio</span>
-                            <span class="font-mono text-neo-orange text-xs shrink-0">82%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-orange" data-level="82"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Primary mobile environment.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Gradle</span>
-                            <span class="font-mono text-neo-orange text-xs shrink-0">70%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-orange" data-level="70"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Build configuration and dependency management.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="reveal border-2 border-white/20 bg-white/[0.02] p-6 md:p-8 hover:border-neo-red transition-colors">
-                <div class="flex items-center gap-4 mb-8 pb-5 border-b-2 border-white/20">
-                    <i class="ri-cpu-line text-4xl text-neo-red"></i>
-                    <h2 class="font-display font-black text-2xl md:text-3xl uppercase text-white tracking-tight">Hardware &amp; Systems</h2>
-                    <span class="ml-auto font-mono text-xs text-gray-600">6 NODES</span>
-                </div>
-
-                <div class="space-y-5">
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">C++</span>
-                            <span class="font-mono text-neo-red text-xs shrink-0">74%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-red" data-level="74"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Arduino firmware for servo control and sensor reads.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">WebAssembly</span>
-                            <span class="font-mono text-neo-red text-xs shrink-0">68%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-red" data-level="68"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">FFmpeg, Tesseract OCR and HEIC decoding in the browser for DocSanitize.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Arduino</span>
-                            <span class="font-mono text-neo-red text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-red" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Face-tracking turret plus six sensor and circuit builds.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">PyQt6</span>
-                            <span class="font-mono text-neo-red text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-red" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">HomingPigeon's multi-threaded desktop interface.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">3D Modelling &amp; Printing</span>
-                            <span class="font-mono text-neo-red text-xs shrink-0">65%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-red" data-level="65"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">CAD and printed parts for the turret housing.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Email Infrastructure</span>
-                            <span class="font-mono text-neo-red text-xs shrink-0">72%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-red" data-level="72"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">SPF, DKIM and DMARC checking built into HomingPigeon.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="reveal border-2 border-white/20 bg-white/[0.02] p-6 md:p-8 hover:border-neo-pink transition-colors">
-                <div class="flex items-center gap-4 mb-8 pb-5 border-b-2 border-white/20">
-                    <i class="ri-gamepad-line text-4xl text-neo-pink"></i>
-                    <h2 class="font-display font-black text-2xl md:text-3xl uppercase text-white tracking-tight">Game &amp; Interactive</h2>
-                    <span class="ml-auto font-mono text-xs text-gray-600">5 NODES</span>
-                </div>
-
-                <div class="space-y-5">
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Unity</span>
-                            <span class="font-mono text-neo-pink text-xs shrink-0">75%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-pink" data-level="75"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Dragons &amp; Knights, built and shipped solo to itch.io.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">C#</span>
-                            <span class="font-mono text-neo-pink text-xs shrink-0">72%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-pink" data-level="72"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Gameplay, physics and animation scripting in Unity.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Twine / Harlowe</span>
-                            <span class="font-mono text-neo-pink text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-pink" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Hallways &mdash; branching horror with multiple endings.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">p5.js</span>
-                            <span class="font-mono text-neo-pink text-xs shrink-0">74%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-pink" data-level="74"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Ten Creative Coding sketches, from pixel filters to an asteroid shooter.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Game &amp; Level Design</span>
-                            <span class="font-mono text-neo-pink text-xs shrink-0">70%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-pink" data-level="70"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Pacing, feedback loops and difficulty curves.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="reveal border-2 border-white/20 bg-white/[0.02] p-6 md:p-8 hover:border-neo-yellow transition-colors">
-                <div class="flex items-center gap-4 mb-8 pb-5 border-b-2 border-white/20">
-                    <i class="ri-palette-line text-4xl text-neo-yellow"></i>
-                    <h2 class="font-display font-black text-2xl md:text-3xl uppercase text-white tracking-tight">Design &amp; Tooling</h2>
-                    <span class="ml-auto font-mono text-xs text-gray-600">9 NODES</span>
-                </div>
-
-                <div class="space-y-5">
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Figma</span>
-                            <span class="font-mono text-neo-yellow text-xs shrink-0">75%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-yellow" data-level="75"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Layout and flow before any code gets written.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Adobe Creative Suite</span>
-                            <span class="font-mono text-neo-yellow text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-yellow" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Asset production, retouching and brand work.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Git &amp; GitHub</span>
-                            <span class="font-mono text-neo-yellow text-xs shrink-0">85%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-yellow" data-level="85"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Version control across every project listed here.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Vite</span>
-                            <span class="font-mono text-neo-yellow text-xs shrink-0">72%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-yellow" data-level="72"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Build tooling for Paperless, Bound and Hannah Morgan Homes.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Testing (Vitest &amp; Playwright)</span>
-                            <span class="font-mono text-neo-yellow text-xs shrink-0">72%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-yellow" data-level="72"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Unit and browser tests running in CI on DocSanitize and Paperless.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">Vercel</span>
-                            <span class="font-mono text-neo-yellow text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-yellow" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Hosting for DocSanitize, Paperless, Dekor, Prime and this site.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">UI / UX Design</span>
-                            <span class="font-mono text-neo-yellow text-xs shrink-0">80%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-yellow" data-level="80"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">The whole visual language of this site.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">pytest</span>
-                            <span class="font-mono text-neo-yellow text-xs shrink-0">76%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-yellow" data-level="76"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Offline test suites for HomingPigeon, GeoHarvest and LeadPulse.</p>
-                    </div>
-
-                    <div class="border-b border-white/10 pb-5 last:border-0">
-                        <div class="flex justify-between items-baseline mb-2 gap-4">
-                            <span class="font-display font-black text-white text-lg uppercase">GitHub Actions CI</span>
-                            <span class="font-mono text-neo-yellow text-xs shrink-0">78%</span>
-                        </div>
-                        <div class="h-2 w-full bg-white/10 mb-3">
-                            <div class="skill-bar-fill h-full bg-neo-yellow" data-level="78"></div>
-                        </div>
-                        <p class="font-mono text-gray-500 text-xs leading-relaxed">Tests and release builds on every push across my recent repos.</p>
-                    </div>
-                </div>
-            </section>
-            </div>
-
-            <div class="border-t-4 border-white mt-12 pt-4 flex flex-wrap gap-4 justify-between font-mono text-xs text-gray-500">
-                <span>TOTAL_NODES: 64</span>
-                <a href="work.html" class="text-neo-green hover:text-white font-bold cursor-hover">&gt; SEE THEM IN USE</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ CURRENTLY LEARNING ============ -->
-    <section class="py-24 px-4 max-w-7xl mx-auto">
-        <h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4">
-            Currently<wbr><span class="text-neo-orange">_Learning</span>
-        </h2>
-        <p class="font-mono text-gray-600 mb-12">/// THE STACK IS NEVER FINISHED</p>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div class="reveal bg-white border-4 border-black p-8 shadow-hard">
-                <i class="ri-robot-2-line text-5xl text-neo-purple mb-4 block"></i>
-                <h3 class="text-2xl font-black uppercase mb-3">AI Agent Architecture</h3>
-                <p class="font-mono text-sm text-gray-700 leading-relaxed">
-                    Building multi-step agents that call real tools and recover from their own mistakes, starting from
-                    the Google Agent Development Kit workshop at Bath Spa UAE.
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Every site here, hand-written, semantic and accessible.
                 </p>
-            </div>
+              </div>
 
-            <div class="reveal bg-white border-4 border-black p-8 shadow-hard">
-                <i class="ri-database-2-line text-5xl text-neo-green mb-4 block"></i>
-                <h3 class="text-2xl font-black uppercase mb-3">Data Science</h3>
-                <p class="font-mono text-sm text-gray-700 leading-relaxed">
-                    Going deeper than a single classifier &mdash; feature engineering, model evaluation that survives
-                    contact with messy data, and explaining results to people who don't read confusion matrices.
-                </p>
-            </div>
-
-            <div class="reveal bg-white border-4 border-black p-8 shadow-hard">
-                <i class="ri-stack-line text-5xl text-neo-blue mb-4 block"></i>
-                <h3 class="text-2xl font-black uppercase mb-3">Systems Design</h3>
-                <p class="font-mono text-sm text-gray-700 leading-relaxed">
-                    The gap between "it works on my machine" and "it works for ten thousand people": caching, queues,
-                    failure modes and the boring infrastructure that keeps a product up.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-24 px-4 max-w-5xl mx-auto text-center">
-        <p class="font-mono text-xl md:text-2xl mb-10">Certificates, coursework and the jobs that paid for the learning.</p>
-        <a href="logs.html"
-            class="inline-flex items-center gap-3 bg-neo-black text-white px-12 py-6 font-bold font-mono text-xl border-4 border-black shadow-hard-lg hover:bg-neo-green hover:text-black hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-hover">
-            OPEN THE LOGS <i class="ri-arrow-right-line"></i>
-        </a>
-    </section>
-
-
-    <footer class="bg-black text-white py-16 px-4 border-t-8 border-neo-green font-mono relative overflow-hidden">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 relative z-10">
-            <div class="col-span-1 md:col-span-2">
-                <h2 class="text-4xl font-black mb-6">Abdullah.</h2>
-                <p class="text-gray-400 max-w-sm">
-                    Designing for the future with the raw aesthetics of the past. No cookies, no trackers, just code.
-                </p>
-            </div>
-
-            <div>
-                <h3 class="font-bold text-neo-green mb-4 border-b border-gray-700 pb-2">SITEMAP</h3>
-                <ul class="space-y-2 text-gray-400">
-                    <li><a href="index.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Home</a>
-                    </li>
-                    <li><a href="about.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">About</a>
-                    </li>
-                    <li><a href="skills.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Skills</a>
-                    </li>
-                    <li><a href="logs.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Logs</a>
-                    </li>
-                    <li><a href="work.html"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Works</a>
-                    </li>
-                    <li><a href="index.html#contact"
-                            class="px-1 -mx-1 hover:bg-neo-yellow hover:text-black transition-colors cursor-hover">Contact</a>
-                    </li>
-                </ul>
-            </div>
-
-            <div>
-                <h3 class="font-bold text-neo-green mb-4 border-b border-gray-700 pb-2">SOCIALS</h3>
-                <div class="flex gap-4">
-                    <a href="https://www.instagram.com/4bdulllahh/" target="_blank" rel="noopener" aria-label="Instagram"
-                        class="text-2xl hover:text-neo-pink transition-colors cursor-hover"><i
-                            class="ri-instagram-fill"></i></a>
-                    <a href="https://github.com/4bdulllahh" target="_blank" rel="noopener" aria-label="GitHub"
-                        class="text-2xl hover:text-neo-yellow transition-colors cursor-hover"><i
-                            class="ri-github-fill"></i></a>
-                    <a href="https://www.linkedin.com/in/abzoola" target="_blank" rel="noopener" aria-label="LinkedIn"
-                        class="text-2xl hover:text-neo-purple transition-colors cursor-hover"><i
-                            class="ri-linkedin-fill"></i></a>
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">CSS3</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">92%</span>
                 </div>
-            </div>
-        </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="92"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  This portfolio's neo-brutalist system, top to bottom.
+                </p>
+              </div>
 
-        <div class="text-center mt-16 pt-8 border-t border-gray-800 text-gray-500 text-sm">
-            <p>&copy; 2026 Abdullah.exe // SYSTEM_END</p>
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">JavaScript</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">90%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="90"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Interaction layer on Dekor, Prime, Bound and this site.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">TypeScript</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">82%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="82"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  DocSanitize and Paperless, both written in strict mode.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Tailwind CSS</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">90%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="90"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  The design system behind DocSanitize, Paperless, Dekor and Prime.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">React</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">82%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="82"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  DocSanitize, Paperless and Bound's multiplayer client.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Vue 3</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">75%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="75"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Hannah Morgan Homes &mdash; CRM views and analytics dashboard.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Next.js</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">74%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="74"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  DocSanitize &mdash; App Router with a fully static export.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Three.js</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">72%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="72"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  3D product and property visuals on Dekor and Prime.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">GSAP</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">68%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="68"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Scroll and timeline animation on client marketing sites.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">SCSS</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Dekor, the Al Habibi Bakery site and my web dev coursework.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">React Router</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Page routing on Perfect Shades and Hannah Morgan Homes.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">React Three Fiber</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">70%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="70"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  The low-poly highway, cars and lighting in Typencut.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Canvas 2D</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">76%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="76"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Matrixii redraws every video frame as falling characters.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Web Audio API</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">74%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="74"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Typencut&#39;s engine sounds and fifteen music tracks, all synthesised in code.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >MediaRecorder &amp; getUserMedia</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-blue">72%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-blue" data-level="72"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Live webcam input and video export with sound in Matrixii.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="reveal border-2 border-white/20 bg-white/[0.02] p-6 transition-colors hover:border-neo-green md:p-8"
+          >
+            <div class="mb-8 flex items-center gap-4 border-b-2 border-white/20 pb-5">
+              <i class="ri-server-line text-4xl text-neo-green"></i>
+              <h2 class="font-display text-2xl font-black tracking-tight text-white uppercase md:text-3xl">
+                Backend &amp; Data
+              </h2>
+              <span class="ml-auto font-mono text-xs text-gray-600">16 NODES</span>
+            </div>
+
+            <div class="space-y-5">
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Python</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">90%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="90"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  HomingPigeon, LeadPulse, the stroke prediction model.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Node.js</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Dekor's payment flow and Bound's real-time game server.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Express</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">76%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="76"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  REST routing and middleware on Dekor.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Socket.IO</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">72%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="72"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Real-time lobbies and game state for Bound.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">REST APIs</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">85%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="85"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Certified by LinkedIn Learning; consumed in the Trivia app.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">MongoDB</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Dekor's product catalogue and order store.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">MySQL</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">74%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="74"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Relational listings data for Prime Real Estate.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >IndexedDB &amp; Local-First</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-green">75%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="75"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Paperless keeps every invoice on-device &mdash; no server at all.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">SQLite</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  HomingPigeon's local campaign and contact database.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">PDF Engineering</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  pdf-lib and pdf.js: redaction, signing and rendering in DocSanitize; invoices in Paperless.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">SQL</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">76%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="76"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Schema design and querying across coursework and projects.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >httpx, aiohttp &amp; asyncio</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-green">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Thousands of concurrent requests in GeoHarvest and LeadPulse.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Beautiful Soup</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">75%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="75"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Pulling company names, phones and LinkedIn links off home pages in LeadPulse.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">openpyxl</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Excel import and export across GeoHarvest and LeadPulse.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Tkinter</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">70%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="70"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  The custom installers for GeoHarvest and LeadPulse.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">PyInstaller</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-green">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-green" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Ships HomingPigeon, GeoHarvest and LeadPulse as Windows apps.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="reveal border-2 border-white/20 bg-white/[0.02] p-6 transition-colors hover:border-neo-purple md:p-8"
+          >
+            <div class="mb-8 flex items-center gap-4 border-b-2 border-white/20 pb-5">
+              <i class="ri-brain-line text-4xl text-neo-purple"></i>
+              <h2 class="font-display text-2xl font-black tracking-tight text-white uppercase md:text-3xl">
+                Data &amp; AI
+              </h2>
+              <span class="ml-auto font-mono text-xs text-gray-600">7 NODES</span>
+            </div>
+
+            <div class="space-y-5">
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Pandas</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-purple">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-purple" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Cleaning and feature engineering for the stroke dataset.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Scikit-learn</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-purple">76%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-purple" data-level="76"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  RandomForestClassifier trained and tuned on Kaggle.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >Google Agent Dev Kit</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-purple">70%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-purple" data-level="70"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Certified at the GDG Bath Spa UAE agents workshop.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >LLM Training &amp; Prompting</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-purple">75%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-purple" data-level="75"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Agent workflows and prompt design in day-to-day builds.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">OpenCV</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-purple">72%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-purple" data-level="72"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Real-time face detection driving the laser turret.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Data Visualisation</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-purple">70%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-purple" data-level="70"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Matplotlib model reports and p5.js chart sketches.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >LLM APIs (Gemini, Claude, OpenAI)</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-purple">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-purple" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  GeoHarvest scores every lead against your ideal customer.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="reveal border-2 border-white/20 bg-white/[0.02] p-6 transition-colors hover:border-neo-orange md:p-8"
+          >
+            <div class="mb-8 flex items-center gap-4 border-b-2 border-white/20 pb-5">
+              <i class="ri-smartphone-line text-4xl text-neo-orange"></i>
+              <h2 class="font-display text-2xl font-black tracking-tight text-white uppercase md:text-3xl">
+                Mobile
+              </h2>
+              <span class="ml-auto font-mono text-xs text-gray-600">5 NODES</span>
+            </div>
+
+            <div class="space-y-5">
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Kotlin</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-orange">82%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-orange" data-level="82"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Trivia app and the SuperCar wiki app.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Java</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-orange">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-orange" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Android fundamentals and the SuperCar app's core.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Android SDK</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-orange">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-orange" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Activities, fragments, lifecycle and Material UI.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Android Studio</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-orange">82%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-orange" data-level="82"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">Primary mobile environment.</p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Gradle</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-orange">70%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-orange" data-level="70"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Build configuration and dependency management.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="reveal border-2 border-white/20 bg-white/[0.02] p-6 transition-colors hover:border-neo-red md:p-8"
+          >
+            <div class="mb-8 flex items-center gap-4 border-b-2 border-white/20 pb-5">
+              <i class="ri-cpu-line text-4xl text-neo-red"></i>
+              <h2 class="font-display text-2xl font-black tracking-tight text-white uppercase md:text-3xl">
+                Hardware &amp; Systems
+              </h2>
+              <span class="ml-auto font-mono text-xs text-gray-600">6 NODES</span>
+            </div>
+
+            <div class="space-y-5">
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">C++</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-red">74%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-red" data-level="74"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Arduino firmware for servo control and sensor reads.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">WebAssembly</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-red">68%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-red" data-level="68"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  FFmpeg, Tesseract OCR and HEIC decoding in the browser for DocSanitize.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Arduino</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-red">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-red" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Face-tracking turret plus six sensor and circuit builds.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">PyQt6</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-red">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-red" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  HomingPigeon's multi-threaded desktop interface.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >3D Modelling &amp; Printing</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-red">65%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-red" data-level="65"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  CAD and printed parts for the turret housing.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >Email Infrastructure</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-red">72%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-red" data-level="72"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  SPF, DKIM and DMARC checking built into HomingPigeon.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="reveal border-2 border-white/20 bg-white/[0.02] p-6 transition-colors hover:border-neo-pink md:p-8"
+          >
+            <div class="mb-8 flex items-center gap-4 border-b-2 border-white/20 pb-5">
+              <i class="ri-gamepad-line text-4xl text-neo-pink"></i>
+              <h2 class="font-display text-2xl font-black tracking-tight text-white uppercase md:text-3xl">
+                Game &amp; Interactive
+              </h2>
+              <span class="ml-auto font-mono text-xs text-gray-600">5 NODES</span>
+            </div>
+
+            <div class="space-y-5">
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Unity</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-pink">75%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-pink" data-level="75"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Dragons &amp; Knights, built and shipped solo to itch.io.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">C#</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-pink">72%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-pink" data-level="72"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Gameplay, physics and animation scripting in Unity.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Twine / Harlowe</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-pink">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-pink" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Hallways &mdash; branching horror with multiple endings.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">p5.js</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-pink">74%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-pink" data-level="74"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Ten Creative Coding sketches, from pixel filters to an asteroid shooter.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >Game &amp; Level Design</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-pink">70%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-pink" data-level="70"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Pacing, feedback loops and difficulty curves.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="reveal border-2 border-white/20 bg-white/[0.02] p-6 transition-colors hover:border-neo-yellow md:p-8"
+          >
+            <div class="mb-8 flex items-center gap-4 border-b-2 border-white/20 pb-5">
+              <i class="ri-palette-line text-4xl text-neo-yellow"></i>
+              <h2 class="font-display text-2xl font-black tracking-tight text-white uppercase md:text-3xl">
+                Design &amp; Tooling
+              </h2>
+              <span class="ml-auto font-mono text-xs text-gray-600">9 NODES</span>
+            </div>
+
+            <div class="space-y-5">
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Figma</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-yellow">75%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-yellow" data-level="75"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Layout and flow before any code gets written.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >Adobe Creative Suite</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-yellow">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-yellow" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Asset production, retouching and brand work.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Git &amp; GitHub</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-yellow">85%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-yellow" data-level="85"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Version control across every project listed here.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Vite</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-yellow">72%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-yellow" data-level="72"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Build tooling for Paperless, Bound and Hannah Morgan Homes.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase"
+                    >Testing (Vitest &amp; Playwright)</span
+                  >
+                  <span class="shrink-0 font-mono text-xs text-neo-yellow">72%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-yellow" data-level="72"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Unit and browser tests running in CI on DocSanitize and Paperless.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">Vercel</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-yellow">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-yellow" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Hosting for DocSanitize, Paperless, Dekor, Prime and this site.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">UI / UX Design</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-yellow">80%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-yellow" data-level="80"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  The whole visual language of this site.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">pytest</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-yellow">76%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-yellow" data-level="76"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Offline test suites for HomingPigeon, GeoHarvest and LeadPulse.
+                </p>
+              </div>
+
+              <div class="border-b border-white/10 pb-5 last:border-0">
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <span class="font-display text-lg font-black text-white uppercase">GitHub Actions CI</span>
+                  <span class="shrink-0 font-mono text-xs text-neo-yellow">78%</span>
+                </div>
+                <div class="mb-3 h-2 w-full bg-white/10">
+                  <div class="skill-bar-fill h-full bg-neo-yellow" data-level="78"></div>
+                </div>
+                <p class="font-mono text-xs leading-relaxed text-gray-500">
+                  Tests and release builds on every push across my recent repos.
+                </p>
+              </div>
+            </div>
+          </section>
         </div>
 
         <div
-            class="absolute bottom-0 left-0 w-full text-[20vw] font-black text-white opacity-[0.03] leading-none select-none pointer-events-none text-center">
-            BRUTAL
+          class="mt-12 flex flex-wrap justify-between gap-4 border-t-4 border-white pt-4 font-mono text-xs text-gray-500"
+        >
+          <span>TOTAL_NODES: 64</span>
+          <a href="/work.html" class="cursor-hover font-bold text-neo-green hover:text-white"
+            >&gt; SEE THEM IN USE</a
+          >
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script src="js/main.js"></script>
-</body>
+    <!-- ============ CURRENTLY LEARNING ============ -->
+    <section class="mx-auto max-w-7xl px-4 py-24">
+      <h2 class="mb-4 text-5xl font-black tracking-tighter uppercase md:text-7xl">
+        Currently<wbr /><span class="text-neo-orange">_Learning</span>
+      </h2>
+      <p class="mb-12 font-mono text-gray-600">/// THE STACK IS NEVER FINISHED</p>
 
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div class="reveal border-4 border-black bg-white p-8 shadow-hard">
+          <i class="ri-robot-2-line mb-4 block text-5xl text-neo-purple"></i>
+          <h3 class="mb-3 text-2xl font-black uppercase">AI Agent Architecture</h3>
+          <p class="font-mono text-sm leading-relaxed text-gray-700">
+            Building multi-step agents that call real tools and recover from their own mistakes, starting from
+            the Google Agent Development Kit workshop at Bath Spa UAE.
+          </p>
+        </div>
+
+        <div class="reveal border-4 border-black bg-white p-8 shadow-hard">
+          <i class="ri-database-2-line mb-4 block text-5xl text-neo-green"></i>
+          <h3 class="mb-3 text-2xl font-black uppercase">Data Science</h3>
+          <p class="font-mono text-sm leading-relaxed text-gray-700">
+            Going deeper than a single classifier &mdash; feature engineering, model evaluation that survives
+            contact with messy data, and explaining results to people who don't read confusion matrices.
+          </p>
+        </div>
+
+        <div class="reveal border-4 border-black bg-white p-8 shadow-hard">
+          <i class="ri-stack-line mb-4 block text-5xl text-neo-blue"></i>
+          <h3 class="mb-3 text-2xl font-black uppercase">Systems Design</h3>
+          <p class="font-mono text-sm leading-relaxed text-gray-700">
+            The gap between "it works on my machine" and "it works for ten thousand people": caching, queues,
+            failure modes and the boring infrastructure that keeps a product up.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-4 py-24 text-center">
+      <p class="mb-10 font-mono text-xl md:text-2xl">
+        Certificates, coursework and the jobs that paid for the learning.
+      </p>
+      <a
+        href="/logs.html"
+        class="cursor-hover inline-flex items-center gap-3 border-4 border-black bg-neo-black px-12 py-6 font-mono text-xl font-bold text-white shadow-hard-lg transition-all hover:translate-x-1 hover:translate-y-1 hover:bg-neo-green hover:text-black hover:shadow-none"
+      >
+        OPEN THE LOGS <i class="ri-arrow-right-line"></i>
+      </a>
+    </section>
+
+    <!-- include footer -->
+  </body>
 </html>

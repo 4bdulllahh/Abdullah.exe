@@ -1,0 +1,106 @@
+<!-- ============ PAGE TRANSITION CURTAIN ============ -->
+<div id="page-transition" aria-hidden="true">
+  <span
+    class="relative z-10 text-[12vw] leading-none font-black tracking-tighter whitespace-nowrap text-white uppercase md:text-[7vw]"
+  >
+    Abdullah<span class="text-neo-green">.exe</span>
+  </span>
+</div>
+
+<div id="cursor" class="hidden h-6 w-6 rounded-full border-2 border-black bg-white lg:block"></div>
+
+<div
+  class="fixed top-0 left-0 z-[60] h-2 border-b-2 border-black bg-neo-green"
+  id="progressBar"
+  style="width: 0%"
+></div>
+
+<nav class="pointer-events-none fixed top-0 z-50 w-full px-4 py-4">
+  <div class="pointer-events-auto mx-auto max-w-7xl">
+    <div class="flex items-center justify-between">
+      <a
+        href="/index.html"
+        class="cursor-hover border-2 border-black bg-neo-white px-4 py-1 text-2xl font-black shadow-hard transition-all hover:translate-x-1 hover:translate-y-1 hover:bg-neo-yellow hover:shadow-none"
+      >
+        Abdullah.exe
+      </a>
+
+      <div class="hidden gap-4 border-2 border-black bg-white p-2 shadow-hard lg:flex">
+        <a
+          href="/about.html"
+          data-page="about"
+          class="cursor-hover px-3 py-1 font-mono text-sm font-bold transition-colors hover:bg-black hover:text-white aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/ABOUT</a
+        >
+        <a
+          href="/skills.html"
+          data-page="skills"
+          class="cursor-hover px-3 py-1 font-mono text-sm font-bold transition-colors hover:bg-black hover:text-white aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/SKILLS</a
+        >
+        <a
+          href="/logs.html"
+          data-page="logs"
+          class="cursor-hover px-3 py-1 font-mono text-sm font-bold transition-colors hover:bg-black hover:text-white aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/LOGS</a
+        >
+        <a
+          href="/work.html"
+          data-page="work"
+          class="cursor-hover px-3 py-1 font-mono text-sm font-bold transition-colors hover:bg-black hover:text-white aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/WORKS</a
+        >
+        <a
+          href="/index.html#contact"
+          class="cursor-hover border border-black bg-neo-yellow px-3 py-1 font-mono text-sm font-bold transition-colors hover:bg-neo-pink aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/CONTACT ME</a
+        >
+      </div>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+        class="cursor-hover flex h-12 w-12 items-center justify-center border-2 border-black bg-neo-yellow shadow-hard transition-all active:translate-x-1 active:translate-y-1 active:shadow-none lg:hidden"
+      >
+        <i class="ri-menu-line text-2xl"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="mt-3 lg:hidden">
+      <div class="flex flex-col divide-y-2 divide-black border-2 border-black bg-white shadow-hard">
+        <a
+          href="/about.html"
+          data-page="about"
+          class="px-4 py-3 font-mono font-bold transition-colors hover:bg-black hover:text-white aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/ABOUT</a
+        >
+        <a
+          href="/skills.html"
+          data-page="skills"
+          class="px-4 py-3 font-mono font-bold transition-colors hover:bg-black hover:text-white aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/SKILLS</a
+        >
+        <a
+          href="/logs.html"
+          data-page="logs"
+          class="px-4 py-3 font-mono font-bold transition-colors hover:bg-black hover:text-white aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/LOGS</a
+        >
+        <a
+          href="/work.html"
+          data-page="work"
+          class="px-4 py-3 font-mono font-bold transition-colors hover:bg-black hover:text-white aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/WORKS</a
+        >
+        <a
+          href="/index.html#contact"
+          class="bg-neo-yellow px-4 py-3 font-mono font-bold transition-colors hover:bg-neo-pink aria-[current=page]:bg-neo-black aria-[current=page]:text-white"
+          >/CONTACT ME</a
+        >
+      </div>
+    </div>
+  </div>
+</nav>

@@ -64,26 +64,24 @@ All twenty-three projects are at [abdullahexe.online/work.html](https://abdullah
 
 ## About this repo
 
-This is the source for my portfolio at [abdullahexe.online](https://abdullahexe.online): a hand-built, neo-brutalist static site with no framework and no build step.
+This is the source for my portfolio at [abdullahexe.online](https://abdullahexe.online): a hand-built, neo-brutalist site made with TypeScript, Vite and Tailwind CSS.
 
 ```
 Abdullah.exe/
-├── index.html      landing page
-├── about.html      bio, beliefs, how I work
-├── skills.html     full technical breakdown
-├── logs.html       work history, education, achievements
-├── work.html       all projects, filterable
-├── css/style.css   shared styles, boot sequence, page transitions
-├── js/main.js      cursor, reveal, transitions, certificate carousel
-└── Assets/         images, certificates, resume
+├── index.html, about.html, skills.html, logs.html, work.html
+├── src/partials/   the menu and footer every page shares
+├── src/ui/         cursor, page transitions, certificate rail, contact form
+├── src/lib/        logic with no page code, tested
+├── src/style.css   colours, fonts and custom styles
+└── public/         images, certificates, resume
 ```
 
-To run it locally:
+To run it locally (needs Node 24):
 
 ```bash
 cd Abdullah.exe
-python -m http.server 8000
-# open http://localhost:8000
+npm install
+npm run dev
 ```
 
 ## Contact
