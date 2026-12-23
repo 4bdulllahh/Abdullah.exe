@@ -192,7 +192,7 @@ Self-taught software engineer and Full Stack Developer based in the United Arab 
 ## Verified Credentials & Academic History
 - **BSc in Computer Science** | BathSpa University (2023 - 2026). Focuses on advanced algorithm structures, responsive application engineering, and mobile platform design.
 - **General Science Diploma** | The English Private School (2010 - 2022).
-- **Verified Certifications Tracker (`Certifications.log`):** Contains 7 distinct verified credentials (`Assets/Certificates/certificate1.jpg` through `certificate7.jpg`): Build Intelligent Agents / Google Agent Development Kit (GDG Bath Spa University UAE, 26 Nov 2025); Dream vs Reality AI Battle (GDGoC Bath Spa University RAK, 09 Feb 2026); Node.js Essential Training (LinkedIn Learning, 06 Jan 2026); Designing RESTful APIs (LinkedIn Learning, 06 Jan 2026); Introduction to JavaScript (Sololearn, 04 Apr 2024); Python Intermediate (Sololearn, 04 Dec 2024); Python Tkinter (Great Learning Academy, Dec 2024).
+- **Verified Certifications Tracker (`Certifications.log`):** Contains 7 distinct verified credentials (`Assets/Certificates/certificate1.webp` through `certificate7.webp`): Build Intelligent Agents / Google Agent Development Kit (GDG Bath Spa University UAE, 26 Nov 2025); Dream vs Reality AI Battle (GDGoC Bath Spa University RAK, 09 Feb 2026); Node.js Essential Training (LinkedIn Learning, 06 Jan 2026); Designing RESTful APIs (LinkedIn Learning, 06 Jan 2026); Introduction to JavaScript (Sololearn, 04 Apr 2024); Python Intermediate (Sololearn, 04 Dec 2024); Python Tkinter (Great Learning Academy, Dec 2024).
 
 ## Links, Coordinates & Verified Profiles
 - **Primary Website:** https://www.abdullahexe.online

@@ -67,7 +67,7 @@ export function startHeadline(section: HTMLElement, title: HTMLElement, canvas: 
   const camera = new PerspectiveCamera(FOV, 1, 10, 10000);
   const sun = new DirectionalLight('#ffffff', 2.2);
   sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(phone ? 1024 : 2048);
+  sun.shadow.mapSize.setScalar(1024);
   scene.add(new AmbientLight('#ffffff', 1.6), sun, sun.target);
   const shade = new ShadowMaterial({ opacity: 1 });
   const wall = new Mesh(new PlaneGeometry(1, 1), shade);
@@ -97,7 +97,7 @@ export function startHeadline(section: HTMLElement, title: HTMLElement, canvas: 
   function build() {
     const box = section.getBoundingClientRect();
     const { width, height } = box;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.75 : 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 1.75));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     // At this distance one unit at z = 0 is exactly one CSS pixel.
@@ -207,6 +207,7 @@ export function startHeadline(section: HTMLElement, title: HTMLElement, canvas: 
   window.addEventListener('pointermove', (event) => {
     const point = toScene(event);
     if (event.pointerType === 'mouse') {
+      if (Math.abs(point.y) < canvas.clientHeight / 2) busyUntil = performance.now() + 700;
       world.mouse = Math.abs(point.y) < canvas.clientHeight ? point : null;
       light.x = -point.x / canvas.clientWidth;
       light.y = -point.y / canvas.clientHeight;
@@ -238,13 +239,21 @@ export function startHeadline(section: HTMLElement, title: HTMLElement, canvas: 
   document.documentElement.addEventListener('pointerleave', () => (world.mouse = null));
 
   let last = 0;
+  let busyUntil = 0;
   let visible = true;
   let frame = 0;
   function draw(now: number) {
+    // Resting letters only bob a little: half of the frames is enough and saves the battery.
+    const resting = now > busyUntil && !grab;
+    if (resting && now - last < 30) {
+      frame = requestAnimationFrame(draw);
+      return;
+    }
     frame = 0;
     const dt = Math.min((now - last) / 1000, 1 / 20);
     last = now;
     const letters = blocks.map((b) => b.letter);
+    if (letters.some((l) => l.loose || l.held)) busyUntil = now + 500;
     // Two small steps keep fast letters from jumping through each other.
     step(letters, world, dt / 2);
     step(letters, world, dt / 2);

@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { PLACES } from './src/data/city.ts';
 import { PROJECTS } from './src/data/projects.ts';
+import { skyline } from './src/lib/skyline.ts';
 import { cityList, featuredCard, filterChips, projectCard } from './src/lib/render-projects.ts';
 
 const PAGES = ['index', 'about', 'skills', 'logs', 'work', '404', 'city'];
@@ -21,6 +22,7 @@ function partials(): Plugin {
           .replace(/<!-- include ([a-z]+) -->/g, (_, name: string) =>
             readFileSync(resolve(dir, `${name}.html`), 'utf8'),
           )
+          .replace('<!-- skyline -->', skyline)
           .replace('<!-- projects all -->', () => PROJECTS.map(projectCard).join(''))
           .replace('<!-- city list -->', () => cityList(PLACES))
           .replace('<!-- projects filters -->', () => filterChips(PROJECTS))
@@ -42,8 +44,40 @@ function partials(): Plugin {
   };
 }
 
+/** Only the icons that are used, as small masks. The whole icon font would be 190 KB. */
+function icons(): Plugin {
+  const id = '\0virtual:icons.css';
+  const files = Object.fromEntries(
+    globSync('node_modules/remixicon/icons/**/*.svg', { cwd: import.meta.dirname }).map((file) => [
+      basename(file, '.svg'),
+      resolve(import.meta.dirname, file),
+    ]),
+  );
+  return {
+    name: 'icons',
+    resolveId: (source) => (source === 'virtual:icons.css' ? id : undefined),
+    load(source) {
+      if (source !== id) return;
+      const used = new Set<string>();
+      for (const file of globSync(['*.html', 'src/**/*.{html,ts}'], { cwd: import.meta.dirname })) {
+        const text = readFileSync(resolve(import.meta.dirname, file), 'utf8');
+        for (const [, name] of text.matchAll(/\bri-([a-z0-9-]+)/g)) used.add(name!);
+      }
+      const rules = [...used].map((name) => {
+        const file = files[name];
+        if (!file) throw new Error(`There is no icon called ri-${name}`);
+        const svg = encodeURIComponent(readFileSync(file, 'utf8')).replaceAll("'", '%27');
+        return `.ri-${name}{--icon:url("data:image/svg+xml,${svg}")}`;
+      });
+      return `@layer base{[class^='ri-']{display:inline-block;width:1em;height:1em;line-height:1;vertical-align:-0.14em;background:currentColor;mask:var(--icon) center/contain no-repeat;flex-shrink:0}
+@media (forced-colors:active){[class^='ri-']{background:CanvasText}}
+${rules.join('\n')}}`;
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [partials(), tailwindcss()],
+  plugins: [icons(), partials(), tailwindcss()],
   build: {
     rolldownOptions: {
       input: PAGES.map((page) => resolve(import.meta.dirname, `${page}.html`)),

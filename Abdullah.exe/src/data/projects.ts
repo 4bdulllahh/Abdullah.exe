@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Online Jackaroo with friends, in a warm 3D majlis',
     kinds: ['web', 'games'],
     color: 'red',
-    image: 'JackarooArena.jpg',
+    image: 'JackarooArena.webp',
     problem:
       'Jackaroo is a loud board game you play around a table. Playing online with friends far away should feel the same, without accounts or downloads.',
     built:
@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Turn any link into a tiny world you can scan',
     kinds: ['web'],
     color: 'green',
-    image: 'QRscape.jpg',
+    image: 'QRscape.webp',
     problem: 'QR codes are ugly. They sit on posters and menus and nobody looks at them twice.',
     built:
       'Paste a link and it grows a calm voxel world: a bonsai, a koi pond, a Venice canal and 27 more. From the side it is a little world. From straight above it is a working QR code. The link itself decides every detail, so the same link always grows the same world. Download it as a GIF or put it on a website with one line of code.',
@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
     tagline: '55 private PDF & image tools, zero uploads',
     kinds: ['web'],
     color: 'red',
-    image: 'DocSanitize.jpg',
+    image: 'DocSanitize.webp',
     problem:
       "Every free PDF tool online wants you to upload your contract, passport scan or payslip to someone else's server, and photos quietly carry the GPS location they were taken at.",
     built:
@@ -99,7 +99,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Type to weave a sports car through traffic',
     kinds: ['web', 'games'],
     color: 'pink',
-    image: 'Typencut.jpg',
+    image: 'Typencut.webp',
     problem:
       'Typing trainers are boring drills, and browser racing games mean downloads, accounts or a pile of asset files.',
     built:
@@ -128,7 +128,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Safe, compliant cold email for small businesses',
     kinds: ['web', 'ai'],
     color: 'green',
-    image: 'HomingPigeon.jpg',
+    image: 'HomingPigeon.webp',
     problem:
       "Small businesses burn their domain reputation on outreach they don't understand, and end up permanently in spam folders.",
     built:
@@ -155,7 +155,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Computer vision driving physical hardware',
     kinds: ['hardware', 'ai'],
     color: 'purple',
-    image: 'FaceTracking.jpg',
+    image: 'FaceTracking.webp',
     problem: 'I wanted to find out where software stops and the physical world starts.',
     built:
       'A 3D-printed two-axis turret driven by two servos. A Python process reads the laptop camera, detects faces in real time with OpenCV, converts their position into servo angles and streams those over serial to an Arduino running the motor control firmware. The repository holds the CAD files, the firmware, the vision code and the wiring diagrams.',
@@ -168,7 +168,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Finds CS2 trade-ups and skins priced below usual',
     kinds: ['web', 'ai'],
     color: 'orange',
-    image: 'Imbalance.jpg',
+    image: 'Imbalance.webp',
     problem:
       'Working out whether a CS2 trade-up makes money means juggling prices, odds, wear values and marketplace fees by hand.',
     built:
@@ -182,7 +182,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Makes Claude Code spend fewer tokens',
     kinds: ['ai'],
     color: 'orange',
-    image: 'ration.jpg',
+    image: 'ration.webp',
     problem: 'AI coding tools use their most expensive model for everything, even for finding a file.',
     built:
       'A plugin for Claude Code. Type /ration and easy jobs such as searching, reading and running tests go to cheaper models, while hard thinking stays on the model you chose. Replies get shorter too. It needs nothing else installed and works on Windows, macOS and Linux.',
@@ -195,7 +195,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Where companies hire university students',
     kinds: ['web'],
     color: 'blue',
-    image: 'SkillBridge.jpg',
+    image: 'SkillBridge.webp',
     problem:
       'Students have skills but no clients, and small companies want affordable help but do not know where to find students.',
     built:
@@ -212,7 +212,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Free, private invoicing in the browser',
     kinds: ['web'],
     color: 'orange',
-    image: 'Paperless.jpg',
+    image: 'Paperless.webp',
     problem:
       "Freelancers and small businesses either pay a monthly fee for invoicing software or hand-build invoices in Word that miss what their country's tax law requires.",
     built:
@@ -241,7 +241,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Google Maps lead finder with AI scoring, no API key',
     kinds: ['web', 'ai'],
     color: 'blue',
-    image: 'GeoHarvest.jpg',
+    image: 'GeoHarvest.webp',
     problem:
       'Lead databases are expensive, and the official Google Maps API charges per request and stops at about 120 results per search.',
     built:
@@ -266,7 +266,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Your webcam as Matrix digital rain',
     kinds: ['web'],
     color: 'green',
-    image: 'Matrixii.jpg',
+    image: 'Matrixii.webp',
     problem:
       "ASCII and Matrix video filters usually mean uploading your face or footage to someone else's server, or installing an editor.",
     built:
@@ -292,7 +292,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Marketing site for a UAE shade-structure company',
     kinds: ['web'],
     color: 'orange',
-    image: 'PerfectShades.jpg',
+    image: 'PerfectShades.webp',
     problem:
       'A UAE company building car park shades, pergolas and canopies, and doing home maintenance, needed a modern site that turns visitors into enquiries.',
     built:
@@ -319,7 +319,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Swedish furniture storefront with a real payment wall',
     kinds: ['web'],
     color: 'red',
-    image: 'Dekor.jpg',
+    image: 'Dekor.webp',
     problem:
       'A furniture brand needed to sell online without their catalogue looking like every other template store.',
     built:
@@ -332,7 +332,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Real estate portfolio with a CRM and analytics behind it',
     kinds: ['web', 'ai'],
     color: 'blue',
-    image: 'HannahMorgan.jpg',
+    image: 'HannahMorgan.webp',
     problem: "An agent's portfolio site is useless if the leads it generates then die in an inbox.",
     built:
       'A luxury real estate site for a UAE coastline agent, built as a React single-page app on Base44 with Vite and Tailwind. An on-page AI assistant qualifies buyers conversationally (budget, emirate, beachfront or skyline) and routes them to the right listings or the enquiry form. Behind it sits a private CRM for tracking leads through the pipeline and an analytics dashboard showing where enquiries actually come from.',
@@ -360,7 +360,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Property marketing with 3D visuals',
     kinds: ['web'],
     color: 'blue',
-    image: 'Prime.jpg',
+    image: 'Prime.webp',
     problem: "Property listings are dull, and dull listings don't convert.",
     built:
       'A marketing site with GSAP-driven scroll animation, Three.js visuals and a MySQL-backed listings database, wrapped in a lead capture flow that actually gets used.',
@@ -372,7 +372,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Machine learning on messy clinical data',
     kinds: ['ai'],
     color: 'green',
-    image: 'stroke.jpg',
+    image: 'stroke.webp',
     problem:
       'Predicting stroke risk from a real, imbalanced clinical dataset where the interesting cases are rare.',
     built:
@@ -390,7 +390,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Bilingual B2B site for a Sharjah uniform maker',
     kinds: ['web'],
     color: 'pink',
-    image: 'Uniformers.jpg',
+    image: 'Uniformers.webp',
     problem: 'I was pitching a company whose online presence undercut every word of the pitch.',
     built:
       'The full company website for a uniform, workwear and merchandise manufacturer in Sharjah, product categories, services, a size guide and a request-a-quote flow, in English and Arabic. Designed and built while I was working their sales floor; the project that turned me from a salesperson who dabbled into a developer.',
@@ -402,7 +402,7 @@ export const PROJECTS: Project[] = [
     tagline: 'This site, designed and built by hand',
     kinds: ['web'],
     color: 'green',
-    image: 'Portfolio.jpg',
+    image: 'Portfolio.webp',
     problem:
       'A template portfolio says nothing about how you build. I wanted the site itself to be the first project a visitor judges.',
     built:
@@ -418,7 +418,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Verify leads before you spend time on them',
     kinds: ['web', 'ai'],
     color: 'orange',
-    image: 'LeadPulse.jpg',
+    image: 'LeadPulse.webp',
     problem:
       "Old lead lists rot. Cold calling or emailing contacts whose addresses and websites no longer exist wrecks your sender reputation and wastes a sales team's day.",
     built:
@@ -446,7 +446,7 @@ export const PROJECTS: Project[] = [
     tagline: 'My first real client',
     kinds: ['web'],
     color: 'pink',
-    image: 'Habibi.jpg',
+    image: 'Habibi.webp',
     problem: 'A local bakery with great products and no way for anyone to find them online.',
     built:
       "A responsive site built for my local bakery, the project that started my lead generation and taught me how to work with a client who doesn't speak in technical terms.",
@@ -458,7 +458,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Android wiki for supercar manufacturers',
     kinds: ['mobile'],
     color: 'orange',
-    image: 'SuperCar App.jpg',
+    image: 'SuperCar App.webp',
     problem: 'I wanted to learn Android properly, and I wanted to look at cars.',
     built:
       'A native Android wiki app covering the history and specs of the major supercar manufacturers, built with Material UI components and proper lifecycle handling.',
@@ -475,7 +475,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Live API consumption on Android',
     kinds: ['mobile'],
     color: 'yellow',
-    image: 'Trivia.jpg',
+    image: 'Trivia.webp',
     problem: 'Coursework that needed to prove I could talk to a real API, not a hardcoded array.',
     built:
       'A Kotlin app that pulls random trivia questions from a live REST API with selectable difficulty levels, handling loading states, errors and configuration changes properly.',
@@ -488,7 +488,7 @@ export const PROJECTS: Project[] = [
     tagline: 'A solo indie game, start to finish',
     kinds: ['games'],
     color: 'purple',
-    image: 'DndK.jpg',
+    image: 'DndK.webp',
     problem: 'I wanted to know whether I could finish a game on my own rather than abandon it at 60%.',
     built:
       'A complete indie game built solo in Unity, gameplay scripting in C#, physics, animation and level design, then shipped publicly to itch.io.',
@@ -500,7 +500,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Branching horror with multiple endings',
     kinds: ['games'],
     color: 'red',
-    image: 'Twine.jpg',
+    image: 'Twine.webp',
     problem:
       'Interactive fiction is the cheapest way to learn how choice and consequence actually feel to a player.',
     built:
@@ -518,7 +518,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Real-time multiplayer card game',
     kinds: ['web', 'games'],
     color: 'purple',
-    image: 'Bound.jpg',
+    image: 'Bound.webp',
     problem:
       'Our uni friend group played a house-rules version of Hokm between every lecture, and we were tired of carrying a deck around (and being side-eyed by lecturers).',
     built:
@@ -535,7 +535,7 @@ export const PROJECTS: Project[] = [
     tagline: 'Ten generative sketches in p5.js',
     kinds: ['web', 'games'],
     color: 'pink',
-    image: 'CreativeCoding.jpg',
+    image: 'CreativeCoding.webp',
     problem:
       'I wanted to get comfortable drawing with code (motion, pixels, sound and data), not just laying out boxes on a page.',
     built:

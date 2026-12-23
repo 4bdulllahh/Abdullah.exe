@@ -137,6 +137,11 @@ export function startCity(root: HTMLElement) {
       find('links').querySelector<HTMLElement>('a, button')?.click();
     }
   });
+  // A clicked button would keep the focus, and Space would press it again instead of jumping.
+  // Presses with the keyboard have no click count, so tabbing around still works.
+  document.addEventListener('click', (event) => {
+    if (event.detail && !busy() && (event.target as Element).closest('button')) canvas.focus();
+  });
   window.addEventListener('keyup', (event) => held.delete(KEYS[event.code] ?? ''));
   window.addEventListener('blur', () => held.clear());
 

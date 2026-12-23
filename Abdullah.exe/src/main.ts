@@ -1,8 +1,10 @@
+import 'virtual:icons.css';
 import { reduceMotion } from './lib/motion';
 import { initCertRail } from './ui/cert-rail';
 import { initClue } from './ui/clue';
 import { initContactForm } from './ui/contact-form';
 import { initCursor } from './ui/cursor';
+import { initFolk } from './ui/folk';
 import { initHop } from './ui/hop';
 import { initLeanAway } from './ui/lean-away';
 import { initMobileMenu, initProgressBar, initProjectFilter, initReveal } from './ui/page';
@@ -26,14 +28,28 @@ initCertRail();
 initProjectFilter();
 initTilt();
 initContactForm();
+initFolk();
+
+/** The visitor asked for less data, or the device is very small. */
+const { connection, deviceMemory = 8 } = navigator as Navigator & {
+  connection?: { saveData?: boolean };
+  deviceMemory?: number;
+};
+const saveData = Boolean(connection?.saveData) || deviceMemory < 2;
 
 /** The 3D headline. The normal one stays in place if 3D is not available. */
 async function initHeadline() {
   const section = document.getElementById('hero');
   const title = section?.querySelector('h1');
   const canvas = document.querySelector<HTMLCanvasElement>('#headline');
-  if (!section || !title || !canvas || reduceMotion) return () => {};
+  if (!section || !title || !canvas || reduceMotion || saveData) return () => {};
   try {
+    // The 3D code is the heaviest part of the page, so everything else goes first.
+    await new Promise((ready) =>
+      'requestIdleCallback' in window
+        ? requestIdleCallback(ready, { timeout: 1500 })
+        : setTimeout(ready, 300),
+    );
     const [{ startHeadline }] = await Promise.all([import('./three/headline'), document.fonts.ready]);
     return () => {
       startHeadline(section, title, canvas);

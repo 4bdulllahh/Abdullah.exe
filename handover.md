@@ -38,6 +38,28 @@ carry on with the next milestone. The plan below is approved, including pushing 
 | M12 | Game: buildings, landmarks, clue. **Stop for review**          | M    | Done                   |
 | M13 | Device checks, speed, accessibility, icon, share image, README | M    | Done                   |
 
+## City overhaul (approved, push each milestone to `main`)
+
+The whole site is a city for little people. Text stays real HTML, everything pauses off screen, and "reduce motion" gets a still version.
+
+| #   | Milestone                                                       | Size | Status |
+| --- | --------------------------------------------------------------- | ---- | ------ |
+| C1  | Space bug in the game, "Wi-Fi", smaller pictures and icons      | M    | Done   |
+| C2  | Little people who walk, climb, work, sleep and can be picked up | M    | Done   |
+| C3  | The Climb and the contact form animation. **Stop for review**   | M    |        |
+| C4  | Skills tree                                                     | M    |        |
+| C5  | Work page as a street of buildings                              | M    |        |
+| C6  | About page                                                      | M    |        |
+| C7  | Logs page. **Stop for review**                                  | S    |        |
+| C8  | Game: buildings shaped by the type and size of the project      | M    |        |
+| C9  | Game: every building has its own personality                    | M    |        |
+| C10 | Phone, tablet and laptop checks, speed, polish                  | S    |        |
+
+- **People:** `src/lib/folk.ts` has the rules (tested), `src/ui/folk.ts` draws them, `src/ui/folk-lines.ts` has who they are and what they say.
+  They live on every `.tilt`, `.step` and `[data-home]` element. Add `data-home` to give a new block people.
+- **Icons:** write `ri-name` and the build adds only that icon (`icons()` in `vite.config.ts`). The icon font is gone.
+- **Pictures:** WebP, at most 1000 px wide.
+
 ## Game overhaul (approved, push each milestone to `main`)
 
 The user wants the hidden game to be 10 times more fun. Agreed: a cartoon 80s Group B rally car (only this one

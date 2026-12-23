@@ -2,7 +2,7 @@ import { reduceMotion } from '../lib/motion';
 
 const SIZE = 20;
 const SNAP_PADDING = 7;
-const SNAP = '.press, .filter-chip, nav a, footer a';
+const SNAP = '.press, .filter-chip, .folk, nav a, footer a';
 
 /**
  * A hard-edged block that follows the mouse. It stretches with speed, frames small buttons,
