@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://abdullahexe.online/sitemap.xml
+Sitemap: https://www.abdullahexe.online/sitemap.xml
 
 # Explicitly allow AI scrapers to read your site
 User-agent: GPTBot

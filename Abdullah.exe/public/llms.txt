@@ -99,7 +99,7 @@ Self-taught software engineer and Full Stack Developer based in the United Arab 
 - **Stack:** TypeScript, React 19, Vite, Tailwind CSS v4, Zustand, Zod, @react-pdf/renderer in a Web Worker, pdf.js, Vitest, PWA.
 
 ### 16. Abdullah.exe (This Portfolio)
-- **Live URL:** https://abdullahexe.online
+- **Live URL:** https://www.abdullahexe.online
 - **Code Repository:** https://github.com/4bdulllahh/Abdullah.exe
 - **Description:** A hand-built neo-brutalist portfolio with no framework: boot sequence, page-transition curtain, draggable auto-rolling certificate rail, filterable project grid and animated skill bars.
 - **Stack:** HTML5, CSS3, JavaScript, Tailwind CSS, SEO, Vercel.
@@ -195,8 +195,8 @@ Self-taught software engineer and Full Stack Developer based in the United Arab 
 - **Verified Certifications Tracker (`Certifications.log`):** Contains 7 distinct verified credentials (`Assets/Certificates/certificate1.jpg` through `certificate7.jpg`): Build Intelligent Agents / Google Agent Development Kit (GDG Bath Spa University UAE, 26 Nov 2025); Dream vs Reality AI Battle (GDGoC Bath Spa University RAK, 09 Feb 2026); Node.js Essential Training (LinkedIn Learning, 06 Jan 2026); Designing RESTful APIs (LinkedIn Learning, 06 Jan 2026); Introduction to JavaScript (Sololearn, 04 Apr 2024); Python Intermediate (Sololearn, 04 Dec 2024); Python Tkinter (Great Learning Academy, Dec 2024).
 
 ## Links, Coordinates & Verified Profiles
-- **Primary Website:** https://abdullahexe.online
-- **Direct CV Asset Download Path:** https://abdullahexe.online/Assets/Resume/Abdullah_Kamran_CV.pdf
+- **Primary Website:** https://www.abdullahexe.online
+- **Direct CV Asset Download Path:** https://www.abdullahexe.online/Assets/Resume/Abdullah_Kamran_CV.pdf
 - **Primary Email Address:** abdullahworkaholic@gmail.com
 - **Global GitHub Interface:** https://github.com/4bdulllahh
 - **Instagram Portal:** https://www.instagram.com/4bdulllahh/

@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The city | Abdullah.exe</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#121212" />
-    <link rel="icon" href="/Assets/images/title_icon.png" />
+    <!-- include head -->
     <link rel="stylesheet" href="/src/style.css" />
     <script src="/boot.js"></script>
     <script type="module" src="/src/main.ts"></script>
@@ -16,7 +15,7 @@
     <!-- include nav -->
 
     <main id="city" class="fixed inset-0 overflow-hidden bg-paper select-none">
-      <h1 class="sr-only">Abdullah's city: drive to a building to see the project</h1>
+      <h1 id="main" tabindex="-1" class="sr-only">Abdullah's city: drive to a building to see the project</h1>
       <canvas
         id="city-canvas"
         tabindex="-1"

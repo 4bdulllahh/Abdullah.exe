@@ -103,6 +103,10 @@ export function engine(level: number) {
 export function initSound() {
   const button = document.querySelector<HTMLElement>('[data-sound-toggle]');
   if (!button) return;
+  if (!('AudioContext' in window)) {
+    button.hidden = true;
+    return;
+  }
   try {
     on = localStorage.getItem('sound') === 'on';
   } catch {

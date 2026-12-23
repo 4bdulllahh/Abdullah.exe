@@ -35,12 +35,16 @@ carry on with the next milestone. The plan below is approved, including pushing 
 | M9 | About, Skills and Logs | M | Done |
 | M10 | Sound switch and 404 page. **Stop for review** | S | Done |
 | M11 | Game: city, car, controls | M | Done |
-| M12 | Game: buildings, landmarks, clue. **Stop for review** | M | Done, waiting for review |
-| M13 | Device checks, speed, accessibility, icon, share image, README | M | |
+| M12 | Game: buildings, landmarks, clue. **Stop for review** | M | Done |
+| M13 | Device checks, speed, accessibility, icon, share image, README | M | Done |
 
 ## Current state
 
-- **Next:** the user plays the game and reviews it. After their OK, M13 (device checks and polish).
+- **Next:** nothing planned. The site is version 2.0.0. The user still has to test on real phones and Safari,
+  and may send a new CV: replace `public/Assets/Resume/Abdullah_Kamran_CV.pdf` and keep its name.
+- **Main address:** `https://www.abdullahexe.online`. The one without `www` redirects to it.
+- **Head tags** (icons and share image) are in `src/partials/head.html`. `public/share.jpg` is a 1200 by 630
+  screenshot of the headline.
 - **Game:** `city.html`, opened by clicking the blue block on the main page 4 times or typing `drive` on any page.
   `src/lib/car.ts` is the physics (tested), `src/data/city.ts` places every project from `projects.ts` by itself
   (tested), `src/three/city-scene.ts` draws the city, `src/three/city.ts` is the game loop and controls.

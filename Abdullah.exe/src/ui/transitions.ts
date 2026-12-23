@@ -63,6 +63,7 @@ export function initPageTransitions(skipArrival: boolean) {
       event.preventDefault();
       history.pushState(null, '', link.hash);
       scrollToElement(target);
+      target.focus({ preventScroll: true });
       return;
     }
 

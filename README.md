@@ -42,7 +42,7 @@ I learn a technology because something in front of me is broken and that's what 
 | **Games** | Unity · C# · Twine / Harlowe |
 | **Design & Tooling** | Figma · Adobe Creative Suite · Git · GitHub · Vite · Vercel · Vitest · Playwright · pytest · GitHub Actions |
 
-The full breakdown, with the project each skill was used on, is at [abdullahexe.online/skills.html](https://abdullahexe.online/skills.html).
+The full breakdown, with the project each skill was used on, is at [abdullahexe.online/skills.html](https://www.abdullahexe.online/skills.html).
 
 ## Featured work
 
@@ -58,26 +58,36 @@ The full breakdown, with the project each skill was used on, is at [abdullahexe.
 | [**Face-Tracking Laser**](https://github.com/4bdulllahh/Face-Tracking-Laser) | 3D-printed servo turret driven by real-time face detection. Python, OpenCV, Arduino |
 | [**LeadPulse**](https://github.com/4bdulllahh/LeadPulse) | Desktop lead-list verifier for cold outreach teams. Python, asyncio |
 | [**GeoHarvest**](https://github.com/4bdulllahh/GeoHarvest) | Google Maps lead finder with AI lead scoring, no API key. Python, PyQt6, httpx |
+| [**SkillBridge**](https://skillbridge-web-app.vercel.app) | Marketplace where companies hire students. I was project manager and external relations manager |
 | [**Typencut**](https://typencut-two.vercel.app) | 3D typing game that steers a sports car through traffic. TypeScript, Next.js, Three.js |
 | [**Matrixii**](https://matrixii.vercel.app) | Turns your webcam or any video into Matrix rain in the browser. JavaScript, Canvas |
 | [**Imbalance**](https://github.com/4bdulllahh/imbalance) | CS2 trade-up and price finder that runs on your PC. TypeScript, Next.js, SQLite |
 | [**ration**](https://github.com/4bdulllahh/ration) | Claude Code plugin that saves tokens. Shell |
 | [**Stroke Prediction**](https://www.kaggle.com/code/abood186/stroke-prediction-using-randomforestclassifier) | RandomForest classifier on clinical data. Python, pandas, scikit-learn |
 
-All 28 projects are at [abdullahexe.online/work.html](https://abdullahexe.online/work.html).
+All 28 projects are at [abdullahexe.online/work.html](https://www.abdullahexe.online/work.html).
 
 ## About this repo
 
-This is the source for my portfolio at [abdullahexe.online](https://abdullahexe.online): a hand-built, neo-brutalist site made with TypeScript, Vite and Tailwind CSS.
+[![CI](https://github.com/4bdulllahh/Abdullah.exe/actions/workflows/ci.yml/badge.svg)](https://github.com/4bdulllahh/Abdullah.exe/actions/workflows/ci.yml)
+
+This is the source for my portfolio, version 2.0.0, live at [abdullahexe.online](https://www.abdullahexe.online). It is a neo-brutalist site made with TypeScript, Vite, Tailwind CSS and Three.js, with no framework. See [what is new in 2.0.0](docs/releases/v2.0.0.md).
+
+- **A 3D headline** you can smash, drag and throw, with its own small physics engine.
+- **A hidden driving game** where every project is a building. I won't say how to get in.
+- **Light and dark themes,** optional sound, and a calm version for people who ask for less motion.
+- **One project list.** Add a project to `src/data/projects.ts` and it gets a card, a filter count and a building.
 
 ```
 Abdullah.exe/
-├── index.html, about.html, skills.html, logs.html, work.html
-├── src/partials/   the menu and footer every page shares
-├── src/ui/         cursor, page transitions, certificate rail, contact form
-├── src/lib/        logic with no page code, tested
-├── src/style.css   colours, fonts and custom styles
-└── public/         images, certificates, resume
+├── *.html          the pages, including 404 and the game
+├── src/data/       projects and the city plan
+├── src/lib/        physics and other logic with no page code, tested
+├── src/three/      the 3D headline and the city
+├── src/ui/         cursor, sound, themes, page changes, contact form
+├── src/partials/   the menu, footer and head tags every page shares
+├── src/style.css   colours, fonts and the 3D blocks
+└── public/         images, certificates, CV, icons
 ```
 
 To run it locally (needs Node 24):
@@ -87,6 +97,8 @@ cd Abdullah.exe
 npm install
 npm run dev
 ```
+
+`npm run check` runs the linter, type check, tests and build.
 
 ## Contact
 
