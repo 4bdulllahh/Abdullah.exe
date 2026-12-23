@@ -30,11 +30,11 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
 
-  <body class="font-display text-neo-black antialiased selection:bg-neo-black selection:text-neo-yellow">
+  <body class="font-display text-ink antialiased selection:bg-neo-black selection:text-neo-yellow">
     <!-- include nav -->
 
     <header class="mx-auto max-w-7xl px-4 pt-36 pb-16">
-      <div class="mb-6 inline-block rotate-[-2deg] border-2 border-black bg-neo-white px-4 py-1 shadow-hard">
+      <div class="mb-6 inline-block rotate-[-2deg] border-2 border-line bg-paper px-4 py-1 shadow-hard">
         <span class="mr-2 bg-black px-2 font-mono font-bold text-neo-green">&#9679;</span>
         <span class="font-mono font-bold">FILE: WORK.DB</span>
       </div>
@@ -42,11 +42,11 @@
       <h1
         class="mb-8 text-[15vw] leading-[0.82] font-black tracking-tighter uppercase md:text-[length:min(11vw,13.2rem)]"
       >
-        SELECTED<br /><span class="text-white" style="-webkit-text-stroke: 3px black">WORKS</span>
+        SELECTED<br /><span class="text-paper" style="-webkit-text-stroke: 3px var(--line)">WORKS</span>
       </h1>
 
       <p
-        class="max-w-3xl rotate-1 border-2 border-black bg-neo-yellow p-5 font-mono text-lg shadow-hard md:text-xl"
+        class="max-w-3xl rotate-1 border-2 border-line bg-neo-yellow p-5 font-mono text-lg shadow-hard md:text-xl"
       >
         27 projects across web, mobile, machine learning, hardware and games. Each one lists the problem it
         solved, not just the framework it used.
@@ -59,7 +59,7 @@
           type="button"
           data-filter="all"
           aria-pressed="true"
-          class="filter-chip cursor-hover border-4 border-black bg-neo-black px-6 py-3 font-mono text-sm font-bold text-white shadow-hard transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+          class="filter-chip cursor-hover press border-4 border-line bg-neo-black px-6 py-3 font-mono text-sm font-bold text-white shadow-hard"
         >
           ALL
         </button>
@@ -67,7 +67,7 @@
           type="button"
           data-filter="web"
           aria-pressed="false"
-          class="filter-chip cursor-hover border-4 border-black bg-white px-6 py-3 font-mono text-sm font-bold text-black shadow-hard transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
         >
           WEB
         </button>
@@ -75,7 +75,7 @@
           type="button"
           data-filter="mobile"
           aria-pressed="false"
-          class="filter-chip cursor-hover border-4 border-black bg-white px-6 py-3 font-mono text-sm font-bold text-black shadow-hard transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
         >
           MOBILE
         </button>
@@ -83,7 +83,7 @@
           type="button"
           data-filter="ai"
           aria-pressed="false"
-          class="filter-chip cursor-hover border-4 border-black bg-white px-6 py-3 font-mono text-sm font-bold text-black shadow-hard transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
         >
           AI &amp; DATA
         </button>
@@ -91,7 +91,7 @@
           type="button"
           data-filter="hardware"
           aria-pressed="false"
-          class="filter-chip cursor-hover border-4 border-black bg-white px-6 py-3 font-mono text-sm font-bold text-black shadow-hard transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
         >
           HARDWARE
         </button>
@@ -99,7 +99,7 @@
           type="button"
           data-filter="games"
           aria-pressed="false"
-          class="filter-chip cursor-hover border-4 border-black bg-white px-6 py-3 font-mono text-sm font-bold text-black shadow-hard transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
         >
           GAMES
         </button>
@@ -116,13 +116,13 @@
           href="https://github.com/4bdulllahh"
           target="_blank"
           rel="noopener"
-          class="cursor-hover inline-flex items-center justify-center gap-3 border-4 border-black bg-neo-black px-8 py-5 font-mono text-lg font-bold text-white shadow-hard-lg transition-all hover:translate-x-1 hover:translate-y-1 hover:bg-neo-yellow hover:text-black hover:shadow-none md:px-12 md:py-6 md:text-xl"
+          class="cursor-hover press inline-flex items-center justify-center gap-3 border-4 border-line bg-neo-black px-8 py-5 font-mono text-lg font-bold text-white shadow-hard-lg hover:bg-neo-yellow hover:text-black md:px-12 md:py-6 md:text-xl"
         >
           <i class="ri-github-fill text-2xl"></i> VIEW ALL REPOS ON GITHUB
         </a>
         <a
           href="/index.html#contact"
-          class="cursor-hover inline-flex items-center justify-center gap-3 border-4 border-black bg-neo-yellow px-8 py-5 font-mono text-lg font-bold text-black shadow-hard-lg transition-all hover:translate-x-1 hover:translate-y-1 hover:bg-neo-pink hover:shadow-none md:px-12 md:py-6 md:text-xl"
+          class="cursor-hover press inline-flex items-center justify-center gap-3 border-4 border-line bg-neo-yellow px-8 py-5 font-mono text-lg font-bold text-black shadow-hard-lg hover:bg-neo-pink md:px-12 md:py-6 md:text-xl"
         >
           START A CONVERSATION <i class="ri-arrow-right-line text-2xl"></i>
         </a>

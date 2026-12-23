@@ -2,6 +2,11 @@
 // With JavaScript off, neither class is added and the page shows plainly.
 (function () {
   var root = document.documentElement;
+  try {
+    if (localStorage.getItem('theme') === 'dark') root.dataset.theme = 'dark';
+  } catch (e) {
+    // Storage is blocked: stay on the light theme.
+  }
   if (!document.currentScript.hasAttribute('data-boot')) {
     root.classList.add('transition-page');
     return;

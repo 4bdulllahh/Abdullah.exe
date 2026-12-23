@@ -15,10 +15,6 @@
   --color-neo-black: #121212;
   --font-display: 'Space Grotesk Variable', sans-serif;
   --font-mono: 'JetBrains Mono Variable', monospace;
-  --shadow-hard: 4px 4px 0 0 #000;
-  --shadow-hard-sm: 2px 2px 0 0 #000;
-  --shadow-hard-lg: 8px 8px 0 0 #000;
-  --shadow-hard-xl: 12px 12px 0 0 #000;
 }
 
 /* ==========================================================================
@@ -28,20 +24,151 @@
    page-transition curtain and the certificate rail.
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   Base
-   -------------------------------------------------------------------------- */
-body {
-  cursor: none;
-  /*use a custom cursor */
-  background-color: #fffdf5;
-  background-image:
-    radial-gradient(#000 1px, transparent 1px), linear-gradient(to right, #e5e5e5 1px, transparent 1px),
-    linear-gradient(to bottom, #e5e5e5 1px, transparent 1px);
-  background-size:
-    40px 40px,
-    100px 100px,
-    100px 100px;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fffdf5;
+  --surface: #ffffff;
+  --ink: #121212;
+  --line: #000000;
+  --muted: #4b5563;
+  --side: #000000;
+  --dot: #000000;
+  --grid: #e5e5e5;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #141414;
+  --surface: #222222;
+  --ink: #fffdf5;
+  --line: #fffdf5;
+  --muted: #c4c4c4;
+  --side: #a855f7;
+  --dot: #5c5c5c;
+  --grid: #242424;
+}
+
+/* Animatable, so blocks can sink and swing smoothly. */
+@property --depth {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --lx {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+@property --ly {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@layer base {
+  body {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(var(--dot) 1px, transparent 1px),
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size:
+      40px 40px,
+      100px 100px,
+      100px 100px;
+  }
+  /* Text on a neon block is always black, in both themes. */
+  .bg-neo-yellow,
+  .bg-neo-pink,
+  .bg-neo-blue,
+  .bg-neo-green,
+  .bg-neo-purple,
+  .bg-neo-orange,
+  .bg-neo-red,
+  .bg-\(--accent\) {
+    color: #121212;
+  }
+  .bg-surface,
+  .bg-paper {
+    color: var(--ink);
+  }
+  .bg-neo-black,
+  .bg-black {
+    --muted: #c4c4c4;
+  }
+  :focus-visible {
+    outline: 4px solid var(--color-neo-blue);
+    outline-offset: 3px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}
+
+/* A solid 3D block: eight stacked slices from the face to --depth, drawn towards (--lx, --ly). */
+@utility extrude {
+  --slice: calc(var(--depth) / 8);
+  box-shadow:
+    calc(var(--slice) * 1 * var(--lx)) calc(var(--slice) * 1 * var(--ly)) 0 0 var(--side),
+    calc(var(--slice) * 2 * var(--lx)) calc(var(--slice) * 2 * var(--ly)) 0 0 var(--side),
+    calc(var(--slice) * 3 * var(--lx)) calc(var(--slice) * 3 * var(--ly)) 0 0 var(--side),
+    calc(var(--slice) * 4 * var(--lx)) calc(var(--slice) * 4 * var(--ly)) 0 0 var(--side),
+    calc(var(--slice) * 5 * var(--lx)) calc(var(--slice) * 5 * var(--ly)) 0 0 var(--side),
+    calc(var(--slice) * 6 * var(--lx)) calc(var(--slice) * 6 * var(--ly)) 0 0 var(--side),
+    calc(var(--slice) * 7 * var(--lx)) calc(var(--slice) * 7 * var(--ly)) 0 0 var(--side),
+    calc(var(--slice) * 8 * var(--lx)) calc(var(--slice) * 8 * var(--ly)) 0 0 var(--side);
+}
+@utility shadow-hard-sm {
+  --depth: 4px;
+  @apply extrude;
+}
+@utility shadow-hard {
+  --depth: 7px;
+  @apply extrude;
+}
+@utility shadow-hard-lg {
+  --depth: 12px;
+  @apply extrude;
+}
+@utility shadow-hard-xl {
+  --depth: 18px;
+  @apply extrude;
+}
+
+/* Buttons rise a little under the mouse and sink all the way in when pressed. */
+.press {
+  transition:
+    translate 0.18s cubic-bezier(0.3, 1.6, 0.5, 1),
+    --depth 0.18s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background-color 0.15s,
+    color 0.15s;
+}
+.press:hover {
+  --depth: 10px;
+  translate: -3px -3px;
+}
+.press:active {
+  --depth: 0px;
+  translate: 7px 7px;
+  transition-duration: 0.05s;
+}
+
+/* The theme change wipes across the screen from the switch as a growing square. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Nothing should ever push the page sideways on a phone. `clip` rather than
@@ -159,13 +286,37 @@ body {
    -------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  translate: 0 60px;
+  transition:
+    opacity 0.5s,
+    translate 0.7s cubic-bezier(0.2, 1.3, 0.4, 1);
 }
 
 .reveal.active {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
+}
+
+/* Cards lean towards the mouse (see ui/tilt.ts) and their sides swing the other way. */
+.tilt {
+  --depth: 10px;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    opacity 0.5s,
+    translate 0.7s cubic-bezier(0.2, 1.3, 0.4, 1),
+    --depth 0.25s,
+    --lx 0.25s ease-out,
+    --ly 0.25s ease-out;
+}
+.tilt.is-tilting {
+  --depth: 20px;
+  z-index: 5;
+}
+.tilt h3,
+.tilt .project-card-footer {
+  transform: translateZ(28px);
 }
 
 /* --------------------------------------------------------------------------
@@ -410,7 +561,7 @@ body {
 
   .reveal {
     opacity: 1;
-    transform: none;
+    translate: none;
   }
 
   #preloader,
