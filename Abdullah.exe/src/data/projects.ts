@@ -10,6 +10,8 @@ export interface Project {
   image?: string;
   problem: string;
   built: string;
+  /** Set when I ran the project instead of coding it. */
+  managed?: true;
   note?: string;
   stack: string[];
   links: { label: string; url: string }[];
@@ -187,6 +189,23 @@ export const PROJECTS: Project[] = [
     note: 'Free and MIT licensed.',
     stack: ['Shell', 'Claude Code', 'AI Agents', 'GitHub Actions'],
     links: [{ label: 'VIEW CODE', url: 'https://github.com/4bdulllahh/ration' }],
+  },
+  {
+    name: 'SkillBridge',
+    tagline: 'Where companies hire university students',
+    kinds: ['web'],
+    color: 'blue',
+    image: 'SkillBridge.jpg',
+    problem:
+      'Students have skills but no clients, and small companies want affordable help but do not know where to find students.',
+    built:
+      'I was the project manager and external relations manager, and a teammate wrote the code. The result is a marketplace where students list their skills, companies send hire requests, and career guides are for sale.',
+    managed: true,
+    stack: ['Project management', 'External relations', 'Node.js', 'Express', 'MongoDB'],
+    links: [
+      { label: 'OPEN PROJECT', url: 'https://skillbridge-web-app.vercel.app' },
+      { label: 'VIEW CODE', url: 'https://github.com/4bdulllahh/skillbridge-web-app' },
+    ],
   },
   {
     name: 'Paperless',

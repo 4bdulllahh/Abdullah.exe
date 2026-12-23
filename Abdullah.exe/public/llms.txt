@@ -163,12 +163,17 @@ Self-taught software engineer and Full Stack Developer based in the United Arab 
 - **Description:** Makes Claude Code spend fewer tokens by sending easy jobs to cheaper models and keeping replies short.
 - **Stack:** Shell, Claude Code plugins, GitHub Actions.
 
+### 28. SkillBridge (Team Project)
+- **Role**: Project manager and external relations manager. A teammate wrote the code.
+- **What it is**: A marketplace where university students list skills and companies send hire requests.
+- **Live**: https://skillbridge-web-app.vercel.app
+
 ## Site Structure
 - **/** - Landing page: hero, about summary, tech stack grid (62 nodes), experience and education logs, six selected projects, draggable certifications carousel, contact form.
 - **/about.html** - Full biography: origin story, technical beliefs, worldview, working process, life outside code, fast facts terminal.
 - **/skills.html** - Complete technical breakdown across seven categories with proficiency levels and the project each skill was used on.
 - **/logs.html** - Detailed work history, education record and verified university achievements.
-- **/work.html** - All 27 projects with the problem solved, what was built, and the stack used. Filterable by Web / Mobile / AI & Data / Hardware / Games.
+- **/work.html** - All 28 projects with the problem solved, what was built, and the stack used. Filterable by Web / Mobile / AI & Data / Hardware / Games.
 
 ## Professional Milestone Log
 

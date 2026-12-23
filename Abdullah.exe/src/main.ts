@@ -1,5 +1,6 @@
 import { reduceMotion } from './lib/motion';
 import { initCertRail } from './ui/cert-rail';
+import { initClue } from './ui/clue';
 import { initContactForm } from './ui/contact-form';
 import { initCursor } from './ui/cursor';
 import { initHop } from './ui/hop';
@@ -17,6 +18,7 @@ initSmoothScroll();
 initCursor();
 initLeanAway();
 initHop();
+initClue();
 initReveal();
 initProgressBar();
 initMobileMenu();
@@ -43,6 +45,21 @@ async function initHeadline() {
   }
 }
 
+/** The hidden driving game. The list of places stays on the page if 3D is not available. */
+async function initCity() {
+  const city = document.getElementById('city');
+  if (!city) return;
+  try {
+    const { startCity } = await import('./three/city');
+    startCity(city);
+    city.classList.add('is-ready');
+  } catch (error) {
+    console.warn('The city could not start:', error);
+    city.classList.add('is-broken');
+  }
+}
+
+void initCity();
 const headline = initHeadline();
 void playBoot().then(async (played) => {
   initPageTransitions(played);

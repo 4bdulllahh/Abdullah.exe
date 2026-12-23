@@ -768,6 +768,59 @@ body {
   max-height: 26rem;
 }
 
+/* The odd block on the main page. It cracks a little more with every click (see ui/clue.ts). */
+#clue {
+  animation: clue 5s ease-in-out infinite;
+}
+#clue:hover {
+  animation-play-state: paused;
+}
+@keyframes clue {
+  0%,
+  80%,
+  100% {
+    translate: 0 0;
+  }
+  84%,
+  92% {
+    translate: -4px 0;
+  }
+  88%,
+  96% {
+    translate: 4px -6px;
+  }
+}
+#clue .crack {
+  visibility: hidden;
+}
+#clue[data-hits] .crack:nth-child(1),
+#clue:is([data-hits='2'], [data-hits='3']) .crack:nth-child(2),
+#clue[data-hits='3'] .crack:nth-child(3) {
+  visibility: visible;
+}
+.clue-shard {
+  position: fixed;
+  z-index: 9000;
+  border: 3px solid #000;
+  pointer-events: none;
+}
+
+/* The driving game. The card of the nearest building jumps up from below the screen. */
+#city-card {
+  translate: -50% 160%;
+  visibility: hidden;
+  transition:
+    translate 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
+    visibility 0.35s;
+}
+#city-card.is-up {
+  translate: -50% 0;
+  visibility: visible;
+}
+#city.is-broken #city-start {
+  display: none;
+}
+
 /* ==========================================================================
    ACCESSIBILITY
    Anyone who asks for less motion gets none of the above.

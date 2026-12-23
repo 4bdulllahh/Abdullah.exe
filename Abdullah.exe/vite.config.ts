@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
+import { PLACES } from './src/data/city.ts';
 import { PROJECTS } from './src/data/projects.ts';
-import { featuredCard, filterChips, projectCard } from './src/lib/render-projects.ts';
+import { cityList, featuredCard, filterChips, projectCard } from './src/lib/render-projects.ts';
 
-const PAGES = ['index', 'about', 'skills', 'logs', 'work', '404'];
+const PAGES = ['index', 'about', 'skills', 'logs', 'work', '404', 'city'];
 
 /** Fills in the project lists, replaces `<!-- include nav -->` with src/partials/nav.html and marks the current page's link. */
 function partials(): Plugin {
@@ -21,8 +22,9 @@ function partials(): Plugin {
             readFileSync(resolve(dir, `${name}.html`), 'utf8'),
           )
           .replace('<!-- projects all -->', () => PROJECTS.map(projectCard).join(''))
+          .replace('<!-- city list -->', () => cityList(PLACES))
           .replace('<!-- projects filters -->', () => filterChips(PROJECTS))
-          .replace('<!-- projects count -->', String(PROJECTS.length))
+          .replaceAll('<!-- projects count -->', String(PROJECTS.length))
           .replace('<!-- projects featured -->', () =>
             PROJECTS.filter((project) => project.featured)
               .map(featuredCard)

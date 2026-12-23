@@ -64,7 +64,7 @@ The full breakdown, with the project each skill was used on, is at [abdullahexe.
 | [**ration**](https://github.com/4bdulllahh/ration) | Claude Code plugin that saves tokens. Shell |
 | [**Stroke Prediction**](https://www.kaggle.com/code/abood186/stroke-prediction-using-randomforestclassifier) | RandomForest classifier on clinical data. Python, pandas, scikit-learn |
 
-All 27 projects are at [abdullahexe.online/work.html](https://abdullahexe.online/work.html).
+All 28 projects are at [abdullahexe.online/work.html](https://abdullahexe.online/work.html).
 
 ## About this repo
 

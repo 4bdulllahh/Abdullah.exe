@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The city | Abdullah.exe</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#121212" />
+    <link rel="icon" href="/Assets/images/title_icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script src="/boot.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+
+  <body class="font-display text-ink antialiased selection:bg-neo-black selection:text-neo-yellow">
+    <!-- include nav -->
+
+    <main id="city" class="fixed inset-0 overflow-hidden bg-paper select-none">
+      <h1 class="sr-only">Abdullah's city: drive to a building to see the project</h1>
+      <canvas
+        id="city-canvas"
+        tabindex="-1"
+        aria-label="A small 3D city with a pink car"
+        class="absolute inset-0 h-full w-full touch-none outline-none"
+      ></canvas>
+
+      <div
+        id="city-intro"
+        class="absolute inset-0 flex items-center justify-center overflow-y-auto p-4 pt-24"
+      >
+        <div class="w-full max-w-xl border-4 border-line bg-surface p-6 shadow-hard-lg md:p-8">
+          <h2 class="mb-3 text-5xl leading-[0.85] font-black tracking-tighter uppercase md:text-7xl">
+            You found<br />the city
+          </h2>
+          <p class="mb-5 font-mono">Every building is something I made. Drive up to one to see what it is.</p>
+          <ul
+            class="mb-6 space-y-1 border-l-4 border-neo-purple pl-4 font-mono text-sm pointer-coarse:hidden"
+          >
+            <li><b>Arrows or WASD</b> drive</li>
+            <li><b>Shift</b> goes faster, <b>Space</b> jumps</li>
+            <li><b>Enter</b> opens the building next to you</li>
+            <li><b>R</b> puts everything back</li>
+          </ul>
+          <p class="mb-6 hidden border-l-4 border-neo-purple pl-4 font-mono text-sm pointer-coarse:block">
+            Put your thumb anywhere on the road and push where you want to go.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button
+              id="city-start"
+              type="button"
+              class="cursor-hover press border-4 border-line bg-neo-green px-8 py-4 text-2xl font-black text-black shadow-hard"
+            >
+              DRIVE
+            </button>
+            <button
+              id="city-open-list"
+              type="button"
+              class="cursor-hover press border-4 border-line bg-surface px-5 py-4 font-mono font-bold shadow-hard"
+            >
+              JUST SHOW THE LIST
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="city-hud" hidden>
+        <div class="absolute top-24 left-4 w-24 border-4 border-line bg-neo-black shadow-hard-sm md:w-40">
+          <canvas id="city-map" width="320" height="320" aria-hidden="true" class="block w-full"></canvas>
+          <p class="bg-neo-yellow px-2 py-1 text-center font-mono text-xs font-bold md:text-sm">
+            <span id="city-count" role="status"></span> FOUND
+          </p>
+        </div>
+        <div class="absolute top-24 right-4 flex flex-col gap-3">
+          <button
+            id="city-reset"
+            type="button"
+            class="cursor-hover press border-2 border-line bg-neo-blue px-3 py-2 font-mono text-sm font-bold text-black shadow-hard-sm"
+          >
+            RESET
+          </button>
+        </div>
+
+        <div
+          id="city-card"
+          role="status"
+          inert
+          class="absolute bottom-6 left-1/2 w-[min(28rem,calc(100%-2rem))] border-4 border-line bg-surface p-4 shadow-hard-lg pointer-coarse:bottom-40"
+        >
+          <p id="city-name" class="text-2xl leading-none font-black uppercase"></p>
+          <p id="city-tagline" class="mt-1 mb-3 font-mono text-sm"></p>
+          <div id="city-links" class="flex flex-wrap items-center gap-3"></div>
+        </div>
+
+        <div class="absolute right-4 bottom-6 hidden gap-4 pointer-coarse:flex">
+          <button
+            id="city-jump"
+            type="button"
+            class="press h-20 w-20 touch-none border-4 border-line bg-neo-yellow font-black text-black shadow-hard"
+          >
+            JUMP
+          </button>
+          <button
+            id="city-boost"
+            type="button"
+            class="press h-20 w-20 touch-none border-4 border-line bg-neo-pink font-black text-black shadow-hard"
+          >
+            BOOST
+          </button>
+        </div>
+        <div
+          id="city-stick"
+          hidden
+          class="pointer-events-none absolute top-0 left-0 h-28 w-28 border-4 border-white bg-black/30"
+        >
+          <i class="absolute top-1/2 left-1/2 -mt-6 -ml-6 h-12 w-12 border-4 border-black bg-neo-pink"></i>
+        </div>
+
+        <div
+          id="city-done"
+          hidden
+          role="alert"
+          class="absolute top-1/2 left-1/2 w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 border-4 border-line bg-neo-yellow p-6 shadow-hard-lg"
+        >
+          <p class="mb-2 text-4xl leading-none font-black uppercase">You found everything</p>
+          <p class="mb-5 font-mono">That is more of my work than most people ever see. Come and say hello.</p>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="/index.html#contact"
+              class="cursor-hover press border-2 border-line bg-neo-green px-3 py-2 font-mono text-sm font-bold text-black shadow-hard-sm"
+              >CONTACT ME</a
+            >
+            <button
+              id="city-done-close"
+              type="button"
+              class="cursor-hover press border-2 border-line bg-white px-3 py-2 font-mono text-sm font-bold text-black shadow-hard-sm"
+            >
+              KEEP DRIVING
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <dialog
+        id="city-list"
+        aria-label="Every place in the city"
+        data-lenis-prevent
+        class="m-auto max-h-[80dvh] w-[min(60rem,calc(100%-2rem))] overflow-y-auto border-4 border-line bg-paper p-5 text-ink backdrop:bg-black/70 md:p-8"
+      >
+        <div class="mb-5 flex items-center justify-between gap-4">
+          <h2 class="text-3xl font-black uppercase md:text-5xl">Every place</h2>
+          <button
+            id="city-close-list"
+            type="button"
+            class="cursor-hover press border-2 border-line bg-neo-pink px-3 py-2 font-mono text-sm font-bold text-black shadow-hard-sm"
+          >
+            CLOSE
+          </button>
+        </div>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- city list -->
+        </ul>
+      </dialog>
+    </main>
+  </body>
+</html>

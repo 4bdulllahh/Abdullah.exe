@@ -1,3 +1,4 @@
+import type { Place } from '../data/city';
 import type { Kind, Project } from '../data/projects';
 
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
@@ -22,14 +23,14 @@ const section = (title: string, text: string) => `
 
 /** The card on the Works page. The main six are wide and tell their story, the rest keep it behind a button. */
 export function projectCard(project: Project) {
-  const { name, tagline, kinds, problem, built, note, stack, links, featured } = project;
+  const { name, tagline, kinds, problem, built, note, stack, links, featured, managed } = project;
   const buttons = links.map(
     ({ label, url }, i) =>
       `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${label}: ${name}`)}" class="cursor-hover inline-flex items-center gap-2 border-2 border-line ${i === 0 ? 'bg-neo-black text-white' : 'bg-surface text-ink'} px-5 py-3 font-mono text-sm font-bold shadow-hard-sm press hover:bg-(--accent) hover:text-black">${escapeHtml(label)} <i class="ri-arrow-right-up-line text-lg" aria-hidden="true"></i></a>`,
   );
   const story = `
     ${section('The problem', problem)}
-    ${section('What I built', built)}
+    ${section(managed ? 'My role' : 'What I built', built)}
     ${note ? `<p class="mb-4 border-l-4 border-(--accent) pl-3 font-mono text-xs text-muted">${escapeHtml(note)}</p>` : ''}`;
   return `
 <article data-stack="${kinds.join(' ')}" ${accent(project)} class="reveal project-card tilt group border-4 border-line bg-surface shadow-hard ${featured ? 'is-wide md:col-span-2 lg:col-span-3' : ''}">
@@ -78,4 +79,15 @@ export function featuredCard(project: Project) {
     <a href="${escapeHtml(links[0]?.url ?? '/work.html')}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(name)}" class="cursor-hover flex h-12 w-12 shrink-0 items-center justify-center border-2 border-line bg-(--accent) shadow-hard-sm hover:bg-black hover:text-white press"><i class="ri-arrow-right-up-line text-2xl" aria-hidden="true"></i></a>
   </div>
 </article>`;
+}
+
+/** Every place in the driving game as plain links, for people who cannot or do not want to drive. */
+export function cityList(places: Place[]) {
+  return [...places]
+    .sort((a, b) => Number(Boolean(b.landmark)) - Number(Boolean(a.landmark)))
+    .map(
+      ({ name, tagline, color, links }) =>
+        `<li><a href="${escapeHtml(links[0]?.url ?? '/work.html')}" class="cursor-hover flex h-full flex-col border-2 border-line bg-surface p-3 hover:bg-(--accent) hover:text-black" style="--accent: var(--color-neo-${color})"><b class="uppercase">${escapeHtml(name)}</b><span class="font-mono text-xs">${escapeHtml(tagline)}</span></a></li>`,
+    )
+    .join('');
 }

@@ -33,20 +33,23 @@ carry on with the next milestone. The plan below is approved, including pushing 
 | M7 | Main page shortened | M | Done |
 | M8 | Works page | M | Done |
 | M9 | About, Skills and Logs | M | Done |
-| M10 | Sound switch and 404 page. **Stop for review** | S | Done, waiting for review |
-| M11 | Game: city, car, controls | M | |
-| M12 | Game: buildings, landmarks, clue. **Stop for review** | M | |
+| M10 | Sound switch and 404 page. **Stop for review** | S | Done |
+| M11 | Game: city, car, controls | M | Done |
+| M12 | Game: buildings, landmarks, clue. **Stop for review** | M | Done, waiting for review |
 | M13 | Device checks, speed, accessibility, icon, share image, README | M | |
 
 ## Current state
 
-- **Next:** the user reviews the finished pages. After their OK, M11 (game city, car and controls).
+- **Next:** the user plays the game and reviews it. After their OK, M13 (device checks and polish).
+- **Game:** `city.html`, opened by clicking the blue block on the main page 4 times or typing `drive` on any page.
+  `src/lib/car.ts` is the physics (tested), `src/data/city.ts` places every project from `projects.ts` by itself
+  (tested), `src/three/city-scene.ts` draws the city, `src/three/city.ts` is the game loop and controls.
+- **SkillBridge:** the user was project manager and external relations manager. A teammate wrote the code.
 - **Sound:** `src/ui/sound.ts` makes every sound in code, off by default. Reuse `play()` in the game.
 - **404 page:** reuses the 3D headline through `#hero`, `#headline` and an `h1`.
 - **Where things are:** `src/lib/letters.ts` (letter physics, tested), `src/three/headline.ts` (3D scene, loaded
   only on the main page), `src/lib/render-projects.ts` (project cards), block and theme styles at the top of `src/style.css`.
 - The 3D font is `src/assets/space-grotesk-bold.json` (A to Z, 0 to 9 and `.-&?!/_`). Reuse it for signs in the game.
-- **M12:** add the odd block that opens the game to the headline scene.
 - **Contact form:** FormSubmit works (the user got the test message on 2026-12-23) but it is slow and often times
   out: that message took 27 minutes. A failed send offers a button that opens the visitor's own email app. Moving to
   Web3Forms is still a good idea and needs an access key from the user: post to `https://api.web3forms.com/submit`

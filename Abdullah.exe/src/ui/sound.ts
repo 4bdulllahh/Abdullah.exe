@@ -1,6 +1,6 @@
 import { noteFrequency } from '../lib/notes';
 
-type Sound = 'press' | 'smash' | 'wipe' | 'note';
+type Sound = 'press' | 'smash' | 'wipe' | 'note' | 'knock' | 'jump' | 'found';
 
 let context: AudioContext | undefined;
 let output: GainNode;
@@ -64,11 +64,39 @@ export function play(sound: Sound, step = 0) {
   }
   if (sound === 'press') tone(audio, 'square', 190, 60, 0.09, 0.5);
   if (sound === 'note') tone(audio, 'triangle', noteFrequency(step), noteFrequency(step), 0.35, 0.7);
+  if (sound === 'jump') tone(audio, 'square', 180, 520, 0.18, 0.35);
+  if (sound === 'knock') {
+    noise(audio, 'lowpass', 1800, 120, 0.18, 0.7);
+    tone(audio, 'square', 140, 50, 0.12, 0.4);
+  }
+  if (sound === 'found') {
+    [0, 2, 4, 7].forEach((note, i) => window.setTimeout(() => play('note', note), i * 90));
+  }
   if (sound === 'wipe') noise(audio, 'bandpass', 300, 3500, 0.5, 0.8);
   if (sound === 'smash') {
     noise(audio, 'lowpass', 4000, 150, 0.7, 1);
     tone(audio, 'square', 120, 30, 0.35, 0.8);
   }
+}
+
+let motor: { voice: OscillatorNode; volume: GainNode } | undefined;
+
+/** The hum of the car. 0 is silent, 1 is full speed. */
+export function engine(level: number) {
+  if (!on || context?.state !== 'running') {
+    if (motor && context) motor.volume.gain.setTargetAtTime(0, context.currentTime, 0.05);
+    return;
+  }
+  if (!motor) {
+    const voice = new OscillatorNode(context, { type: 'sawtooth', frequency: 45 });
+    const filter = new BiquadFilterNode(context, { type: 'lowpass', frequency: 420 });
+    const volume = new GainNode(context, { gain: 0 });
+    voice.connect(filter).connect(volume).connect(output);
+    voice.start();
+    motor = { voice, volume };
+  }
+  motor.voice.frequency.setTargetAtTime(42 + level * 110, context.currentTime, 0.06);
+  motor.volume.gain.setTargetAtTime(level > 0 ? 0.12 + level * 0.12 : 0, context.currentTime, 0.06);
 }
 
 /** The sound switch. Off until the visitor turns it on, then remembered. */
