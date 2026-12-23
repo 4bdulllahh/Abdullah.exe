@@ -47,6 +47,17 @@ function shatter(block: HTMLElement) {
 export function initClue() {
   const block = document.getElementById('clue');
   let hits = 0;
+  const pupils = block?.querySelector<SVGElement>('.clue-pupils');
+  // The block watches the mouse.
+  if (block && pupils) {
+    window.addEventListener('pointermove', ({ clientX, clientY }) => {
+      const { left, top, width, height } = block.getBoundingClientRect();
+      const x = clientX - left - width / 2;
+      const y = clientY - top - height / 2;
+      const far = Math.max(1, Math.hypot(x, y) / 4);
+      pupils.style.transform = `translate(${x / far}px, ${y / far}px)`;
+    });
+  }
   block?.addEventListener('click', () => {
     if (hits >= HITS) return;
     hits++;

@@ -38,9 +38,31 @@ carry on with the next milestone. The plan below is approved, including pushing 
 | M12 | Game: buildings, landmarks, clue. **Stop for review** | M | Done |
 | M13 | Device checks, speed, accessibility, icon, share image, README | M | Done |
 
+## Game overhaul (approved, push each milestone to `main`)
+
+The user wants the hidden game to be 10 times more fun. Agreed: a cartoon 80s Group B rally car (only this one
+car, no unlocks), a quiet rally engine, arcade handling, a very faint car radio, minigames are deliveries, stunts
+and drifting, bowling, car football and smashing. No races. AI cars drive around. Buildings come alive when you are near, have
+a big screen, and the 6 best can be driven into. The city gets traffic, people, day, night, rain, new areas and secrets.
+Phones get lighter effects. The plain list of projects stays.
+
+| # | Milestone | Size | Status |
+| --- | --- | --- | --- |
+| G1 | Rally car, drift, flips, boost meter, camera, peeking block on the main page | L | Done |
+| G2 | Engine, tyre and crash sounds, horn, faint radio with 3 stations. **Stop for review** | M | |
+| G3 | Beach, harbour, bridge, tunnel, gravel hill, stunt park, breakable street things | L | |
+| G4 | AI traffic, people, cats, birds, day, sunset, night, rain | L | |
+| G5 | Buildings with their own look, big screens and showrooms. **Stop for review** | L | |
+| G6 | Minigames with medals and saved scores | L | |
+| G7 | Coins, UFO, secret doors, map, tutorial, device checks. **Stop for review** | M | |
+
+- **Controls:** one button (Space) jumps, drifts when steering at speed, and flips in the air. Shift boosts, C changes the camera.
+- `src/three/kit.ts` merges many coloured blocks into one model with a black edge. Use it for cars, people and buildings.
+- `src/three/rally-car.ts` is the car, `src/three/effects.ts` is smoke, sparks, flames, confetti and tyre marks.
+
 ## Current state
 
-- **Next:** nothing planned. The site is version 2.0.1. The user still has to test on real phones and Safari,
+- **Next:** the game overhaul above. The site is version 2.0.1. The user still has to test on real phones and Safari,
   and may send a new CV: replace `public/Assets/Resume/Abdullah_Kamran_CV.pdf` and keep its name.
 - **Main address:** `https://www.abdullahexe.online`. The one without `www` redirects to it.
 - **Head tags** (icons and share image) are in `src/partials/head.html`. `public/share.jpg` is a 1200 by 630

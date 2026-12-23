@@ -30,6 +30,8 @@ import { Font, type FontData } from 'three/addons/loaders/FontLoader.js';
 import fontData from '../assets/space-grotesk-bold.json';
 import { CELL, CITY, HALF, PARKS, PLACES, SLAB, TREES, type CityProp, type Place } from '../data/city';
 import type { Color as ColorName } from '../data/projects';
+import { makeEffects } from './effects';
+import { makeRallyCar } from './rally-car';
 
 export const NEON: Record<ColorName, string> = {
   yellow: '#fbff48',
@@ -399,46 +401,9 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     return group;
   });
 
-  const car = new Group();
-  const shell = new Group().add(
-    block(2.5, 0.8, 4.6, NEON.pink, 0, 0.95),
-    block(2.1, 0.85, 2.1, BLACK, 0, 1.75, -0.3),
-    block(2.2, 0.2, 2.2, NEON.yellow, 0, 2.25, -0.3),
-    block(2.7, 0.25, 0.6, NEON.yellow, 0, 2, -2.2),
-    block(0.25, 0.7, 0.25, BLACK, 0.9, 1.6, -2.2),
-    block(0.25, 0.7, 0.25, BLACK, -0.9, 1.6, -2.2),
-  );
-  const glow = (color: string, x: number, z: number) => {
-    const lamp = new Mesh(unit, new MeshBasicMaterial({ color }));
-    lamp.scale.set(0.55, 0.32, 0.12);
-    lamp.position.set(x, 1.05, z);
-    shell.add(lamp);
-  };
-  for (const x of [-0.8, 0.8]) {
-    glow('#ffffff', x, 2.36);
-    glow(NEON.red, x, -2.36);
-  }
-  const tyre = new CylinderGeometry(0.62, 0.62, 0.55, 10).rotateZ(Math.PI / 2);
-  const wheels = [1, -1].flatMap((side) =>
-    [1.45, -1.45].map((z) => {
-      const roll = new Group().add(new Mesh(tyre, material(BLACK)));
-      const cap = new Mesh(unit, material(WHITE));
-      cap.scale.set(0.6, 0.5, 0.5);
-      roll.add(cap);
-      const wheel = new Group().add(roll);
-      wheel.position.set(side * 1.3, 0.62, z);
-      return { wheel, roll, front: z > 0 };
-    }),
-  );
-  car.add(shell, ...wheels.map((w) => w.wheel));
-  scene.add(car);
-
-  const CONFETTI = phone ? 60 : 140;
-  const confetti = new InstancedMesh(unit, new MeshBasicMaterial(), CONFETTI);
-  confetti.frustumCulled = false;
-  confetti.visible = false;
-  for (let i = 0; i < CONFETTI; i++) confetti.setColorAt(i, new Color(Object.values(NEON)[i % 7]));
-  scene.add(confetti);
+  const rally = makeRallyCar(outline, font);
+  scene.add(rally.car);
+  const effects = makeEffects(scene, phone);
 
   function paint() {
     const css = getComputedStyle(document.documentElement);
@@ -464,12 +429,10 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     scene,
     camera,
     sun,
-    car,
-    shell,
-    wheels,
+    rally,
+    effects,
     propMeshes,
     signs,
-    confetti,
     paint,
     loadScreens,
   };

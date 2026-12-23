@@ -14,7 +14,7 @@ test('drives forward, reverses and has a top speed', () => {
   const top = forwardSpeed(run(undefined, { throttle: 1 }, EMPTY, 8));
   expect(top).toBeGreaterThan(30);
   expect(top).toBeLessThan(40);
-  expect(forwardSpeed(run(undefined, { throttle: 1, boost: true }, EMPTY, 8))).toBeGreaterThan(top + 15);
+  expect(forwardSpeed(run(undefined, { throttle: 1, boost: true }, EMPTY, 2))).toBeGreaterThan(top + 10);
 });
 
 test('turning right goes right as seen from behind the car', () => {
@@ -78,4 +78,29 @@ test('knocks things over and they come to rest', () => {
   expect(crate.z).toBeGreaterThan(10);
   expect(crate.asleep).toBe(true);
   expect(Object.values(crate).every((v) => typeof v === 'boolean' || Number.isFinite(v))).toBe(true);
+});
+
+test('the boost runs out, and drifting fills it again', () => {
+  const car = run(undefined, { throttle: 1, boost: true }, EMPTY, 3);
+  expect(car.boost).toBeLessThan(0.01);
+  run(car, { throttle: 1, steer: 1, jump: true }, EMPTY, 2);
+  expect(car.drifting).toBe(true);
+  expect(car.boost).toBeGreaterThan(0.6);
+});
+
+test('a drift slides more than a normal corner', () => {
+  const slip = (jump: boolean) => {
+    const car = run(run(undefined, { throttle: 1 }, EMPTY, 2), { throttle: 1, steer: 1, jump }, EMPTY, 0.6);
+    return Math.abs(car.vx * Math.cos(car.heading) - car.vz * Math.sin(car.heading));
+  };
+  expect(slip(true)).toBeGreaterThan(slip(false) * 1.5);
+});
+
+test('flips once per jump and always ends the right way up', () => {
+  const car = makeCar(0, 0, 0);
+  run(car, { jump: true }, EMPTY, 0.1);
+  run(car, {}, EMPTY, 0.1);
+  run(car, { jump: true }, EMPTY, 0.1);
+  expect(car.flip).toBeGreaterThan(0);
+  expect(run(car, {}, EMPTY, 2)).toMatchObject({ flip: 0, grounded: true, flipped: false });
 });

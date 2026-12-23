@@ -770,24 +770,94 @@ body {
 
 /* The odd block on the main page. It cracks a little more with every click (see ui/clue.ts). */
 #clue {
-  animation: clue 5s ease-in-out infinite;
+  animation: clue 7s linear infinite;
 }
-#clue:hover {
-  animation-play-state: paused;
+#clue:is(:hover, :focus-visible) {
+  animation: clue-fast 0.5s linear infinite;
 }
+/* A quick shake, a crouch, then a hop. The rest of the time it sits still. */
 @keyframes clue {
   0%,
-  80%,
+  78%,
   100% {
     translate: 0 0;
+    rotate: 12deg;
+    scale: 1;
   }
-  84%,
+  80%,
+  84% {
+    translate: -5px 0;
+    rotate: 6deg;
+  }
+  82%,
+  86% {
+    translate: 5px 0;
+    rotate: 18deg;
+  }
+  89% {
+    translate: 0 6px;
+    scale: 1.12 0.82;
+  }
+  93% {
+    translate: 0 -34px;
+    rotate: -4deg;
+    scale: 0.94 1.1;
+  }
+  97% {
+    translate: 0 3px;
+    scale: 1.1 0.88;
+  }
+}
+@keyframes clue-fast {
+  25% {
+    translate: -3px 1px;
+    rotate: 8deg;
+  }
+  75% {
+    translate: 3px -1px;
+    rotate: 16deg;
+  }
+}
+.clue-eyes {
+  transform-origin: 0 15px;
+  animation: clue-blink 3.7s steps(1) infinite;
+}
+@keyframes clue-blink {
+  0%,
   92% {
-    translate: -4px 0;
+    transform: none;
   }
-  88%,
-  96% {
-    translate: 4px -6px;
+  94%,
+  97% {
+    transform: scaleY(0.12);
+  }
+}
+/* Someone is parked behind that door: the headlights flash right before the shake. */
+.clue-lamps,
+.clue-beam {
+  opacity: 0;
+  animation: clue-lamps 7s steps(1) infinite;
+}
+#clue:is(:hover, :focus-visible) :is(.clue-lamps, .clue-beam) {
+  animation: none;
+  opacity: 1;
+}
+#clue .clue-beam {
+  fill-opacity: 0.4;
+}
+@keyframes clue-lamps {
+  66%,
+  74%,
+  100% {
+    opacity: 0;
+  }
+  63%,
+  70%,
+  77% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0;
   }
 }
 #clue .crack {
@@ -816,6 +886,9 @@ body {
 #city-card.is-up {
   translate: -50% 0;
   visibility: visible;
+}
+#city-meter.is-low {
+  background: var(--color-neo-red);
 }
 #city.is-broken #city-start {
   display: none;

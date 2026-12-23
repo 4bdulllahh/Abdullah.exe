@@ -39,6 +39,20 @@ export interface Car {
   vz: number;
   steer: number;
   grounded: boolean;
+  /** Fuel for the boost, from 0 to 1. Style fills it up. */
+  boost: number;
+  boosting: boolean;
+  drifting: boolean;
+  /** Seconds since the wheels left the ground. */
+  air: number;
+  /** How far through a flip the car is, from 0 to 1. 0 means no flip. */
+  flip: number;
+  /** x is over the nose or tail, z is a barrel roll. */
+  flipAxis: 'x' | 'z';
+  flipDir: 1 | -1;
+  flipped: boolean;
+  /** The jump button was already down, so holding it does not jump again. */
+  held: boolean;
 }
 
 export interface Input {
@@ -46,6 +60,7 @@ export interface Input {
   /** 1 is right. */
   steer: number;
   boost: boolean;
+  /** Jumps, drifts when steering at speed, and flips in the air. */
   jump: boolean;
 }
 
@@ -63,6 +78,9 @@ const BOOST = 66;
 const DRAG = 1.1;
 const GRIP = 5;
 const JUMP = 15;
+const DRIFT_GRIP = 1.7;
+const DRIFT_SPEED = 11; // Slower than this, the button jumps instead.
+const FLIP_TIME = 0.62;
 const STEP_UP = 0.9; // Higher than this is a wall.
 
 export const makeCar = (x: number, z: number, heading: number): Car => ({
@@ -75,6 +93,15 @@ export const makeCar = (x: number, z: number, heading: number): Car => ({
   vz: 0,
   steer: 0,
   grounded: true,
+  boost: 1,
+  boosting: false,
+  drifting: false,
+  air: 0,
+  flip: 0,
+  flipAxis: 'x',
+  flipDir: 1,
+  flipped: false,
+  held: false,
 });
 
 export const forwardSpeed = (car: Car) => car.vx * Math.sin(car.heading) + car.vz * Math.cos(car.heading);
@@ -144,23 +171,59 @@ export function stepCar(car: Car, input: Input, city: City, dt: number) {
   const sin = Math.sin(car.heading);
   const cos = Math.cos(car.heading);
   car.steer += (input.steer - car.steer) * Math.min(1, dt * 10);
+  const pressed = input.jump && !car.held;
+  car.held = input.jump;
+  const fill = (amount: number) => (car.boost = Math.min(1, car.boost + amount));
+  car.boosting = input.boost && input.throttle >= 0 && car.boost > 0;
+  if (car.boosting) car.boost = Math.max(0, car.boost - 0.42 * dt);
+  else fill(0.03 * dt);
 
   if (car.grounded) {
     const speed = forwardSpeed(car);
-    const push = input.throttle * (input.boost && input.throttle > 0 ? BOOST : ACCELERATION) * dt;
+    car.air = 0;
+    car.flipped = false;
+    car.drifting =
+      input.jump && (car.drifting ? speed > 5 : speed > DRIFT_SPEED && Math.abs(input.steer) > 0.3);
+    if (car.drifting) fill(0.34 * dt);
+    const push = (car.boosting ? BOOST : input.throttle * ACCELERATION) * dt;
     // Tyres roll forward but resist sliding sideways. The rest of the slide is the drift.
-    const slide = Math.exp(-GRIP * dt);
+    const slide = Math.exp(-(car.drifting ? DRIFT_GRIP : GRIP) * dt);
     const sideX = car.vx - sin * speed;
     const sideZ = car.vz - cos * speed;
     const drag = Math.exp(-DRAG * dt);
-    car.vx = (sin * (speed + push) + sideX * slide) * drag;
-    car.vz = (cos * (speed + push) + sideZ * slide) * drag;
+    // A drift turns most of the lost sideways speed into forward speed, so it stays fast.
+    const kept = car.drifting ? Math.hypot(sideX, sideZ) * (1 - slide) * 0.75 : 0;
+    car.vx = (sin * (speed + push + kept) + sideX * slide) * drag;
+    car.vz = (cos * (speed + push + kept) + sideZ * slide) * drag;
     const turn = Math.max(-1, Math.min(1, speed / 9)) / (1 + Math.abs(speed) / 70);
-    car.heading -= car.steer * 2.7 * turn * dt;
-    if (input.jump) {
+    car.heading -= car.steer * (car.drifting ? 3.1 : 2.7) * turn * dt;
+    if (pressed && !car.drifting) {
       car.vy = JUMP;
       car.grounded = false;
     }
+  } else {
+    car.air += dt;
+    car.drifting = false;
+    car.heading -= car.steer * 1.3 * dt;
+    fill(0.12 * dt);
+    if (car.boosting) {
+      car.vx += Math.sin(car.heading) * 22 * dt;
+      car.vz += Math.cos(car.heading) * 22 * dt;
+    }
+    if (pressed && !car.flipped) {
+      car.flipped = true;
+      car.flip = 0.001;
+      car.flipAxis = Math.abs(input.steer) > 0.4 ? 'z' : 'x';
+      // Turning a positive way round x drops the nose, round z it rolls to the left.
+      const forward = car.flipAxis === 'z' ? input.steer > 0 : input.throttle >= 0;
+      car.flipDir = forward ? 1 : -1;
+      car.vy = Math.max(car.vy, 0) + 9;
+      fill(0.25);
+    }
+  }
+  if (car.flip > 0) {
+    car.flip += dt / FLIP_TIME;
+    if (car.flip >= 1) car.flip = 0;
   }
 
   const oldX = car.x;
