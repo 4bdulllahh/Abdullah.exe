@@ -27,7 +27,6 @@ import {
   chance,
   covered,
   inCut,
-  terrainAt,
   tileSurface,
   type Surface,
 } from '../data/world';
@@ -91,16 +90,18 @@ export function makeWorld(scene: Scene, outline: Material) {
     }
   }
   for (const { x, z, dx, dz, r, kind } of BENDS) {
-    const parts = 8;
+    const parts = 16;
+    const lap = 0.6; // Runs on over the ground next to it, or a thin line would show between the two.
     const at = (i: number) => {
       const angle = (i / parts) * (Math.PI / 2);
-      const px = x + dx * (r - Math.cos(angle) * r);
-      const pz = z + dz * (r - Math.sin(angle) * r);
-      return [px, terrainAt(px, pz, 0) + 0.03, pz];
+      return [x + dx * r * (1 - Math.cos(angle)), 0.03, z + dz * r * (1 - Math.sin(angle))];
     };
-    const tip = [x, 0.03, z];
-    for (let i = 0; i < parts; i++) {
-      const [a, b] = dx * dz > 0 ? [at(i), at(i + 1)] : [at(i + 1), at(i)];
+    const edge = Array.from({ length: parts + 1 }, (_, i) => at(i));
+    edge.unshift([x - dx * lap, 0.03, z + dz * r]);
+    edge.push([x + dx * r, 0.03, z - dz * lap]);
+    const tip = [x - dx * lap, 0.03, z - dz * lap];
+    for (let i = 1; i < edge.length; i++) {
+      const [a, b] = dx * dz > 0 ? [edge[i - 1]!, edge[i]!] : [edge[i]!, edge[i - 1]!];
       // Two triangles for every piece of ground, so the second one here is empty.
       points.push(...tip, ...a, ...b, ...tip, ...tip, ...tip);
       kinds.push(kind);

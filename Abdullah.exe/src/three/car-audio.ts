@@ -10,7 +10,7 @@ const LOUD = {
   wind: 0.1,
   boost: 0.16,
   gravel: 0.18,
-  rain: 0.12,
+  rain: 0.035,
 };
 
 /** Firing pulses of a five cylinder engine, written into a loop. No two pulses are the same. */
@@ -85,7 +85,7 @@ export function makeCarAudio() {
       tyres: loop(noise, squeal),
       wind: loop(noise, filter('lowpass', 420)),
       boost: loop(noise, filter('bandpass', 700, 0.7)),
-      rain: loop(noise, filter('highpass', 2400, 0.4)),
+      rain: loop(noise, filter('lowpass', 1100, 0.3)),
       gravel: loop(noise, filter('bandpass', 1500, 0.5)),
     };
   }
@@ -114,6 +114,7 @@ export function makeCarAudio() {
   }
 
   return {
+    box,
     /** Stops every loop, for menus and hidden tabs. */
     silence() {
       if (!parts || quiet) return;

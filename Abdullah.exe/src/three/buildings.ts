@@ -412,16 +412,36 @@ function makeGreeter(scene: Scene, outline: Material, { x, z, size, height, colo
   const body = new Group();
   body.position.set(x, 0, z);
   const arms = [-1, 1].map((side) => {
-    const arm = model(outline, ({ box }) => {
-      box(0.9, 4, 0.9, N[color], [0, -1.8, 0]);
-      box(1.3, 0.5, 1.3, BLACK, [0, -3.9, 0]);
-      box(1.7, 1.6, 0.9, WHITE, [0, -4.8, 0]);
-      for (const f of [-0.6, 0, 0.6]) box(0.45, 1, 0.7, WHITE, [f, -5.9, 0]);
-      box(0.9, 0.5, 0.7, WHITE, [side * -1.1, -4.7, 0], [0, 0, side * 0.5]);
+    const round = (r: number) => new IcosahedronGeometry(r, 2);
+    const sleeve = (r: number, length: number) => new CylinderGeometry(r, r, length, 10);
+    // A black collar on the wall and a round shoulder, so the arm never cuts into the building.
+    const shoulder = model(outline, ({ add }) => {
+      add(new CylinderGeometry(1.25, 1.4, 0.5, 12), BLACK, [side * -0.75, 0, 0], [0, 0, Math.PI / 2]);
+      add(round(1), N[color], [0, 0, 0]);
     });
-    arm.position.set(side * (size + 0.3), Math.min(height * 0.6, 9), size * 0.35);
+    const upper = model(outline, ({ add }) => {
+      add(sleeve(0.62, 2.4), N[color], [0, -1.3, 0]);
+      add(round(0.7), N[color], [0, -2.6, 0]);
+    });
+    const lower = model(outline, ({ add }) => {
+      add(sleeve(0.55, 1.9), N[color], [0, -1, 0]);
+      add(sleeve(0.8, 0.5), WHITE, [0, -2, 0]);
+    });
+    const hand = model(outline, ({ box, add }) => {
+      add(round(0.95).scale(1, 1, 0.65), WHITE, [0, -0.7, 0]);
+      for (const f of [-0.6, 0, 0.6]) {
+        box(0.44, 1.1, 0.5, WHITE, [f * 1.1, -1.75 + Math.abs(f) * 0.3, 0], [0, 0, f * 0.35]);
+      }
+      box(0.44, 0.95, 0.5, WHITE, [side * -1.05, -0.65, 0], [0, 0, side * -0.9]);
+    });
+    lower.position.y = -2.6;
+    hand.position.y = -2.2;
+    lower.add(hand);
+    upper.add(lower);
+    const arm = new Group().add(shoulder, upper);
+    arm.position.set(side * (size + 1), Math.min(height * 0.6, 9), size * 0.35);
     body.add(arm);
-    return arm;
+    return { arm, upper, lower, hand };
   });
   const face = new Group();
   face.scale.setScalar(1.25);
@@ -438,7 +458,10 @@ function makeGreeter(scene: Scene, outline: Material, { x, z, size, height, colo
         return { eye, pupil };
       });
   scene.add(body);
+  /** How far each arm is up. They swing past the end and settle, like a real wave. */
   const raised = [0, 0];
+  const rising = [0, 0];
+  let last = 0;
 
   return (time: number, shown: number, stretch: number, car: Target, calm: boolean) => {
     body.visible = shown > 0.02;
@@ -453,11 +476,24 @@ function makeGreeter(scene: Scene, outline: Material, { x, z, size, height, colo
     const sin = Math.sin(body.rotation.y);
     const cos = Math.cos(body.rotation.y);
     const waving = dx * cos - dz * sin < 0 ? 0 : 1;
-    arms.forEach((arm, i) => {
-      raised[i]! += (Number(i === waving) - raised[i]!) * (calm ? 1 : 0.1);
-      const up = 2.45 + (calm ? 0 : Math.sin(time * 8) * 0.38);
-      const down = 0.45 + (calm ? 0 : Math.sin(time * 3) * 0.12);
-      arm.rotation.z = (i ? 1 : -1) * shown * (down + (up - down) * raised[i]!);
+    const dt = Math.min(0.05, Math.max(0, time - last));
+    last = time;
+    arms.forEach(({ arm, upper, lower, hand }, i) => {
+      const goal = Number(i === waving);
+      if (calm) raised[i] = goal;
+      else {
+        rising[i]! += ((goal - raised[i]!) * 85 - rising[i]! * 9) * dt;
+        raised[i]! += rising[i]! * dt;
+      }
+      const up = raised[i]!;
+      const way = i ? 1 : -1;
+      const beat = calm ? 0 : Math.sin(time * 7.5);
+      const late = calm ? 0 : Math.sin(time * 7.5 - 0.9);
+      const idle = calm ? 0 : Math.sin(time * 2.4);
+      // The shoulder lifts, the elbow waves, and the hand follows a little later.
+      upper.rotation.z = way * (0.3 + idle * 0.05 + up * (1.55 + beat * 0.07));
+      lower.rotation.z = way * (-0.2 + idle * 0.06 + up * (0.95 + beat * 0.5));
+      hand.rotation.z = way * up * late * 0.4;
       arm.scale.setScalar(shown);
     });
     // The eyes slide along the edge of the roof and always look at the car.

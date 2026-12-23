@@ -6,11 +6,11 @@ import {
   MeshBasicMaterial,
   BoxGeometry,
   Shape,
-  TorusGeometry,
   type Material,
 } from 'three';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import type { Font } from 'three/addons/loaders/FontLoader.js';
+import { makeCockpit } from './cockpit';
 import { makeKit } from './kit';
 
 const PINK = '#ff2f7d';
@@ -157,33 +157,8 @@ export function makeRallyCar(outline: Material, font: Font) {
     }),
   );
 
-  // What the driver sees. It takes the place of the body in the driver view.
-  const seat = makeKit(0.03);
-  seat.box(2.2, 1, 0.7, BLACK, [0, 1.07, 0.8]);
-  // Floor and doors, or the wheels would show.
-  seat.box(2.4, 0.1, 3, BLACK, [0, 0.8, -0.6]);
-  for (const x of [-1.2, 1.2]) seat.box(0.1, 0.7, 3, PINK, [x, 1.12, -0.6]);
-  seat.box(0.5, 0.1, 0.3, PINK, [-0.45, 1.6, 0.75]);
-  seat.box(2.2, 0.2, 1.6, WHITE, [0, 1.2, 1.7], [0.14, 0, 0]);
-  seat.box(0.5, 0.04, 1.6, BLUE, [-0.45, 1.32, 1.7], [0.14, 0, 0], false);
-  seat.box(0.24, 0.04, 1.6, PINK, [0, 1.32, 1.7], [0.14, 0, 0], false);
-  for (const x of [-1, 1]) {
-    seat.box(0.07, 1.3, 0.07, WHITE, [x * 1.08, 1.85, 0.5], [-0.8, 0, 0]);
-    seat.box(0.4, 0.1, 1.44, PINK, [x * 1.4, 1.62, 1.45]);
-  }
-  seat.box(2.3, 0.08, 1, WHITE, [0, 2.5, -0.35]);
-  seat.box(0.55, 0.16, 0.06, BLACK, [-0.1, 2.36, 0.25]);
-  const cabin = seat.build(outline);
-  const rim = makeKit(0.02);
-  rim.add(new TorusGeometry(0.3, 0.035, 6, 16), BLACK, [0, 0, 0]);
-  rim.box(0.56, 0.05, 0.05, GOLD, [0, 0, 0], undefined, false);
-  rim.box(0.05, 0.3, 0.05, GOLD, [0, -0.15, 0], undefined, false);
-  rim.box(0.12, 0.12, 0.08, PINK, [0, 0, -0.02], undefined, false);
-  const steering = rim.build(outline);
-  const column = new Group().add(steering);
-  column.position.set(0.36, 1.56, 0.3);
-  column.rotation.x = 0.35;
-  cabin.add(column);
+  const cockpit = makeCockpit(outline);
+  const { cabin } = cockpit;
   cabin.visible = false;
 
   const inner = new Group().add(shell, cabin, ...wheels.map((w) => w.wheel));
@@ -191,5 +166,5 @@ export function makeRallyCar(outline: Material, font: Font) {
   const tumble = new Group().add(inner);
   tumble.position.y = MIDDLE;
   const car = new Group().add(tumble);
-  return { car, tumble, shell, cabin, steering, wheels, flaps, antenna, brakes, wheelRadius: WHEEL_RADIUS };
+  return { car, tumble, shell, cabin, cockpit, wheels, flaps, antenna, brakes, wheelRadius: WHEEL_RADIUS };
 }

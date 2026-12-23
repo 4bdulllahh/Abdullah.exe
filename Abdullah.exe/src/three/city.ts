@@ -60,7 +60,7 @@ const DUST: Partial<Record<Surface, string[]>> = {
 const TOPPLES = new Set<CityProp['kind']>(['lamp', 'sign', 'fence', 'umbrella', 'bench']);
 const METAL = new Set<CityProp['kind']>(['lamp', 'sign', 'hydrant', 'bin', 'barrel']);
 /** The eyes of the driver, measured from the middle of the car. */
-const SEAT = new Vector3(0.36, 2.02, -0.85);
+const SEAT = new Vector3(0.4, 2.08, -0.72);
 const START_VIEW = { ...START, y: 0 };
 const UP = new Vector3(0, 1, 0);
 const RIGHT = new Vector3(1, 0, 0);
@@ -688,16 +688,35 @@ export function startCity(root: HTMLElement) {
   const seat = new Matrix4();
   const flat = new Quaternion();
   /** From behind the steering wheel. Returns false in the other views. */
-  function sitInside() {
+  function sitInside(dt: number) {
     const inside = driving && VIEWS[viewIndex]!.name === 'DRIVER';
     rally.shell.visible = !inside;
     rally.cabin.visible = inside;
-    const near = inside ? 0.15 : 0.5;
+    const near = inside ? 0.1 : 0.5;
     if (camera.near !== near) camera.near = near;
     if (!inside) return false;
     rally.cabin.position.copy(rally.shell.position);
     rally.cabin.rotation.copy(rally.shell.rotation);
-    rally.steering.rotation.z = car.steer * 1.6;
+    const { box } = carAudio;
+    rally.cockpit.update(
+      {
+        speed: Math.abs(forwardSpeed(car)),
+        reversing: forwardSpeed(car) < -1,
+        revs: box.revs,
+        gear: box.gear,
+        turbo: box.turbo,
+        boost: car.boost,
+        boosting: car.boosting,
+        drifting: car.drifting,
+        steer: car.steer,
+        lean: car.steer * Math.min(1, Math.hypot(car.vx, car.vz) / 20) * 4,
+        radio: radio.name,
+        raining: sky.raining,
+        night: sky.name === 'NIGHT',
+      },
+      dt,
+      reduceMotion,
+    );
     rally.car.updateMatrixWorld(true);
     seat.copy(rally.cabin.matrixWorld);
     camera.position.copy(SEAT).applyMatrix4(seat);
@@ -719,7 +738,7 @@ export function startCity(root: HTMLElement) {
       orbit.yaw *= Math.exp(-dt * 2.2);
       orbit.pitch *= Math.exp(-dt * 2.2);
     }
-    const seated = sitInside();
+    const seated = sitInside(dt);
     if (!driving) {
       // Behind the start panel the camera circles over the city.
       if (!reduceMotion) intro += dt * 0.12;
@@ -779,6 +798,22 @@ export function startCity(root: HTMLElement) {
     }
     shake *= Math.exp(-dt * 8);
     if (!seated) camera.lookAt(look);
+  }
+
+  /** Lamp posts between the camera and the car disappear for a moment. */
+  function clearView() {
+    for (const lamp of view.lamps) {
+      const mesh = view.propMeshes[props.indexOf(lamp)]!;
+      const [ax, az] = [car.x - eye.x, car.z - eye.z];
+      const [bx, bz] = [mesh.position.x - eye.x, mesh.position.z - eye.z];
+      if (Math.abs(bx) > 40 || Math.abs(bz) > 40) continue;
+      const along = Math.max(0, Math.min(1, (ax * bx + az * bz) / (ax * ax + az * az || 1)));
+      const gap = Math.hypot(bx - ax * along, bz - az * along);
+      const hide = eye.y < 9 && along < 0.8 && gap < 2.4;
+      if (hide === mesh.scale.x < 1) continue;
+      mesh.scale.setScalar(hide ? 0.001 : 1);
+      view.syncProp(lamp);
+    }
   }
 
   const { rally } = view;
@@ -967,6 +1002,7 @@ export function startCity(root: HTMLElement) {
       __ids: () => PLACES.map((p) => p.id),
       __target: () => games.target,
       __ball: () => games.ball.x,
+      __football: () => games.football,
     });
   }
 
@@ -1086,6 +1122,7 @@ export function startCity(root: HTMLElement) {
     }
     drawCar(dt, input);
     moveCamera(dt);
+    clearView();
     view.effects.update(dt * pace);
     if (!wasFlipping && car.flip > 0) play('whoosh');
     let trick: string | undefined;

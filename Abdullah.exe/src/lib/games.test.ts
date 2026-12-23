@@ -3,7 +3,7 @@ import { CITY, PLACES } from '../data/city';
 import { surfaceAt } from '../data/world';
 import { hitProp, makeCar, stepCar, stepProps, type Input } from './car';
 import {
-  ALLEY, GAMES, PITCH, countFallen, holdDown, makeBall, makeBowlingBall, makeCombo, makePins, makeRivals, medalFor, nextStop, readBest,
+  ALLEY, GAMES, PITCH, countFallen, guideBall, makeBall, makeBowlingBall, makeCombo, makePins, makeRivals, medalFor, nextStop, readBest,
   stepCombo, stepRival, tripTime, whereIs, type Moves,
 } from './games'; // prettier-ignore
 
@@ -67,7 +67,7 @@ test('the pitch is flat, and the rivals can score when nobody stops them', () =>
       stepRival(rival, ball, CITY, STEP);
       hitProp(ball, rival.car);
     }
-    holdDown(ball);
+    guideBall(ball, STEP);
     result = whereIs(ball);
   }
   expect(result).toBe('theirs');

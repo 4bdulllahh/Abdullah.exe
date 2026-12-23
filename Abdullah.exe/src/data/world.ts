@@ -190,6 +190,7 @@ export const BENDS: Bend[] = [
   ...[-51, 81].map((z) => bend(TOWN, z, 1, 1, 5, 'road')),
   ...BOTH.map((a) => bend(a * 6, TOWN, a, 1, 5, 'road')),
   ...BOTH.map((a) => bend(-TOWN, a * 6, -1, a, 5, 'road')),
+  ...[81, -96].flatMap((x) => BOTH.map((a) => bend(x + a * 6, -TOWN, a, -1, 5, 'road'))),
   ...BOTH.map((a) => bend(a * 99, 141, -a, 1, 10, 'grass')),
 ];
 const bendAt = (x: number, z: number) =>
@@ -307,7 +308,8 @@ for (let z = HILL.z - HILL.radius + 1.5; z < HILL.z + HILL.radius; z += TILE) {
   const closed = covered(z);
   for (const side of [-1, 1]) {
     const x = TUNNEL.x + side * (TUNNEL.half + 1);
-    const top = Math.max(0.8, hill(x + side, z) + 0.3);
+    // Higher than the hill at every corner of the wall, or grass would poke through.
+    const top = Math.max(0.8, ...[-1, 1].flatMap((a) => [-1.6, 1.6].map((b) => hill(x + a, z + b) + 0.35)));
     wall(x, 0, z, 2, closed ? TUNNEL.roof - 0.4 : top, TILE, '#77738a');
   }
   if (closed) show(TUNNEL.x, TUNNEL.roof - 1.4, z, TUNNEL.half * 2, 0.8, TILE, '#4b475c');

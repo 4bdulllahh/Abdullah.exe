@@ -1,12 +1,20 @@
 import {
   AdditiveBlending,
   BoxGeometry,
+  BufferAttribute,
+  BufferGeometry,
+  Color,
   ConeGeometry,
   CylinderGeometry,
   Group,
   IcosahedronGeometry,
+  LineBasicMaterial,
+  LineSegments,
+  Matrix3,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
+  MeshLambertMaterial,
   Vector3,
   type Material,
   type Scene,
@@ -21,7 +29,7 @@ import {
   bumpCars,
   comboTotal,
   countFallen,
-  holdDown,
+  guideBall,
   makeBall,
   makeBowlingBall,
   makeCombo,
@@ -78,6 +86,55 @@ function actor(prop: Prop, model: Group) {
   };
 }
 
+/** A real football: twelve black pentagons and twenty white hexagons, with seams. */
+function footballModel(outline: Material) {
+  const SPLIT = 6; // A multiple of three, because the black corners are a third of each side.
+  const R = 2.2;
+  const base = new IcosahedronGeometry(1, 0).getAttribute('position');
+  const shape = new IcosahedronGeometry(R, SPLIT - 1);
+  const at = shape.getAttribute('position');
+  const colors = new Float32Array(at.count * 3);
+  const corner = (face: number, i: number) => new Vector3().fromBufferAttribute(base, face * 3 + i);
+  const middle = new Vector3();
+  const seams: Vector3[] = [];
+  for (let face = 0; face < 20; face++) {
+    const corners = [0, 1, 2].map((i) => corner(face, i));
+    const inverse = new Matrix3().setFromMatrix4(
+      new Matrix4().makeBasis(corners[0]!, corners[1]!, corners[2]!).invert(),
+    );
+    for (let i = 0; i < SPLIT * SPLIT; i++) {
+      const first = (face * SPLIT * SPLIT + i) * 3;
+      middle.set(0, 0, 0);
+      for (let n = 0; n < 3; n++) middle.add(new Vector3().fromBufferAttribute(at, first + n));
+      const share = middle.applyMatrix3(inverse);
+      const black = Math.max(share.x, share.y, share.z) / (share.x + share.y + share.z) > 2 / 3;
+      const { r, g, b } = new Color(black ? BLACK : WHITE);
+      for (let n = 0; n < 3; n++) colors.set([r, g, b], (first + n) * 3);
+    }
+    for (let i = 0; i < 3; i++) {
+      const [a, b] = [corners[i]!, corners[(i + 1) % 3]!];
+      for (let n = 2; n < 4; n++) {
+        for (const t of [n / 6, (n + 1) / 6])
+          seams.push(
+            a
+              .clone()
+              .lerp(b, t)
+              .setLength(R * 1.012),
+          );
+      }
+    }
+  }
+  shape.setAttribute('color', new BufferAttribute(colors, 3));
+  const body = new Mesh(shape, new MeshLambertMaterial({ vertexColors: true }));
+  body.castShadow = true;
+  const hull = new Mesh(new IcosahedronGeometry(R + 0.12, SPLIT - 1), outline);
+  const lines = new LineSegments(
+    new BufferGeometry().setFromPoints(seams),
+    new LineBasicMaterial({ color: BLACK }),
+  );
+  return new Group().add(body, hull, lines);
+}
+
 /** Deliveries, stunts, bowling, football and smashing. One runs at a time. */
 export function makeGames({ scene, outline, find, car, place, tidy, say, burst, onMedal }: Stage) {
   let best: Partial<Record<GameId, number>> = {};
@@ -98,15 +155,7 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
     build(k);
     return k.build(outline);
   };
-  const football = actor(
-    makeBall(PITCH.x, PITCH.z),
-    kit(({ add }) => {
-      add(new IcosahedronGeometry(2.2, 1), WHITE, [0, 0, 0]);
-      for (const at of [[0, 2, 0], [0, -2, 0], [2, 0, 0], [-2, 0, 0], [0, 0, 2], [0, 0, -2]] as [number, number, number][]) {
-        add(new BoxGeometry(1, 1, 1), BLACK, at, [0.6, 0.6, 0], false);
-      }
-    }), // prettier-ignore
-  );
+  const football = actor(makeBall(PITCH.x, PITCH.z), footballModel(outline));
   const ball = actor(
     makeBowlingBall(),
     kit(({ add }) => {
@@ -216,6 +265,8 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
   // ---- Each game --------------------------------------------------------------------------------
   let target: Place | undefined;
   let bounce = 0;
+  /** Seconds until the whistle. The rivals wait for it. */
+  let whistle = 0;
   /** Seconds the ball has been stuck at a wall. */
   let jammed = 0;
   const smashed = new Set<Prop>();
@@ -250,6 +301,7 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
     const { x, z, heading } = GAMES.find((g) => g.id === 'football')!.start;
     place(x, z, heading);
     bounce = 0;
+    whistle = 1.4;
   }
 
   function start(game: Game) {
@@ -275,7 +327,7 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
     board.hidden = false;
     board.style.setProperty('--accent', game.color);
     find('game-name').textContent = game.name;
-    if (game.id !== 'delivery') say('GO!');
+    if (game.id !== 'delivery') say(game.id === 'football' ? 'FIRST GOAL WINS' : 'GO!');
     play('found');
   }
 
@@ -304,12 +356,15 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
     result.dataset.game = game.id;
     find('medal').style.background = medal ? MEDAL_COLORS[medal] : '#8b879b';
     find('medal').textContent = medal ? medal.toUpperCase() : 'NO MEDAL';
-    find('result-score').textContent = `${final} ${game.unit}`;
+    find('result-score').textContent =
+      game.id === 'football' && !final ? (time > 0 ? 'They scored' : 'No goals') : `${final} ${game.unit}`;
     const [bronze, silver, gold] = game.medals;
     find('result-text').textContent =
       final > before && before
         ? `New record. It was ${before}.`
-        : `Bronze ${bronze}, silver ${silver}, gold ${gold}.`;
+        : game.id === 'football'
+          ? 'Every win gets bronze. Win faster for silver and gold.'
+          : `Bronze ${bronze}, silver ${silver}, gold ${gold}.`;
     if (medal) {
       burst(car().x, 6, car().z);
       onMedal();
@@ -329,13 +384,13 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
         (_, hard) => hard > 4 && play('ball', 0, Math.min(1, hard / 30)),
       );
       for (const { rival } of rivals) {
-        if (bounce) continue;
+        if (bounce || whistle > 0) continue;
         stepRival(rival, football.prop, CITY, dt);
         hitProp(football.prop, rival.car, (_, hard) => hard > 4 && play('ball', 0, 0.4));
         if (bumpCars(me, rival.car) > 6) play('crash', 0, 0.3);
       }
       bumpCars(rivals[0]!.rival.car, rivals[1]!.rival.car);
-      holdDown(football.prop);
+      guideBall(football.prop, dt);
     }
     if (playing?.id === 'bowling') {
       stepProps([ball.prop, ...pins.map((p) => p.prop)], me, CITY, dt, (prop, hard) => {
@@ -385,12 +440,21 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
   function runFootball(dt: number) {
     if (bounce) {
       bounce -= dt;
-      if (bounce <= 0) kickOff();
+      time += dt; // The clock stands still after a goal.
+      if (bounce <= 0) finish();
       return;
+    }
+    if (whistle > 0) {
+      whistle -= dt;
+      time += dt;
+      if (whistle <= 0) {
+        say('GO!');
+        play('horn');
+      }
     }
     const where = whereIs(football.prop);
     jammed = atWall(football.prop) ? jammed + dt : 0;
-    if (!where && jammed > 3.5) {
+    if (!where && jammed > 5) {
       jammed = 0;
       Object.assign(football.prop, makeBall(PITCH.x, PITCH.z));
       say('NEW BALL');
@@ -401,7 +465,7 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
       return;
     }
     if (where === 'mine') {
-      score++;
+      score = Math.max(1, Math.ceil(time));
       burst(football.prop.x, 4, football.prop.z);
       play('found');
     } else play('land');
@@ -419,6 +483,9 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
       return menu.open || result.open;
     },
     /** Only for test builds. */
+    get football() {
+      return football.prop;
+    },
     get ball() {
       return ball.prop;
     },
@@ -480,7 +547,8 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
       if (playing.seconds) time -= dt;
       const clock = playing.seconds ? `${Math.max(0, Math.ceil(time))} s` : `${bowling.ball} / 3`;
       find('clock').textContent = clock;
-      find('points').textContent = `${Math.round(score)} ${playing.unit}`;
+      find('points').textContent =
+        playing.id === 'football' ? 'First goal wins' : `${Math.round(score)} ${playing.unit}`;
       board.classList.toggle('is-late', playing.seconds > 0 && time < 10);
       if (playing.seconds && time <= 0) finish();
     },

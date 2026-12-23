@@ -73,7 +73,9 @@ Phones get lighter effects. The plain list of projects stays.
   Every place, medal and coin together make 100%, which turns the car gold. P opens the map. First-visit tips: `city-tips`.
 - **Greetings:** buildings wave, peek and bounce when the car is close (`makeGreeter` in `src/three/buildings.ts`).
 - **Round corners:** the ground is made of 3 m squares, so `BENDS` in `src/data/world.ts` lays round pieces on top.
-- **Views:** C also has a driver view (`rally.cabin`). Right click and drag, or a second finger, looks around. K lists all controls.
+- **Football:** the first goal ends the match, and the score is the seconds left. `stepRival` in `src/lib/games.ts` is the brain of the
+  blue cars. A test bot won about two of three matches, so change `RIVAL_SPEED` in small steps.
+- **Views:** C also has a driver view (`src/three/cockpit.ts`, dials are drawn on two small canvases). Right click and drag, or a second finger, looks around. K lists all controls.
 - **Sound:** the game runs at a lower volume than the site on purpose (`VOLUME` in `src/ui/sound.ts`). It should feel calm.
 - **Minigames:** `src/lib/games.ts` has the rules, times and medals, `src/three/minigames.ts` runs and draws them. Best scores are saved
   in the browser under `city-games`. Combos also count while driving around freely. G opens the menu.
