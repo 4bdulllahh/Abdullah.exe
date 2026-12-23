@@ -3,7 +3,7 @@ import { basename, resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { PROJECTS } from './src/data/projects.ts';
-import { featuredCard, projectCard } from './src/lib/render-projects.ts';
+import { featuredCard, filterChips, projectCard } from './src/lib/render-projects.ts';
 
 const PAGES = ['index', 'about', 'skills', 'logs', 'work'];
 
@@ -21,6 +21,8 @@ function partials(): Plugin {
             readFileSync(resolve(dir, `${name}.html`), 'utf8'),
           )
           .replace('<!-- projects all -->', () => PROJECTS.map(projectCard).join(''))
+          .replace('<!-- projects filters -->', () => filterChips(PROJECTS))
+          .replace('<!-- projects count -->', String(PROJECTS.length))
           .replace('<!-- projects featured -->', () =>
             PROJECTS.filter((project) => project.featured)
               .map(featuredCard)

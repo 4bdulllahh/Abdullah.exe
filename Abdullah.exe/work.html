@@ -48,62 +48,17 @@
       <p
         class="max-w-3xl rotate-1 border-2 border-line bg-neo-yellow p-5 font-mono text-lg shadow-hard md:text-xl"
       >
-        27 projects across web, mobile, machine learning, hardware and games. Each one lists the problem it
+        <!-- projects count -->
+        projects across web, mobile, machine learning, hardware and games. Each one tells you the problem it
         solved, not just the framework it used.
       </p>
     </header>
 
     <section class="mx-auto max-w-7xl px-4 pb-8">
-      <div class="flex flex-wrap gap-3">
-        <button
-          type="button"
-          data-filter="all"
-          aria-pressed="true"
-          class="filter-chip cursor-hover press border-4 border-line bg-neo-black px-6 py-3 font-mono text-sm font-bold text-white shadow-hard"
-        >
-          ALL
-        </button>
-        <button
-          type="button"
-          data-filter="web"
-          aria-pressed="false"
-          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
-        >
-          WEB
-        </button>
-        <button
-          type="button"
-          data-filter="mobile"
-          aria-pressed="false"
-          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
-        >
-          MOBILE
-        </button>
-        <button
-          type="button"
-          data-filter="ai"
-          aria-pressed="false"
-          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
-        >
-          AI &amp; DATA
-        </button>
-        <button
-          type="button"
-          data-filter="hardware"
-          aria-pressed="false"
-          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
-        >
-          HARDWARE
-        </button>
-        <button
-          type="button"
-          data-filter="games"
-          aria-pressed="false"
-          class="filter-chip cursor-hover press border-4 border-line bg-surface px-6 py-3 font-mono text-sm font-bold text-ink shadow-hard"
-        >
-          GAMES
-        </button>
+      <div role="group" aria-label="Show projects by type" class="flex flex-wrap gap-4">
+        <!-- projects filters -->
       </div>
+      <p id="filter-status" role="status" class="sr-only"></p>
     </section>
 
     <section class="mx-auto max-w-7xl px-4 py-12">

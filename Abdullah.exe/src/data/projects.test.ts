@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test } from 'vitest';
-import { featuredCard, projectCard } from '../lib/render-projects';
+import { featuredCard, projectCard, filterChips } from '../lib/render-projects';
 import { PROJECTS } from './projects';
 
 test('the main page has exactly six projects', () => {
@@ -24,4 +24,17 @@ test('project text is escaped', () => {
   if (!first) throw new Error('No projects');
   const nasty = { ...first, name: '<b>"x"</b>' };
   expect(projectCard(nasty) + featuredCard(nasty)).not.toContain('<b>');
+});
+
+test('each filter button shows how many cards it leaves', () => {
+  const html = filterChips(PROJECTS);
+  const cards = PROJECTS.map(projectCard).join('');
+  const chips = [...html.matchAll(/data-filter="(\w+)".*?<span[^>]*>(\d+)</gs)];
+  expect(chips).toHaveLength(6);
+  for (const [, kind, count] of chips) {
+    const shown = [...cards.matchAll(/data-stack="([^"]*)"/g)].filter(
+      ([, kinds]) => kind === 'all' || kinds!.split(' ').includes(kind!),
+    );
+    expect(Number(count), kind).toBe(shown.length);
+  }
 });

@@ -55,18 +55,41 @@ export function initMobileMenu() {
 export function initProjectFilter() {
   const chips = document.querySelectorAll<HTMLElement>('.filter-chip');
   const cards = document.querySelectorAll<HTMLElement>('[data-stack]');
+  const status = document.getElementById('filter-status');
+  const root = document.documentElement;
+  let latest: ViewTransition | undefined;
+
+  // The long stories of the main six start folded on phones.
+  if (window.matchMedia('(max-width: 767px)').matches) {
+    document.querySelectorAll<HTMLDetailsElement>('.story[open]').forEach((story) => (story.open = false));
+  }
+
+  function apply(want: string) {
+    let count = 0;
+    for (const card of cards) {
+      const show = want === 'all' || (card.dataset.stack ?? '').split(' ').includes(want);
+      card.hidden = !show;
+      if (!show) continue;
+      count++;
+      card.classList.add('active');
+    }
+    for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.filter === want));
+    if (status) status.textContent = `${count} projects shown`;
+  }
+
   chips.forEach((chip) =>
     chip.addEventListener('click', () => {
       const want = chip.dataset.filter ?? 'all';
-      cards.forEach((card) => {
-        const show = want === 'all' || (card.dataset.stack ?? '').split(' ').includes(want);
-        card.style.display = show ? '' : 'none';
-      });
-      chips.forEach((other) => {
-        const on = other === chip;
-        other.setAttribute('aria-pressed', String(on));
-        for (const name of ['bg-neo-black', 'text-white']) other.classList.toggle(name, on);
-        for (const name of ['bg-white', 'text-black']) other.classList.toggle(name, !on);
+      if (reduceMotion || !document.startViewTransition) {
+        apply(want);
+        return;
+      }
+      // Only while filtering, so the cards stay part of the page when the theme wipes across it.
+      root.classList.add('is-filtering');
+      const change = document.startViewTransition(() => apply(want));
+      latest = change;
+      void change.finished.finally(() => {
+        if (latest === change) root.classList.remove('is-filtering');
       });
     }),
   );

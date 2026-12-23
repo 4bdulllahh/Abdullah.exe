@@ -1,4 +1,4 @@
-import type { Project } from '../data/projects';
+import type { Kind, Project } from '../data/projects';
 
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 export const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (char) => ESCAPES[char] ?? char);
@@ -20,29 +20,47 @@ const section = (title: string, text: string) => `
     <p class="font-mono text-sm leading-relaxed text-muted">${escapeHtml(text)}</p>
   </div>`;
 
-/** The full card on the Works page. */
+/** The card on the Works page. The main six are wide and tell their story, the rest keep it behind a button. */
 export function projectCard(project: Project) {
   const { name, tagline, kinds, problem, built, note, stack, links, featured } = project;
   const buttons = links.map(
     ({ label, url }, i) =>
       `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${label}: ${name}`)}" class="cursor-hover inline-flex items-center gap-2 border-2 border-line ${i === 0 ? 'bg-neo-black text-white' : 'bg-surface text-ink'} px-5 py-3 font-mono text-sm font-bold shadow-hard-sm press hover:bg-(--accent) hover:text-black">${escapeHtml(label)} <i class="ri-arrow-right-up-line text-lg" aria-hidden="true"></i></a>`,
   );
-  return `
-<article data-stack="${kinds.join(' ')}" ${accent(project)} class="reveal project-card tilt group border-4 border-line bg-surface shadow-hard transition-all hover:shadow-hard-xl">
-  <div data-cursor="LOOK" class="relative flex aspect-video items-center justify-center overflow-hidden border-b-4 border-line bg-neo-black">${picture(project)}</div>
-  <div class="flex flex-1 flex-col p-6">
-    ${featured ? '<span class="mb-3 inline-block self-start border-2 border-line bg-(--accent) px-2 py-1 font-mono text-[10px] font-black text-black uppercase">Featured</span>' : ''}
-    <h3 class="glitch-hover mb-1 text-3xl font-black uppercase">${escapeHtml(name)}</h3>
-    <p class="mb-4 border-b-4 border-(--accent) pb-2 font-mono text-xs font-bold uppercase">${escapeHtml(tagline)}</p>
+  const story = `
     ${section('The problem', problem)}
     ${section('What I built', built)}
-    ${note ? `<p class="mb-4 border-l-4 border-(--accent) pl-3 font-mono text-xs text-muted">${escapeHtml(note)}</p>` : ''}
+    ${note ? `<p class="mb-4 border-l-4 border-(--accent) pl-3 font-mono text-xs text-muted">${escapeHtml(note)}</p>` : ''}`;
+  return `
+<article data-stack="${kinds.join(' ')}" ${accent(project)} class="reveal project-card tilt group border-4 border-line bg-surface shadow-hard ${featured ? 'is-wide md:col-span-2 lg:col-span-3' : ''}">
+  <div data-cursor="LOOK" class="project-card-picture relative flex aspect-video items-center justify-center overflow-hidden border-b-4 border-line bg-neo-black">${picture(project)}</div>
+  <div class="flex flex-1 flex-col p-6 ${featured ? 'lg:p-10' : ''}">
+    <h3 class="glitch-hover mb-1 text-3xl font-black uppercase ${featured ? 'md:text-5xl' : ''}">${escapeHtml(name)}</h3>
+    <p class="mb-4 border-b-4 border-(--accent) pb-2 font-mono text-xs font-bold uppercase">${escapeHtml(tagline)}</p>
+    <details class="story mb-2" ${featured ? 'open' : ''}><summary class="cursor-hover inline-flex items-center gap-2 self-start py-2 font-mono text-sm font-bold ${featured ? 'md:hidden' : ''}" aria-label="${escapeHtml(`The story of ${name}`)}"><i class="ri-add-line border-2 border-line bg-(--accent) px-1 text-black" aria-hidden="true"></i> THE STORY</summary><div class="pt-3">${story}</div></details>
     <div class="project-card-footer pt-4">
       <div class="mb-5 flex flex-wrap gap-2 font-mono text-xs font-bold">${tags(stack)}</div>
       <div class="flex flex-wrap gap-3">${buttons.join('')}</div>
     </div>
   </div>
 </article>`;
+}
+
+const FILTERS: [Kind | 'all', string][] = [
+  ['all', 'ALL'],
+  ['web', 'WEB'],
+  ['mobile', 'MOBILE'],
+  ['ai', 'AI & DATA'],
+  ['hardware', 'HARDWARE'],
+  ['games', 'GAMES'],
+];
+
+/** The filter buttons on the Works page, each with its number of projects. */
+export function filterChips(projects: Project[]) {
+  return FILTERS.map(([kind, label]) => {
+    const count = kind === 'all' ? projects.length : projects.filter((p) => p.kinds.includes(kind)).length;
+    return `<button type="button" data-filter="${kind}" aria-pressed="${kind === 'all'}" class="filter-chip cursor-hover press border-4 border-line bg-surface px-5 py-3 font-mono text-sm font-bold shadow-hard">${escapeHtml(label)} <span class="ml-1 border-2 border-black bg-neo-yellow px-1.5">${count}</span></button>`;
+  }).join('');
 }
 
 /** The short card on the main page. */

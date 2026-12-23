@@ -621,6 +621,64 @@ body {
   margin-top: auto;
 }
 
+.project-card[hidden] {
+  display: none;
+}
+
+/* The main six lie on their side on a laptop, and every second one is mirrored. */
+@media (min-width: 1024px) {
+  .is-wide {
+    flex-direction: row;
+  }
+  .is-wide .project-card-picture {
+    flex: 0 0 52%;
+    aspect-ratio: auto;
+    border-right: 4px solid var(--line);
+    border-bottom: 0;
+  }
+  .is-wide .project-card-picture img {
+    object-position: 20% top;
+  }
+  .is-wide:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+  .is-wide:nth-child(even) .project-card-picture {
+    border-right: 0;
+    border-left: 4px solid var(--line);
+  }
+}
+
+.story summary {
+  list-style: none;
+}
+.story summary::-webkit-details-marker {
+  display: none;
+}
+.story summary i {
+  transition: rotate 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.story[open] summary i {
+  rotate: 135deg;
+}
+
+.filter-chip[aria-pressed='true'] {
+  background-color: var(--color-neo-black);
+  color: #fff;
+}
+.filter-chip[aria-pressed='true'] span {
+  background-color: var(--color-neo-green);
+}
+
+/* Cards fly to their new places when the filter changes. */
+.is-filtering .project-card {
+  view-transition-name: match-element;
+  view-transition-class: card;
+}
+::view-transition-group(.card) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
 /* ==========================================================================
    SKILL BARS
    ========================================================================== */
