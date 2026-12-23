@@ -29,7 +29,7 @@ carry on with the next milestone. The plan below is approved, including pushing 
 | M3 | All projects in one list, plus the new ones | M | Done |
 | M4 | Design base: 3D blocks, light and dark | M | Done |
 | M5 | Cursor, leaning buttons, smooth scroll, loading screen | M | Done |
-| M6 | Smashable 3D headline. **Stop for review** | M | Next |
+| M6 | Smashable 3D headline. **Stop for review** | M | Done, waiting for review |
 | M7 | Main page shortened | M | |
 | M8 | Works page | M | |
 | M9 | About, Skills and Logs | M | |
@@ -40,7 +40,11 @@ carry on with the next milestone. The plan below is approved, including pushing 
 
 ## Current state
 
-- **Next:** M4. Projects live in `src/data/projects.ts` and `src/lib/render-projects.ts` draws both card types.
+- **Next:** the user reviews the headline. After their OK, M7 (shorten the main page).
+- **Where things are:** `src/lib/letters.ts` (letter physics, tested), `src/three/headline.ts` (3D scene, loaded
+  only on the main page), `src/lib/render-projects.ts` (project cards), block and theme styles at the top of `src/style.css`.
+- The 3D font is `src/assets/space-grotesk-bold.json` (A to Z, 0 to 9 and `.-&?!/_`). Reuse it for signs in the game.
+- **M12:** add the odd block that opens the game to the headline scene.
 - **Open question:** did the FormSubmit confirmation email arrive, and was it clicked? One real test was
   sent on 2026-12-23 and got no answer within 30 seconds, because the service was slow. If it stays
   slow or unreliable, suggest Web3Forms.

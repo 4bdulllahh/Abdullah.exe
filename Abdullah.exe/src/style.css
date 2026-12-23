@@ -239,6 +239,12 @@ body {
   font-weight: 800;
 }
 
+/* The 3D letters are drawn exactly over the real headline, which stays for screen readers. */
+#hero h1.is-3d {
+  opacity: 0;
+  user-select: none;
+}
+
 /* --------------------------------------------------------------------------
    Animations
    -------------------------------------------------------------------------- */

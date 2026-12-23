@@ -58,8 +58,14 @@
     <!-- include nav -->
 
     <section
+      id="hero"
       class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden border-b-4 border-line px-4 pt-20"
     >
+      <canvas
+        id="headline"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full"
+      ></canvas>
       <div
         class="absolute top-1/3 left-[10%] hidden h-16 w-16 rotate-12 animate-bounce border-4 border-line bg-neo-blue shadow-hard lg:block"
       ></div>
@@ -81,7 +87,7 @@
         </div>
 
         <h1
-          class="reveal mb-6 text-[13vw] leading-[0.8] font-black tracking-tighter uppercase md:text-[length:min(10vw,12rem)]"
+          class="mb-6 text-[13vw] leading-[0.8] font-black tracking-tighter uppercase md:text-[length:min(10vw,12rem)]"
         >
           FULL STACK<br />
           <span class="text-stroke-black text-paper" style="-webkit-text-stroke: 3px var(--line)"
