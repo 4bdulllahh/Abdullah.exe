@@ -23,6 +23,9 @@ export function initCursor() {
   let running = false;
 
   function frame() {
+    // Read every frame, because the 3D headline changes its word while the mouse is over it.
+    word = snapped ? '' : (target?.closest<HTMLElement>('[data-cursor]')?.dataset.cursor ?? '');
+    if (label!.textContent !== word) label!.textContent = word;
     let goal = { x: mouse.x, y: mouse.y, w: SIZE, h: SIZE };
     if (snapped?.isConnected) {
       const box = snapped.getBoundingClientRect();
@@ -74,8 +77,6 @@ export function initCursor() {
     target = element;
     const snap = element?.closest(SNAP) ?? null;
     snapped = snap && snap.clientWidth < 420 && snap.clientHeight < 110 ? snap : null;
-    word = snapped ? '' : (element?.closest<HTMLElement>('[data-cursor]')?.dataset.cursor ?? '');
-    label!.textContent = word;
     cursor.classList.toggle('is-frame', snapped !== null);
     wake();
   }
