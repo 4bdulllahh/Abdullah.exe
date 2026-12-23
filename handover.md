@@ -30,7 +30,7 @@ carry on with the next milestone. The plan below is approved, including pushing 
 | M4 | Design base: 3D blocks, light and dark | M | Done |
 | M5 | Cursor, leaning buttons, smooth scroll, loading screen | M | Done |
 | M6 | Smashable 3D headline. **Stop for review** | M | Done, waiting for review |
-| M7 | Main page shortened | M | |
+| M7 | Main page shortened | M | Done |
 | M8 | Works page | M | |
 | M9 | About, Skills and Logs | M | |
 | M10 | Sound switch and 404 page. **Stop for review** | S | |

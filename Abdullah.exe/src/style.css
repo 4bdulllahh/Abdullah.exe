@@ -158,6 +158,47 @@
   transition-duration: 0.05s;
 }
 
+/* Skill names as keyboard keys: they go down under the mouse and spring back slowly, so a sweep leaves a trail. */
+.key {
+  --side: #6b6b6b;
+  --depth: 14px;
+  --lx: 0;
+  @apply extrude;
+  border: 3px solid #000;
+  padding: 1rem 1.4rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    translate 0.7s cubic-bezier(0.3, 1.8, 0.5, 1),
+    --depth 0.7s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.key:hover {
+  --depth: 2px;
+  translate: 0 12px;
+  transition-duration: 0.06s;
+}
+
+/* The career steps climb from left to right when all four fit in one row. */
+@media (min-width: 1024px) {
+  .step {
+    min-height: calc(17rem + var(--rise, 0) * 4.5rem);
+  }
+  .step:nth-child(2) {
+    --rise: 1;
+    transition-delay: 0.1s;
+  }
+  .step:nth-child(3) {
+    --rise: 2;
+    transition-delay: 0.2s;
+  }
+  .step:nth-child(4) {
+    --rise: 3;
+    transition-delay: 0.3s;
+  }
+}
+
 /* The theme change wipes across the screen from the switch as a growing square. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
