@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "taste-skill@taste-skill": true,
+    "web-asset-generator@web-asset-generator-marketplace": true
+  }
+}

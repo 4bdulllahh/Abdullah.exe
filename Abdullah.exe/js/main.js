@@ -572,6 +572,41 @@
     }
 
     /* ----------------------------------------------------------------------
+       Contact form. Without JS it still posts straight to FormSubmit.
+       ---------------------------------------------------------------------- */
+    function initContactForm() {
+        var form = document.getElementById('contact-form');
+        var status = document.getElementById('contact-status');
+        if (!form || !status) return;
+
+        var button = form.querySelector('button[type="submit"]');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            button.disabled = true;
+            status.textContent = 'Sending your message...';
+
+            fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+                method: 'POST',
+                headers: { Accept: 'application/json' },
+                body: new FormData(form)
+            }).then(function (res) {
+                return res.json();
+            }).then(function (data) {
+                // FormSubmit answers 200 with success "false" when it did not deliver.
+                if (String(data.success) !== 'true') throw new Error(data.message || 'Not delivered');
+                form.reset();
+                status.textContent = 'Message sent. I will reply to your email soon.';
+            }).catch(function (err) {
+                console.error('Contact form:', err);
+                status.textContent = 'Your message was not sent. Try again, or email me at abdullahworkaholic@gmail.com.';
+            }).then(function () {
+                button.disabled = false;
+            });
+        });
+    }
+
+    /* ----------------------------------------------------------------------
        Boot
        ---------------------------------------------------------------------- */
     function start() {
@@ -582,6 +617,7 @@
         initMobileMenu();
         initCertRail();
         initProjectFilter();
+        initContactForm();
 
         // The boot sequence owns the screen on the home page; when it runs we
         // skip the curtain's arrival sweep so the two don't stack.

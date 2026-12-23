@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+.env*
+.claude/settings.local.json
+
+# Design tools installed locally by impeccable
+.claude/skills/
+.claude/agents/
+.github/agents/
+.github/hooks/
+.github/skills/
