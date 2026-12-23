@@ -17,7 +17,6 @@ import {
   MeshLambertMaterial,
   Object3D,
   PerspectiveCamera,
-  PlaneGeometry,
   Scene,
   Shape,
   SRGBColorSpace,
@@ -28,10 +27,13 @@ import {
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { Font, type FontData } from 'three/addons/loaders/FontLoader.js';
 import fontData from '../assets/space-grotesk-bold.json';
-import { CELL, CITY, HALF, PARKS, PLACES, SLAB, TREES, type CityProp, type Place } from '../data/city';
+import { CELL, CITY, PARKS, PLACES, SLAB, TREES, type CityProp, type Place } from '../data/city';
 import type { Color as ColorName } from '../data/projects';
+import { WORLD_BRICKS, type Brick } from '../data/world';
 import { makeEffects } from './effects';
 import { makeRallyCar } from './rally-car';
+import { makeStreet } from './street-models';
+import { makeWorld } from './world-scene';
 
 export const NEON: Record<ColorName, string> = {
   yellow: '#fbff48',
@@ -47,19 +49,6 @@ const WHITE = '#fffdf5';
 const RIM = 0.16;
 const font = new Font(fontData as unknown as FontData);
 const unit = new BoxGeometry(1, 1, 1);
-
-interface Brick {
-  x: number;
-  y: number;
-  z: number;
-  w: number;
-  h: number;
-  d: number;
-  /** A colour, or 'surface' and 'cloud' for the ones that follow the theme. */
-  color: string;
-  turn?: number;
-  flat?: boolean;
-}
 
 /** All the blocks that never move. They are drawn together, which keeps phones fast. */
 function bricks() {
@@ -99,18 +88,14 @@ function bricks() {
       }
     }
   }
-  for (const side of [-1, 1]) {
-    add(side * (HALF + 1), 0, 0, 2, 3, HALF * 2 + 4, NEON.pink);
-    add(0, 0, side * (HALF + 1), HALF * 2 + 4, 3, 2, NEON.pink);
-  }
   for (const { x, z } of TREES) {
     add(x, 0, z, 1.2, 3, 1.2, '#8a4b20');
     add(x, 2.6, z, 4.2, 2.6, 4.2, '#1fa83a', 0.2);
     add(x, 5, z, 2.8, 2.2, 2.8, NEON.green, -0.3);
   }
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 24; i++) {
     const angle = i * 2.4;
-    const far = 50 + ((i * 37) % 90);
+    const far = 50 + ((i * 67) % 170);
     const x = Math.sin(angle) * far;
     const z = Math.cos(angle) * far;
     const y = 30 + ((i * 13) % 16);
@@ -136,7 +121,7 @@ function bricks() {
       }
     }
   }
-  return list;
+  return [...list, ...WORLD_BRICKS];
 }
 
 type AddBrick = (
@@ -275,10 +260,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     return group;
   };
 
-  const road = new Mesh(new PlaneGeometry(900, 900), new MeshLambertMaterial());
-  road.rotation.x = -Math.PI / 2;
-  road.receiveShadow = true;
-  scene.add(road);
+  const world = makeWorld(scene, outline);
 
   const list = bricks();
   const solid = list.filter((b) => !b.flat);
@@ -304,8 +286,10 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
 
   for (const ramp of CITY.ramps) {
     const side = new Shape();
+    // Goes far down, so no ramp floats where the ground drops away.
     side.moveTo(-ramp.d, 0);
-    side.lineTo(ramp.d, 0);
+    side.lineTo(-ramp.d, -6);
+    side.lineTo(ramp.d, -6);
     side.lineTo(ramp.d, ramp.top);
     side.closePath();
     const wedge = new ExtrudeGeometry(side, { depth: ramp.w * 2, bevelEnabled: false });
@@ -316,7 +300,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     mesh.position.set(ramp.x, 0.02, ramp.z);
     mesh.rotation.y = (ramp.dir * Math.PI) / 2;
     const hull = new Mesh(wedge, outline);
-    hull.scale.setScalar(1.05);
+    hull.scale.set(1 + RIM / ramp.w, 1 + (RIM * 1.5) / ramp.top, 1 + RIM / ramp.d);
     mesh.add(hull);
     scene.add(mesh);
   }
@@ -374,7 +358,10 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
 
   const ball = new IcosahedronGeometry(1, 1);
   const pin = new CylinderGeometry(0.45, 0.62, 2.4, 8);
-  const propMeshes = props.map((prop) => {
+  const street = makeStreet(scene, props, outline, (p) => NEON[p.color]);
+  const propMeshes: Object3D[] = props.map((prop) => {
+    const handle = street.handles.get(prop);
+    if (handle) return handle;
     let group: Group;
     const color = NEON[prop.color];
     if (prop.kind === 'crate') group = block(1.7, 1.7, 1.7, color);
@@ -413,7 +400,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     fog.color.set(dark ? '#1d1233' : token('--paper'));
     outline.color.set(dark ? '#000000' : token('--line'));
     signFace.color.set(token('--ink'));
-    road.material.color.set(dark ? '#33304a' : '#3c3c3c');
+    world.paint(dark);
     ambient.intensity = dark ? 1.1 : 1.5;
     sun.intensity = dark ? 1.5 : 2.1;
     const themed: Record<string, string> = dark
@@ -432,6 +419,8 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     rally,
     effects,
     propMeshes,
+    syncProp: street.sync,
+    updateWorld: world.update,
     signs,
     paint,
     loadScreens,

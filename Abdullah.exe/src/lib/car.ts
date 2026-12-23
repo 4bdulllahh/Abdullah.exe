@@ -7,6 +7,8 @@ export interface Box {
   w: number;
   d: number;
   top: number;
+  /** The underside. Without it the box stands on the ground, with it there is room below. */
+  base?: number;
 }
 
 /** A wedge that climbs towards `dir`: 0 is +z, 1 is +x, 2 is -z, 3 is -x. */
@@ -53,6 +55,9 @@ export interface Car {
   flipped: boolean;
   /** The jump button was already down, so holding it does not jump again. */
   held: boolean;
+  /** The loop it is in, and how far round, in radians. */
+  loop?: Loop;
+  angle: number;
 }
 
 export interface Input {
@@ -64,9 +69,27 @@ export interface Input {
   jump: boolean;
 }
 
+/** A vertical loop, driven towards +z. It comes out `shift` further to the right. */
+export interface Loop {
+  x: number;
+  z: number;
+  radius: number;
+  shift: number;
+}
+
+/** How the ground feels: grip against sliding, and how much of the engine gets through. */
+export interface Feel {
+  grip: number;
+  pace: number;
+}
+
 export interface City {
   boxes: Box[];
   ramps: Ramp[];
+  loops?: Loop[];
+  /** Height of the bare ground, for something at height y. Flat when left out. */
+  terrain?: (x: number, z: number, y: number) => number;
+  feel?: (x: number, z: number) => Feel;
   /** Distance from the middle to the outer wall. */
   half: number;
 }
@@ -102,6 +125,7 @@ export const makeCar = (x: number, z: number, heading: number): Car => ({
   flipDir: 1,
   flipped: false,
   held: false,
+  angle: 0,
 });
 
 export const forwardSpeed = (car: Car) => car.vx * Math.sin(car.heading) + car.vz * Math.cos(car.heading);
@@ -109,14 +133,14 @@ export const forwardSpeed = (car: Car) => car.vx * Math.sin(car.heading) + car.v
 function rampHeight(ramp: Ramp, x: number, z: number) {
   const dx = x - ramp.x;
   const dz = z - ramp.z;
-  if (Math.abs(dx) > ramp.w || Math.abs(dz) > ramp.d) return 0;
+  if (Math.abs(dx) > ramp.w || Math.abs(dz) > ramp.d) return -Infinity;
   const along = [dz / ramp.d, dx / ramp.w, -dz / ramp.d, -dx / ramp.w][ramp.dir]!;
   return ((along + 1) / 2) * ramp.top;
 }
 
 /** The height of the floor under a point, for something at height y. Roofs only count from above. */
 export function groundAt(city: City, x: number, z: number, y: number) {
-  let ground = 0;
+  let ground = city.terrain?.(x, z, y) ?? 0;
   for (const ramp of city.ramps) ground = Math.max(ground, rampHeight(ramp, x, z));
   for (const box of city.boxes) {
     if (y >= box.top - 0.4 && Math.abs(x - box.x) <= box.w && Math.abs(z - box.z) <= box.d) {
@@ -142,7 +166,7 @@ function hitWalls(body: Body, radius: number, city: City, bounce: number) {
   };
 
   for (const box of city.boxes) {
-    if (body.y >= box.top - 0.4) continue;
+    if (body.y >= box.top - 0.4 || (box.base !== undefined && body.y + 1.6 < box.base)) continue;
     const dx = body.x - box.x;
     const dz = body.z - box.z;
     const nearX = Math.max(-box.w, Math.min(box.w, dx));
@@ -166,8 +190,36 @@ function hitWalls(body: Body, radius: number, city: City, bounce: number) {
   return hit;
 }
 
+const LOOP_SPEED = 17; // Slower than this and the car does not make it round.
+
+/** Carries the car round a loop. It keeps its speed, minus a little for the climb. */
+function rideLoop(car: Car, loop: Loop, dt: number) {
+  const speed = Math.max(LOOP_SPEED, Math.hypot(car.vx, car.vz) - 3 * dt);
+  car.angle += (speed / loop.radius) * dt;
+  const done = car.angle >= Math.PI * 2;
+  const angle = Math.min(car.angle, Math.PI * 2);
+  // Right is -x for a car that looks along +z.
+  car.x = loop.x - loop.shift * (angle / (Math.PI * 2));
+  car.y = loop.radius * (1 - Math.cos(angle));
+  car.z = loop.z + loop.radius * Math.sin(angle);
+  car.vx = 0;
+  car.vz = speed;
+  car.heading = 0;
+  if (!done) return;
+  car.loop = undefined;
+  car.angle = 0;
+  car.y = 0;
+  car.grounded = true;
+  car.boost = Math.min(1, car.boost + 0.5);
+}
+
 /** Moves the car. Returns how hard it hit a wall, for the sound and the shake. */
 export function stepCar(car: Car, input: Input, city: City, dt: number) {
+  if (car.loop) {
+    rideLoop(car, car.loop, dt);
+    return 0;
+  }
+  const feel = car.grounded ? city.feel?.(car.x, car.z) : undefined;
   const sin = Math.sin(car.heading);
   const cos = Math.cos(car.heading);
   car.steer += (input.steer - car.steer) * Math.min(1, dt * 10);
@@ -185,9 +237,9 @@ export function stepCar(car: Car, input: Input, city: City, dt: number) {
     car.drifting =
       input.jump && (car.drifting ? speed > 5 : speed > DRIFT_SPEED && Math.abs(input.steer) > 0.3);
     if (car.drifting) fill(0.34 * dt);
-    const push = (car.boosting ? BOOST : input.throttle * ACCELERATION) * dt;
+    const push = (car.boosting ? BOOST : input.throttle * ACCELERATION) * (feel?.pace ?? 1) * dt;
     // Tyres roll forward but resist sliding sideways. The rest of the slide is the drift.
-    const slide = Math.exp(-(car.drifting ? DRIFT_GRIP : GRIP) * dt);
+    const slide = Math.exp(-(car.drifting ? DRIFT_GRIP : GRIP) * (feel?.grip ?? 1) * dt);
     const sideX = car.vx - sin * speed;
     const sideZ = car.vz - cos * speed;
     const drag = Math.exp(-DRAG * dt);
@@ -231,6 +283,15 @@ export function stepCar(car: Car, input: Input, city: City, dt: number) {
   const oldGround = groundAt(city, oldX, oldZ, car.y);
   car.x += car.vx * dt;
   car.z += car.vz * dt;
+  for (const loop of city.loops ?? []) {
+    const enters = oldZ < loop.z && car.z >= loop.z && Math.abs(car.x - loop.x) < 3;
+    if (enters && car.y < 1 && car.vz > LOOP_SPEED && Math.cos(car.heading) > 0.8) {
+      car.loop = loop;
+      car.angle = 0;
+      car.drifting = false;
+      return 0;
+    }
+  }
   let hit = hitWalls(car, CAR_RADIUS, city, 0.4);
 
   let ground = groundAt(city, car.x, car.z, car.y);
@@ -244,7 +305,9 @@ export function stepCar(car: Car, input: Input, city: City, dt: number) {
     ground = oldGround;
   }
 
-  if (car.grounded && ground >= car.y - 0.12) {
+  // Wheels stay down on a slope, but not after a climb: the end of a ramp should throw the car.
+  const follow = car.vy > 3 ? 0.12 : 0.12 + Math.hypot(car.vx, car.vz) * dt * 0.9;
+  if (car.grounded && ground >= car.y - follow) {
     // Remember how fast the ramp lifts the car, so it flies off the end.
     car.vy = Math.min(24, Math.max(0, (ground - oldGround) / dt));
     car.y = ground;

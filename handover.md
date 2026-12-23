@@ -50,7 +50,7 @@ Phones get lighter effects. The plain list of projects stays.
 | --- | --- | --- | --- |
 | G1 | Rally car, drift, flips, boost meter, camera, peeking block on the main page | L | Done |
 | G2 | Engine, tyre and crash sounds, horn, faint radio with 3 stations. **Stop for review** | M | Done, waiting for review |
-| G3 | Beach, harbour, bridge, tunnel, gravel hill, stunt park, breakable street things | L | |
+| G3 | Beach, harbour, bridge, tunnel, gravel hill, stunt park, breakable street things | L | Done |
 | G4 | AI traffic, people, cats, birds, day, sunset, night, rain | L | |
 | G5 | Buildings with their own look, big screens and showrooms. **Stop for review** | L | |
 | G6 | Minigames with medals and saved scores | L | |
@@ -59,6 +59,10 @@ Phones get lighter effects. The plain list of projects stays.
 - **Controls:** one button (Space) jumps, drifts when steering at speed, and flips in the air. Shift boosts, C changes the camera.
 - **Sound:** `src/three/car-audio.ts` is the engine, tyres and wind (`LOUD` sets the volumes), `src/lib/gearbox.ts` the pretend gears,
   `src/three/radio.ts` plays the songs written in `src/lib/stations.ts`. H is the horn, M the radio.
+- **World outside the city:** `src/data/world.ts` has the ground heights, surfaces, walls and ramps (no three.js, so tests can drive in it).
+  `src/three/world-scene.ts` draws the ground, sea, loop, windmill and lighthouse. `src/three/street-models.ts` has the lamps, benches and so on.
+- The hill road may only cross the tunnel where the tunnel has a roof, or cars fall in. `world.test.ts` drives every road.
+- `npx vite build --mode test-drive` adds `window.__car(x, y, z, heading)` to jump anywhere. The normal build leaves it out.
 - `src/three/kit.ts` merges many coloured blocks into one model with a black edge. Use it for cars, people and buildings.
 - `src/three/rally-car.ts` is the car, `src/three/effects.ts` is smoke, sparks, flames, confetti and tyre marks.
 

@@ -1,5 +1,6 @@
-import { Vector3 } from 'three';
-import { CITY, HALF, PLACES, START, makeProps, placeNear, type CityProp, type Place } from '../data/city';
+import { Quaternion, Vector3 } from 'three';
+import { CITY, PLACES, START, makeProps, placeNear, type CityProp, type Place } from '../data/city';
+import { EDGE, SEA, areaAt, covered, inCut, surfaceAt, terrainAt, type Surface } from '../data/world';
 import { forwardSpeed, groundAt, makeCar, stepCar, stepProps, type Input } from '../lib/car';
 import { reduceMotion } from '../lib/motion';
 import { play } from '../ui/sound';
@@ -28,6 +29,18 @@ const VIEWS = [
   { name: 'CLOSE', back: 7.5, rise: 0.42, follow: 7 },
   { name: 'SKY', back: 26, rise: 1.25, follow: 2.5 },
 ];
+
+/** Dust in the colour of the ground. Hard ground makes none. */
+const DUST: Partial<Record<Surface, string[]>> = {
+  gravel: ['#c98f55', '#e0b27c'],
+  sand: ['#ffe39a', '#f2cf77'],
+  grass: ['#58d667', '#8a4b20'],
+  water: ['#ffffff', '#8fd0ff'],
+};
+/** These fall over flat instead of rolling. */
+const TOPPLES = new Set<CityProp['kind']>(['lamp', 'sign', 'fence', 'umbrella', 'bench']);
+const METAL = new Set<CityProp['kind']>(['lamp', 'sign', 'hydrant', 'bin', 'barrel']);
+const UP = new Vector3(0, 1, 0);
 
 function readFound() {
   try {
@@ -138,10 +151,60 @@ export function startCity(root: HTMLElement) {
     car = makeCar(START.x, START.z, START.heading);
     const fresh = makeProps();
     props.forEach((prop, i) => Object.assign(prop, fresh[i]));
-    view.propMeshes.forEach((mesh) => mesh.rotation.set(0, 0, 0));
+    resetProps();
+    spouts.length = 0;
     trail.length = 0;
     yaw = START.heading;
   }
+  /** How far each street thing has fallen over, and in which direction. */
+  const falls = props.map(() => ({ tip: 0, spin: 0, axis: new Vector3() }));
+  function resetProps() {
+    props.forEach((prop, i) => {
+      Object.assign(falls[i]!, { tip: 0, spin: 0 });
+      const mesh = view.propMeshes[i]!;
+      mesh.rotation.set(0, prop.turn, 0);
+      mesh.position.set(prop.x, prop.y, prop.z);
+      view.syncProp(prop);
+    });
+  }
+  resetProps();
+  /** Broken hydrants. */
+  const spouts: { x: number; y: number; z: number; until: number }[] = [];
+  function onKnock(prop: CityProp, i: number) {
+    if (prop.kind !== 'hydrant' || falls[i]!.tip) return;
+    falls[i]!.tip = 1;
+    spouts.push({ x: prop.x, y: prop.y, z: prop.z, until: performance.now() + 14000 });
+  }
+
+  /** The last dry place, to come back to after a swim. */
+  const dry = { x: START.x, y: 0, z: START.z, heading: START.heading };
+  let area: string | undefined;
+  function watchGround() {
+    const ground = surfaceAt(car.x, car.z);
+    if (car.y < SEA - 1.5) {
+      play('splash');
+      say('SPLASH!');
+      if (!reduceMotion) {
+        for (let i = 0; i < 40; i++) {
+          const speed = { vx: spread(16), vy: 8 + Math.random() * 14, vz: spread(16) };
+          const color = i % 3 ? '#8fd0ff' : '#ffffff';
+          puff({ x: car.x, y: SEA + 0.3, z: car.z, ...speed, color, size: 0.7, life: 1.2, gravity: 26 });
+        }
+      }
+      const { boost } = car;
+      car = { ...makeCar(dry.x, dry.z, dry.heading + Math.PI), y: dry.y, boost };
+      yaw = car.heading;
+      trail.length = 0;
+      return;
+    }
+    if (car.grounded && ground !== 'water' && ground !== 'sand') {
+      Object.assign(dry, { x: car.x, y: car.y, z: car.z, heading: car.heading });
+    }
+    const now = areaAt(car.x, car.z);
+    if (now && now !== area) say(now);
+    area = now;
+  }
+
   find('reset').addEventListener('click', () => {
     reset();
     canvas.focus();
@@ -271,15 +334,32 @@ export function startCity(root: HTMLElement) {
   // ---- Map ----------------------------------------------------------------------------------
   const map = find<HTMLCanvasElement>('map');
   const pen = map.getContext('2d')!;
+  const MAP_COLORS: Record<Surface, string> = {
+    road: '#121212',
+    concrete: '#3a3a3a',
+    grass: '#14532d',
+    gravel: '#a5672f',
+    sand: '#c9a24a',
+    water: '#1d4ed8',
+  };
+  const mapLand = document.createElement('canvas');
+  mapLand.width = mapLand.height = 160;
+  const earth = mapLand.getContext('2d')!;
+  for (let i = 0; i < 160; i++) {
+    for (let j = 0; j < 160; j++) {
+      const v = (n: number) => EDGE - ((n + 0.5) / 160) * EDGE * 2;
+      earth.fillStyle = MAP_COLORS[surfaceAt(v(i), v(j))];
+      earth.fillRect(i, j, 1, 1);
+    }
+  }
   function drawMap() {
     const size = map.width;
     // The start looks along +z with +x on the left, so both axes are flipped to match the view.
-    const at = (v: number) => size / 2 - (v / HALF) * (size / 2);
-    pen.fillStyle = '#121212';
-    pen.fillRect(0, 0, size, size);
+    const at = (v: number) => size / 2 - (v / EDGE) * (size / 2);
+    pen.drawImage(mapLand, 0, 0, size, size);
     for (const place of PLACES) {
-      const side = place.landmark ? 22 : 28;
-      pen.fillStyle = found.has(place.id) ? NEON[place.color] : '#5c5c5c';
+      const side = place.landmark ? 11 : 14;
+      pen.fillStyle = found.has(place.id) ? NEON[place.color] : '#77738a';
       pen.fillRect(at(place.x) - side / 2, at(place.z) - side / 2, side, side);
     }
     pen.save();
@@ -307,6 +387,7 @@ export function startCity(root: HTMLElement) {
   let squash = 0;
   let squashSpeed = 0;
   let slope = 0;
+  let bank = 0;
   let zoom = 0;
   let lastSpeed = 0;
   let intro = 0;
@@ -321,9 +402,13 @@ export function startCity(root: HTMLElement) {
       const z = car.z - Math.cos(yaw) * d;
       const y = car.y + 2 + d * rise;
       const inside = CITY.boxes.some(
-        (b) => y < b.top + 1 && Math.abs(x - b.x) < b.w + 2 && Math.abs(z - b.z) < b.d + 2,
+        (b) =>
+          y < b.top + 1 &&
+          y > (b.base ?? 0) - 1 &&
+          Math.abs(x - b.x) < b.w + 2 &&
+          Math.abs(z - b.z) < b.d + 2,
       );
-      if (inside || Math.max(Math.abs(x), Math.abs(z)) > HALF - 1) return Math.max(4, d - 0.75);
+      if (inside || Math.max(Math.abs(x), Math.abs(z)) > EDGE - 1) return Math.max(4, d - 0.75);
     }
     return wanted;
   }
@@ -355,6 +440,10 @@ export function startCity(root: HTMLElement) {
         car.y + 2.2 + distance * rise,
         car.z - Math.cos(yaw) * distance,
       );
+      // The loop is best seen from the side.
+      if (car.loop && !reduceMotion) goal.set(car.loop.x + 24, 13, car.loop.z - 16);
+      else if (inCut(goal.x, goal.z) && car.y < 3 && (covered(goal.z) || covered(car.z))) goal.y = 4.6;
+      else goal.y = Math.max(goal.y, terrainAt(goal.x, goal.z, goal.y) + 1.5);
       eye.lerp(goal, 1 - Math.exp(-dt * (reduceMotion ? 60 : 9)));
       // Looks a little into the corner.
       const side = -car.steer * Math.min(3.5, speed * 0.1);
@@ -392,7 +481,7 @@ export function startCity(root: HTMLElement) {
     const cos = Math.cos(car.heading);
     const side = car.vx * cos - car.vz * sin;
     rally.car.position.set(car.x, car.y, car.z);
-    rally.car.rotation.y = car.heading;
+    rally.car.rotation.set(-car.angle, car.heading, 0);
 
     // The body leans out of corners, dips under braking and bounces on its springs.
     const roll = car.steer * Math.min(1, Math.abs(speed) / 25) * (car.drifting ? 0.2 : 0.13);
@@ -409,13 +498,24 @@ export function startCity(root: HTMLElement) {
     // The whole car follows the ground on ramps and its path in the air.
     const front = groundAt(CITY, car.x + sin * 1.4, car.z + cos * 1.4, car.y + 0.5);
     const rear = groundAt(CITY, car.x - sin * 1.4, car.z - cos * 1.4, car.y + 0.5);
-    const incline = car.grounded
-      ? -Math.atan2(front - rear, 2.8)
-      : Math.max(-0.5, Math.min(0.5, -car.vy * 0.022));
+    const banked =
+      groundAt(CITY, car.x + cos * 1.3, car.z - sin * 1.3, car.y + 0.5) -
+      groundAt(CITY, car.x - cos * 1.3, car.z + sin * 1.3, car.y + 0.5);
+    const tilt = car.grounded && !car.loop ? Math.atan2(banked, 2.6) : 0;
+    bank += (tilt - bank) * Math.min(1, dt * 12);
+    const incline = car.loop
+      ? 0
+      : car.grounded
+        ? -Math.atan2(front - rear, 2.8)
+        : Math.max(-0.5, Math.min(0.5, -car.vy * 0.022));
     slope += (incline - slope) * Math.min(1, dt * 12);
     // Starts quickly and settles gently.
     const turn = car.flip > 0 ? (1 - (1 - car.flip) ** 2) * Math.PI * 2 * car.flipDir : 0;
-    rally.tumble.rotation.set(slope + (car.flipAxis === 'x' ? turn : 0), 0, car.flipAxis === 'z' ? turn : 0);
+    rally.tumble.rotation.set(
+      slope + (car.flipAxis === 'x' ? turn : 0),
+      0,
+      bank + (car.flipAxis === 'z' ? turn : 0),
+    );
 
     spin += (speed * dt) / rally.wheelRadius;
     const aim = Math.max(
@@ -440,7 +540,23 @@ export function startCity(root: HTMLElement) {
 
   function trackEffects(sin: number, cos: number, speed: number, slide: number) {
     const at = (x: number, z: number) => ({ x: car.x + sin * z + cos * x, z: car.z + cos * z - sin * x });
-    const sliding = car.grounded && (car.drifting || slide > 7) && Math.abs(speed) + slide > 9;
+    const ground = surfaceAt(car.x, car.z);
+    const dust = car.y < terrainAt(car.x, car.z, car.y) + 0.6 ? DUST[ground] : undefined;
+    if (dust && car.grounded && !reduceMotion && Math.random() < (Math.abs(speed) + slide) / 45) {
+      const wheel = at(Math.random() < 0.5 ? 1.2 : -1.2, -1.6);
+      const color = dust[Math.random() < 0.6 ? 0 : 1]!;
+      const kick = { vx: spread(4) - sin * 3, vy: 2 + Math.random() * 3, vz: spread(4) - cos * 3 };
+      puff({
+        ...wheel,
+        y: Math.max(car.y, SEA) + 0.3,
+        ...kick,
+        color,
+        size: 0.4 + Math.random() * 0.6,
+        life: 0.6,
+        grows: true,
+      });
+    }
+    const sliding = !dust && car.grounded && (car.drifting || slide > 7) && Math.abs(speed) + slide > 9;
     [1.3, -1.3].forEach((x, i) => {
       const wheel = at(x, -1.45);
       const from = trail[i];
@@ -519,7 +635,22 @@ export function startCity(root: HTMLElement) {
     const now = performance.now();
     if (now < (quietUntil[kind] ?? 0)) return;
     quietUntil[kind] = now + 45;
-    play(kind, 0, force);
+    if (METAL.has(kind)) play('clang', 0, force);
+    else if (kind === 'pin' || kind === 'ball' || kind === 'letter') play(kind, 0, force);
+    else play('crate', 0, force);
+  }
+
+  const axis = new Vector3(1, 0, 0);
+  const turned = new Quaternion();
+  // Only in test builds: puts the car anywhere, so every area can be checked.
+  if (import.meta.env.MODE === 'test-drive') {
+    Object.assign(window, {
+      __car(x: number, y: number, z: number, heading: number) {
+        car = { ...makeCar(x, z, heading), y };
+        yaw = heading;
+      },
+      __where: () => ({ ...car }),
+    });
   }
 
   let last = performance.now();
@@ -528,6 +659,7 @@ export function startCity(root: HTMLElement) {
   let slow = 0;
   let pace = 1;
   let wasFlipping = false;
+  let inLoop = false;
   const meter = find('meter');
   const still: Input = { throttle: 0, steer: 0, boost: false, jump: false };
   function frame(now: number) {
@@ -546,6 +678,7 @@ export function startCity(root: HTMLElement) {
       let knock = 0;
       stepProps(props, car, CITY, STEP, (prop, strength, byCar) => {
         if (byCar) knock = Math.max(knock, strength);
+        if (byCar) onKnock(prop, props.indexOf(prop));
         if (strength > 3) clack(prop.kind, Math.min(1, strength / 24));
       });
       if (wasGrounded && !car.grounded && input.jump) play('jump');
@@ -572,19 +705,46 @@ export function startCity(root: HTMLElement) {
     }
 
     props.forEach((prop, i) => {
-      const mesh = view.propMeshes[i]!;
-      const lift = prop.kind === 'pin' ? 0.4 : 0;
-      mesh.position.set(prop.x, prop.y + lift, prop.z);
       if (prop.asleep) return;
-      // Roll in the direction of travel.
-      mesh.rotation.x += (prop.vz * dt) / prop.radius;
-      mesh.rotation.z -= (prop.vx * dt) / prop.radius;
+      const mesh = view.propMeshes[i]!;
+      mesh.position.set(prop.x, prop.y + (prop.kind === 'pin' ? 0.4 : 0), prop.z);
+      const speed = Math.hypot(prop.vx, prop.vz);
+      if (speed > 0.01) axis.set(prop.vz / speed, 0, -prop.vx / speed);
+      if (TOPPLES.has(prop.kind)) {
+        const fall = falls[i]!;
+        if (!fall.tip) fall.axis.copy(axis);
+        fall.tip = Math.min(1, fall.tip + dt * 3.5);
+        fall.spin += speed * dt * 0.12;
+        mesh.quaternion
+          .setFromAxisAngle(UP, fall.spin)
+          .multiply(turned.setFromAxisAngle(fall.axis, (fall.tip ** 2 * Math.PI) / 2))
+          .multiply(turned.setFromAxisAngle(UP, prop.turn));
+      } else if (speed > 0.01) mesh.rotateOnWorldAxis(axis, (speed * dt) / prop.radius);
+      view.syncProp(prop);
     });
+    while (spouts[0] && spouts[0].until < now) spouts.shift();
+    for (const { x, y, z } of reduceMotion ? [] : spouts) {
+      const speed = { vx: spread(5), vy: 15 + Math.random() * 5, vz: spread(5) };
+      puff({
+        x,
+        y,
+        z,
+        ...speed,
+        color: Math.random() < 0.3 ? '#ffffff' : '#5bb8ff',
+        size: 0.5,
+        life: 1.1,
+        gravity: 26,
+      });
+    }
+    if (!reduceMotion) view.updateWorld(now / 1000);
 
+    if (driving) watchGround();
     drawCar(dt, input);
     moveCamera(dt);
     view.effects.update(dt * pace);
     if (!wasFlipping && car.flip > 0) play('whoosh');
+    if (inLoop && !car.loop) say('LOOP!');
+    inLoop = Boolean(car.loop);
     if (wasFlipping && car.flip === 0)
       say(car.flipAxis === 'z' ? 'BARREL ROLL' : car.flipDir > 0 ? 'FRONT FLIP' : 'BACK FLIP');
     wasFlipping = car.flip > 0;
@@ -611,7 +771,7 @@ export function startCity(root: HTMLElement) {
             slide,
             boosting: car.boosting,
             grounded: car.grounded,
-            gravel: false,
+            gravel: DUST[surfaceAt(car.x, car.z)] !== undefined,
           },
           dt,
         );

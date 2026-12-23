@@ -16,6 +16,8 @@ type Sound =
   | 'pin'
   | 'ball'
   | 'letter'
+  | 'clang'
+  | 'splash'
   | 'keydown'
   | 'keyup';
 
@@ -140,6 +142,14 @@ export function play(sound: Sound, step = 0, force = 1) {
   if (sound === 'pin') {
     tone(audio, 'triangle', 900 + Math.random() * 500, 620, 0.07, 0.4 * force);
     noise(audio, 'bandpass', 2600, 1500, 0.04, 0.35 * force);
+  }
+  if (sound === 'splash') {
+    noise(audio, 'lowpass', 2400, 260, 0.6, 0.7);
+    noise(audio, 'bandpass', 3600, 1200, 0.3, 0.25);
+  }
+  if (sound === 'clang') {
+    for (const pitch of [420, 673, 1130]) tone(audio, 'triangle', pitch, pitch * 0.97, 0.22, 0.16 * force);
+    noise(audio, 'bandpass', 1900, 900, 0.04, 0.3 * force);
   }
   if (sound === 'ball') tone(audio, 'sine', 150, 330, 0.16, 0.65 * force);
   if (sound === 'letter') tone(audio, 'square', 150, 82, 0.13, 0.32 * force);

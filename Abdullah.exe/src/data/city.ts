@@ -1,4 +1,14 @@
-import type { Box, City, Prop, Ramp } from '../lib/car';
+import type { Box, City, Feel, Prop, Ramp } from '../lib/car';
+import {
+  EDGE,
+  LOOPS,
+  WORLD_BOXES,
+  WORLD_RAMPS,
+  chance,
+  surfaceAt,
+  terrainAt,
+  type Surface,
+} from './world.ts';
 import { PROJECTS, type Color, type Project } from './projects.ts';
 
 export const CELL = 34; // One block and the road beside it.
@@ -105,11 +115,16 @@ export function planCity(projects: Project[]) {
 
 export const { places: PLACES, parks: PARKS } = planCity(PROJECTS);
 
-export type PropKind = 'crate' | 'pin' | 'ball' | 'letter';
+/** Things along the street that can be knocked over. */
+export type StreetKind =
+  'lamp' | 'sign' | 'fence' | 'umbrella' | 'bench' | 'hydrant' | 'cone' | 'bin' | 'barrel' | 'hay' | 'castle';
+export type PropKind = 'crate' | 'pin' | 'ball' | 'letter' | StreetKind;
 export interface CityProp extends Prop {
   kind: PropKind;
   char?: string;
   color: Color;
+  /** Which way it faces, in radians. */
+  turn: number;
 }
 
 const COLORS: Color[] = ['yellow', 'pink', 'green', 'blue', 'orange', 'purple', 'red'];
@@ -118,17 +133,28 @@ const SHAPES: Record<PropKind, { radius: number; mass: number; bounce: number }>
   pin: { radius: 0.8, mass: 0.08, bounce: 0.3 },
   ball: { radius: 1.5, mass: 0.06, bounce: 0.75 },
   letter: { radius: 1.5, mass: 0.15, bounce: 0.3 },
+  lamp: { radius: 0.5, mass: 0.12, bounce: 0.1 },
+  sign: { radius: 0.5, mass: 0.05, bounce: 0.1 },
+  fence: { radius: 1.2, mass: 0.05, bounce: 0.1 },
+  umbrella: { radius: 0.7, mass: 0.03, bounce: 0.2 },
+  bench: { radius: 0.9, mass: 0.1, bounce: 0.2 },
+  hydrant: { radius: 0.6, mass: 0.12, bounce: 0.4 },
+  cone: { radius: 0.5, mass: 0.02, bounce: 0.4 },
+  bin: { radius: 0.7, mass: 0.05, bounce: 0.3 },
+  barrel: { radius: 0.8, mass: 0.1, bounce: 0.35 },
+  hay: { radius: 1.3, mass: 0.14, bounce: 0.3 },
+  castle: { radius: 0.8, mass: 0.02, bounce: 0.1 },
 };
 
 export function makeProps(): CityProp[] {
   const props: CityProp[] = [];
-  const add = (kind: PropKind, x: number, z: number, char?: string) => {
+  const add = (kind: PropKind, x: number, z: number, char?: string, turn = 0) => {
     const { radius, mass, bounce } = SHAPES[kind];
     const color = COLORS[props.length % COLORS.length]!;
     props.push({
       kind,
       x,
-      y: radius,
+      y: terrainAt(x, z, 99) + radius,
       z,
       vx: 0,
       vy: 0,
@@ -138,6 +164,7 @@ export function makeProps(): CityProp[] {
       bounce,
       asleep: true,
       color,
+      turn,
       ...(char && { char }),
     });
   };
@@ -154,6 +181,49 @@ export function makeProps(): CityProp[] {
     }
     if (kind === 'balls') for (let i = 0; i < 3; i++) add('ball', x + (i - 1) * 5, z + (i % 2) * 4 - 2);
   }
+  // Pavements: two lamps on every block, and a mix of other things.
+  const small: StreetKind[] = ['hydrant', 'bench', 'bin', 'sign', 'cone', 'bench'];
+  for (let cx = -3; cx <= 3; cx++) {
+    for (let cz = -3; cz <= 3; cz++) {
+      const x = cx * CELL;
+      const z = cz * CELL;
+      const seed = (cx + 3) * 7 + cz + 3;
+      add('lamp', x + 9, z + 9, undefined, Math.PI / 4);
+      add('lamp', x - 9, z - 9, undefined, (Math.PI * 5) / 4);
+      if (!cx && !cz) continue;
+      const slide = chance(seed) * 8 - 4;
+      add(small[seed % 6]!, x + 9, z + slide, undefined, Math.PI / 2);
+      add(small[(seed * 5 + 2) % 6]!, x - slide, z - 9, undefined, Math.PI);
+    }
+  }
+  const row = (kind: StreetKind, count: number, x: number, z: number, dx: number, dz: number, turn = 0) => {
+    for (let i = 0; i < count; i++) add(kind, x + dx * i, z + dz * i, undefined, turn);
+  };
+  // Beach.
+  for (let i = 0; i < 11; i++) {
+    const x = -30 + i * 23 + chance(i) * 6;
+    if (Math.abs(x - 81) < 12) continue;
+    add(i % 3 === 2 ? 'castle' : 'umbrella', x, -139 - chance(i + 5) * 6);
+  }
+  add('ball', 40, -141);
+  add('ball', 120, -143);
+  // Harbour.
+  row('barrel', 5, -120, -160, 2.1, 0);
+  row('barrel', 4, -119, -162, 2.1, 0);
+  for (let i = 0; i < 6; i++) add('crate', -78 + (i % 3) * 2.4, -142 - Math.floor(i / 3) * 2.4);
+  // Hill: road works by the tunnel, and a fence at the top.
+  row('cone', 6, 181.5, -56, 0, 3);
+  row('fence', 5, 180.5, 14, 2.8, 0);
+  // Farm.
+  for (let i = 0; i < 9; i++) add('hay', -186 + (i % 3) * 3.4, -26 - Math.floor(i / 3) * 3.4);
+  row('hay', 3, -204, 74, 3.4, 0);
+  row('fence', 9, -178, -9, 0, 2.7, Math.PI / 2);
+  row('fence', 7, -160, 90, 2.7, 0);
+  row('sign', 3, -188, 24, 0, 6, Math.PI / 2);
+  // Stunt park.
+  for (const side of [-1, 1]) row('cone', 5, side * 7.6, 148, 0, 4.4);
+  row('barrel', 4, 60, 168, 2.2, 0);
+  for (let i = 0; i < 10; i++) add('crate', 77.4 + (i % 4) * 2.4, 189 + Math.floor(i / 4) * 2.4);
   return props;
 }
 
@@ -171,12 +241,25 @@ const RAMPS: Ramp[] = PARKS.filter((p) => p.kind === 'jump').flatMap(({ x, z }) 
   { x, z: z - 5, w: 3.5, d: 4, top: 3.4, dir: 0 },
 ]);
 
+const FEEL: Record<Surface, Feel> = {
+  road: { grip: 1, pace: 1 },
+  concrete: { grip: 1, pace: 1 },
+  gravel: { grip: 0.5, pace: 0.95 },
+  grass: { grip: 0.65, pace: 0.82 },
+  sand: { grip: 0.6, pace: 0.7 },
+  water: { grip: 0.5, pace: 0.4 },
+};
+
 export const CITY: City = {
-  half: HALF,
-  ramps: RAMPS,
+  half: EDGE,
+  ramps: [...RAMPS, ...WORLD_RAMPS],
+  loops: LOOPS,
+  terrain: terrainAt,
+  feel: (x, z) => FEEL[surfaceAt(x, z)],
   boxes: [
     ...PLACES.map(({ x, z, size, height }): Box => ({ x, z, w: size, d: size, top: height })),
     ...TREES.map(({ x, z }): Box => ({ x, z, w: 0.7, d: 0.7, top: 6 })),
+    ...WORLD_BOXES,
   ],
 };
 
