@@ -22,6 +22,8 @@ export interface Brick {
   /** A colour, or 'surface' and 'cloud' for the ones that follow the theme. */
   color: string;
   turn?: number;
+  /** Leans forward, for the rails of a slope. */
+  tilt?: number;
   flat?: boolean;
 }
 
@@ -100,6 +102,7 @@ const ROADS: Rect[] = [
   [-150, -6, -126, 6],
   [75, -144, 87, -126],
   [-102, -144, -90, -126],
+  [162, 81, 174, 171],
 ];
 const inRoads = (x: number, z: number, more = 0) =>
   ROADS.some(([x1, z1, x2, z2]) => x >= x1 - more && x <= x2 + more && z >= z1 - more && z <= z2 + more);
@@ -191,6 +194,7 @@ export const BENDS: Bend[] = [
   ...BOTH.map((a) => bend(a * 6, TOWN, a, 1, 5, 'road')),
   ...BOTH.map((a) => bend(-TOWN, a * 6, -1, a, 5, 'road')),
   ...[81, -96].flatMap((x) => BOTH.map((a) => bend(x + a * 6, -TOWN, a, -1, 5, 'road'))),
+  ...BOTH.map((a) => bend(168 + a * 6, 81, a, 1, 5, 'road')),
   ...BOTH.map((a) => bend(a * 99, 141, -a, 1, 10, 'grass')),
 ];
 const bendAt = (x: number, z: number) =>
@@ -339,6 +343,30 @@ for (const side of [-1, 1]) {
     wall(BRIDGE.x + side * 6.6, -6, z, 1.8, 24, 1.8, N.red);
     show(BRIDGE.x, 15.4, z, 13.4, 1.4, 1.4, N.red);
   }
+  // Rails on the way up, or the blunt end of the bridge rail would catch the car.
+  for (const [middle, way] of [
+    [-142.5, -1],
+    [-201.5, 1],
+  ] as const) {
+    const [x, slope, parts] = [BRIDGE.x + side * 5.4, Math.atan(BRIDGE.top / 29), 12];
+    const y = BRIDGE.top / 2 + 1.2 - 1.1 / Math.cos(slope);
+    WORLD_BRICKS.push({
+      x,
+      y,
+      z: middle,
+      w: 0.8,
+      h: 2.2,
+      d: 29 / Math.cos(slope),
+      color: N.red,
+      tilt: -way * slope,
+    });
+    for (let i = 0; i < parts; i++) {
+      const z = middle + way * ((i + 0.5) / parts - 0.5) * 29;
+      const top = ((i + 1) / parts) * BRIDGE.top + 1.2;
+      // The tip is thin, so the car always slides off to one side of it.
+      WORLD_BOXES.push({ x, z, w: i ? 0.4 : 0.05, d: 14.5 / parts, top });
+    }
+  }
   // Cables, drawn as steps.
   for (let i = 0; i < 9; i++) {
     const dip = Math.abs(i - 4) / 4;
@@ -368,7 +396,7 @@ function palm(x: number, z: number, seed: number) {
       x + 0.8 + Math.sin(angle) * reach,
       y + tall - 0.1,
       z + Math.cos(angle) * reach,
-      1.2,
+      1.3,
       0.4,
       3.8,
       i % 2 ? N.green : '#1fa83a',
@@ -483,16 +511,28 @@ for (const { x, z, radius, shift } of LOOPS) {
 for (const x of [-10, 10]) wall(x, 0, 142, 1.6, 9, 1.6, BLACK);
 show(0, 8, 142, 22, 3, 1.8, N.yellow);
 
+/** The way onto the football pitch. Open (under the ground) until a match starts. */
+export const GATE = { x: 168, z: PITCH.z - PITCH.d - 0.5, w: 6, d: 0.5, top: -1 };
+export const moveGate = (closed: boolean) => {
+  GATE.top = closed ? 4 : -1;
+};
+WORLD_BOXES.push(GATE);
 // Football pitch. The ball has to stay in, so the walls are higher than its middle.
 {
   const { x, z, w, d, goal } = PITCH;
-  wall(x, 0, z - d - 0.5, w * 2 + 2, 4, 1, WHITE);
+  for (const side of [-1, 1]) {
+    // From the post of the entrance to the corner.
+    const [post, corner] = [GATE.x + side * 7, x + side * (w + 1)];
+    wall((post + corner) / 2, 0, GATE.z, Math.abs(corner - post), 4, 1, WHITE);
+    wall(post, 0, GATE.z, 2, 9, 2, N.pink);
+  }
+  show(GATE.x, 9, GATE.z, 18, 2.4, 2.4, N.yellow);
   wall(x, 0, z + d + 0.5, w * 2 + 2, 4, 1, WHITE);
   for (const end of [-1, 1]) {
     const paint = end > 0 ? N.pink : N.blue;
     for (const side of [-1, 1]) {
-      const long = d - goal;
-      wall(x + end * (w + 0.5), 0, z + side * (goal + long / 2), 1, 4, long, WHITE);
+      const long = d - goal - 1;
+      wall(x + end * (w + 0.5), 0, z + side * (goal + 1 + long / 2), 1, 4, long, WHITE);
       wall(x + end * (w + 3), 0, z + side * (goal + 0.5), 6, 5, 1, paint);
     }
     wall(x + end * (w + 6), 0, z, 1, 5, goal * 2 + 2, paint);
@@ -570,6 +610,7 @@ export const AREAS: { name: string; at: Rect }[] = [
   { name: 'LIGHTHOUSE ISLAND', at: [58, -235, 104, -188] },
   { name: 'THE HARBOUR', at: [-138, -175, -54, -128] },
   { name: 'THE BEACH', at: [-54, -240, 240, -128] },
+  { name: 'FOOTBALL PITCH', at: [138, 141, 202, 214] },
   { name: 'THE HILL', at: [128, -128, 240, 141] },
   { name: 'THE FARM', at: [-240, -128, -128, 141] },
 ];

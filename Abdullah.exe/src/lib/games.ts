@@ -17,7 +17,7 @@ export interface Game {
   medals: [number, number, number];
   start: { x: number; z: number; heading: number };
   /** Where its sign stands in the city, when that is not at the start. */
-  sign?: { x: number; z: number };
+  sign?: { x: number; z: number; heading: number };
 }
 
 export const PITCH = { x: 169.5, z: 190.5, w: 28.5, d: 19.5, goal: 10 };
@@ -27,9 +27,15 @@ export const GAMES: Game[] = [
   { id: 'delivery', name: 'Pigeon Post', how: 'Follow the arrow and drop letters at my projects. Every drop adds time.', color: '#33ff57', seconds: 35, unit: 'letters', medals: [3, 6, 10], start: { x: 34, z: -17, heading: Math.PI / 2 } },
   { id: 'stunt', name: 'Stunt Show', how: 'Drift, jump, flip and loop. Different tricks in a row multiply. A crash loses them.', color: '#ff9f1c', seconds: 60, unit: 'points', medals: [4000, 10000, 20000], start: { x: 0, z: 130, heading: 0 } },
   { id: 'bowling', name: 'Car Bowling', how: 'Ram the ball into the pins before the striped line. Three balls, thirty pins.', color: '#3b82f6', seconds: 0, unit: 'pins', medals: [12, 20, 27], start: { x: ALLEY.x, z: 152, heading: 0 } },
-  { id: 'football', name: 'Car Football', how: 'First goal wins. Push the ball into the pink goal before the two blue cars push it into yours.', color: '#ff70a6', seconds: 90, unit: 'seconds left', medals: [1, 60, 76], start: { x: PITCH.x - 15, z: PITCH.z, heading: Math.PI / 2 }, sign: { x: 122, z: 150 } },
+  { id: 'football', name: 'Car Football', how: 'First goal wins. Push the ball into the pink goal before the two blue cars push it into yours.', color: '#ff70a6', seconds: 90, unit: 'seconds left', medals: [1, 60, 76], start: { x: PITCH.x - 15, z: PITCH.z, heading: Math.PI / 2 }, sign: { x: 168, z: 157, heading: 0 } },
   { id: 'smash', name: 'Smash Time', how: 'Knock over as many things as you can. Lamps, bins, benches, everything counts.', color: '#ff2a2a', seconds: 45, unit: 'things', medals: [20, 35, 55], start: { x: -17, z: -30, heading: 0 } },
 ]; // prettier-ignore
+
+/** Where the car lands after a game: in front of the sign, looking at it. */
+export function backAt({ sign, start }: Game) {
+  const { x, z, heading } = sign ?? start;
+  return { x: x - Math.sin(heading) * 8, z: z - Math.cos(heading) * 8, heading };
+}
 
 export function medalFor(game: Game, score: number): Medal | undefined {
   const [bronze, silver, gold] = game.medals;

@@ -20,12 +20,14 @@ import {
   type Scene,
 } from 'three';
 import { CITY, PLACES, placeNear, type CityProp, type Place } from '../data/city';
+import { GATE, moveGate } from '../data/world';
 import { hitProp, stepProps, type Car, type Prop } from '../lib/car';
 import {
   ALLEY,
   GAMES,
   PITCH,
   atWall,
+  backAt,
   bumpCars,
   comboTotal,
   countFallen,
@@ -176,6 +178,16 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
   const rivals = makeRivals().map((rival, i) => ({ rival, model: carModel(outline, i ? 2 : 0, '#3b82f6') }));
   scene.add(football.model, ball.model, ...pins.map((p) => p.model), ...rivals.map((r) => r.model));
 
+  // The entrance of the pitch: a football on the arch, and a gate that comes up for a match.
+  const trophy = footballModel(outline);
+  trophy.position.set(GATE.x, 14, GATE.z);
+  trophy.scale.setScalar(1.3);
+  const gate = kit(({ box }) => {
+    for (let i = 0; i < 6; i++) box(1.98, 3.4, 0.6, i % 2 ? WHITE : '#ff70a6', [i * 2 - 5, 1.7, 0]);
+  });
+  gate.position.set(GATE.x, -4, GATE.z);
+  scene.add(trophy, gate);
+
   const parcel = kit(({ box }) => {
     box(1.5, 0.9, 1.1, '#c98f55', [0, 0, 0]);
     box(0.25, 0.94, 1.14, '#ff2a2a', [0, 0, 0], undefined, false);
@@ -207,6 +219,12 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
       box(2, 0.35, 0.5, BLACK, [0, -0.65, 0], undefined, false);
     });
     const { x, z } = game.sign ?? game.start;
+    // A thin light, so the sign can be found from far away.
+    const light = new Mesh(
+      new CylinderGeometry(0.5, 0.5, 40, 8, 1, true).translate(0, 22, 0),
+      new MeshBasicMaterial({ color: game.color, transparent: true, opacity: 0.5, depthWrite: false }),
+    );
+    model.add(light);
     model.position.set(x, 3, z);
     scene.add(model);
     return { game, model, x, z };
@@ -250,7 +268,9 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
   }
   find('close-games').addEventListener('click', () => menu.close());
   find('quit').addEventListener('click', () => {
+    const game = playing;
     stop();
+    if (game) goBack(game);
     say('GAME STOPPED');
     find('canvas').focus();
   });
@@ -302,6 +322,7 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
     place(x, z, heading);
     bounce = 0;
     whistle = 1.4;
+    moveGate(true);
   }
 
   function start(game: Game) {
@@ -331,7 +352,14 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
     play('found');
   }
 
+  function goBack(game: Game) {
+    const { x, z, heading } = backAt(game);
+    place(x, z, heading);
+  }
+
   function stop() {
+    if (playing?.id === 'football') Object.assign(football.prop, makeBall(PITCH.x, PITCH.z));
+    moveGate(false);
     playing = undefined;
     target = undefined;
     board.hidden = true;
@@ -345,6 +373,7 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
     const before = best[game.id] ?? 0;
     const medal = medalFor(game, final);
     stop();
+    goBack(game);
     if (final > before) {
       best[game.id] = final;
       try {
@@ -375,7 +404,9 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
 
   /** The things that move with the physics, 120 times a second. */
   function step(dt: number, me: Car) {
-    if (playing?.id === 'football') {
+    const nearPitch = Math.hypot(me.x - PITCH.x, me.z - PITCH.z) < 60;
+    // Without a match the ball is there to play with.
+    if (playing?.id === 'football' || (!playing && nearPitch)) {
       stepProps(
         [football.prop],
         me,
@@ -384,13 +415,18 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
         (_, hard) => hard > 4 && play('ball', 0, Math.min(1, hard / 30)),
       );
       for (const { rival } of rivals) {
-        if (bounce || whistle > 0) continue;
+        if (!playing || bounce || whistle > 0) continue;
         stepRival(rival, football.prop, CITY, dt);
         hitProp(football.prop, rival.car, (_, hard) => hard > 4 && play('ball', 0, 0.4));
         if (bumpCars(me, rival.car) > 6) play('crash', 0, 0.3);
       }
-      bumpCars(rivals[0]!.rival.car, rivals[1]!.rival.car);
+      if (playing) bumpCars(rivals[0]!.rival.car, rivals[1]!.rival.car);
       guideBall(football.prop, dt);
+      const where = playing ? undefined : whereIs(football.prop);
+      if (where) {
+        if (where !== 'out') say('GOAL!');
+        Object.assign(football.prop, makeBall(PITCH.x, PITCH.z));
+      }
     }
     if (playing?.id === 'bowling') {
       stepProps([ball.prop, ...pins.map((p) => p.prop)], me, CITY, dt, (prop, hard) => {
@@ -529,10 +565,13 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst, 
         model.rotation.y = now * 1.2;
         model.position.y = 3 + Math.sin(now * 2 + x) * 0.3;
       }
+      const shut = GATE.top > 0 ? 0 : -4;
+      gate.position.y += (shut - gate.position.y) * Math.min(1, dt * 6);
       football.draw(dt);
       ball.draw(dt);
       for (const pin of pins) pin.draw(dt);
       for (const { rival, model } of rivals) {
+        model.visible = playing?.id === 'football';
         model.position.set(rival.car.x, rival.car.y, rival.car.z);
         model.rotation.y = rival.car.heading;
       }

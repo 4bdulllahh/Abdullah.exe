@@ -56,7 +56,7 @@ const unit = new BoxGeometry(1, 1, 1);
 type CityBrick = Brick & { owner?: string; round?: boolean };
 
 /** All the blocks that never move. They are drawn together, which keeps phones fast. */
-function bricks(): CityBrick[] {
+export function bricks(): CityBrick[] {
   const list: CityBrick[] = [];
   let owner: string | undefined;
   const add = (x: number, y: number, z: number, w: number, h: number, d: number, color: string, turn = 0) =>
@@ -166,7 +166,7 @@ function landmark({ landmark: kind, x, z }: Place, add: AddBrick) {
     add(x, 6.4, z, 6, 0.7, 10.3, BLACK);
     add(x, 6.4, z, 10.3, 0.7, 6, BLACK);
     add(x + 5.6, 6, z, 0.7, 5, 0.7, BLACK);
-    add(x + 5.6, 9.6, z + 1.2, 0.7, 1.8, 3, NEON.red);
+    add(x + 5.6, 9.6, z + 1.2, 0.5, 1.8, 3, NEON.red);
   }
   if (kind === 'about') {
     add(x, 0, z, 9.6, 9, 9.6, NEON.pink);
@@ -308,7 +308,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
   const pose = new Object3D();
   const put = (mesh: InstancedMesh, i: number, b: CityBrick, rim: number, by = 1) => {
     pose.position.set(b.x, b.y * by, b.z);
-    pose.rotation.y = b.turn ?? 0;
+    pose.rotation.set(b.tilt ?? 0, b.turn ?? 0, 0);
     pose.scale.set(b.w + rim, b.h * by + rim, b.d + rim);
     pose.updateMatrix();
     mesh.setMatrixAt(i, pose.matrix);

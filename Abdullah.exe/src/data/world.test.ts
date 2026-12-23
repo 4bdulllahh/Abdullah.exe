@@ -137,3 +137,29 @@ test('all six showrooms can be driven through without a scratch', () => {
     expect(car.z, name).toBeGreaterThan(z + 10);
   }
 });
+
+test('the bridge can be driven from both sides, also close to the rails', () => {
+  for (const [z, heading] of [
+    [-122, Math.PI],
+    [-222, 0],
+  ] as const) {
+    for (const lane of [-5, -4, -2, 0, 2, 4, 5]) {
+      for (const tilt of [-0.15, 0, 0.15]) {
+        // Slowly, because a fast car gets past things that stop a slow one.
+        const car = makeCar(81 + lane, z, heading + tilt);
+        let still = 0;
+        for (let i = 0; i < 1000; i++) {
+          stepCar(
+            car,
+            { throttle: Math.hypot(car.vx, car.vz) > 12 ? 0 : 1, steer: 0, boost: false, jump: false },
+            CITY,
+            STEP,
+          );
+          still = i > 60 && Math.hypot(car.vx, car.vz) < 0.5 ? still + STEP : 0;
+          if (Math.abs(car.z + 172) < 40)
+            expect(still, `lane ${lane} tilt ${tilt} at ${car.x} ${car.z}`).toBeLessThan(1);
+        }
+      }
+    }
+  }
+});

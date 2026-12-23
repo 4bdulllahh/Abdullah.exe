@@ -75,6 +75,9 @@ Phones get lighter effects. The plain list of projects stays.
 - **Round corners:** the ground is made of 3 m squares, so `BENDS` in `src/data/world.ts` lays round pieces on top.
 - **Football:** the first goal ends the match, and the score is the seconds left. `stepRival` in `src/lib/games.ts` is the brain of the
   blue cars. A test bot won about two of three matches, so change `RIVAL_SPEED` in small steps.
+- **Pitch entrance:** `GATE` in `src/data/world.ts` is a wall that `moveGate` lifts for a match. Without a match the ball is free to play with.
+- **After a game** the car goes back to the sign (`backAt` in `src/lib/games.ts`).
+- **Flickering walls:** `city-scene.test.ts` fails when two blocks of different colours share a surface. Make one a little bigger or smaller.
 - **Views:** C also has a driver view (`src/three/cockpit.ts`, dials are drawn on two small canvases). Right click and drag, or a second finger, looks around. K lists all controls.
 - **Sound:** the game runs at a lower volume than the site on purpose (`VOLUME` in `src/ui/sound.ts`). It should feel calm.
 - **Minigames:** `src/lib/games.ts` has the rules, times and medals, `src/three/minigames.ts` runs and draws them. Best scores are saved

@@ -1,9 +1,10 @@
 import { expect, test } from 'vitest';
 import { CITY, PLACES } from '../data/city';
+import { moveGate } from '../data/world';
 import { surfaceAt } from '../data/world';
 import { hitProp, makeCar, stepCar, stepProps, type Input } from './car';
 import {
-  ALLEY, GAMES, PITCH, countFallen, guideBall, makeBall, makeBowlingBall, makeCombo, makePins, makeRivals, medalFor, nextStop, readBest,
+  ALLEY, GAMES, backAt, PITCH, countFallen, guideBall, makeBall, makeBowlingBall, makeCombo, makePins, makeRivals, medalFor, nextStop, readBest,
   stepCombo, stepRival, tripTime, whereIs, type Moves,
 } from './games'; // prettier-ignore
 
@@ -58,6 +59,7 @@ test('a straight hit knocks over most pins, and they count only when moved', () 
 test('the pitch is flat, and the rivals can score when nobody stops them', () => {
   expect(surfaceAt(PITCH.x, PITCH.z)).toBe('pitch');
   const ball = makeBall(PITCH.x, PITCH.z);
+  moveGate(true);
   const rivals = makeRivals();
   let result: string | undefined;
   let seconds = 0;
@@ -72,4 +74,30 @@ test('the pitch is flat, and the rivals can score when nobody stops them', () =>
   }
   expect(result).toBe('theirs');
   for (const { car } of rivals) expect(Math.abs(car.x - PITCH.x)).toBeLessThan(PITCH.w + 8);
+});
+
+test('after every game the car lands on free ground in front of the sign', () => {
+  for (const game of GAMES) {
+    const { x, z } = backAt(game);
+    const walls = CITY.boxes.filter(
+      (b) => b.top > 0.4 && Math.abs(b.x - x) < b.w + 2 && Math.abs(b.z - z) < b.d + 2,
+    );
+    expect(walls, game.name).toEqual([]);
+  }
+});
+
+test('the football pitch is open until a match starts', () => {
+  const drive = () => {
+    const car = makeCar(168, 100, 0);
+    for (let i = 0; i < 480; i++) {
+      stepCar(car, { throttle: 1, steer: 0, boost: false, jump: false }, CITY, STEP);
+      if (car.z > PITCH.z) return true;
+    }
+    return false;
+  };
+  moveGate(false);
+  expect(drive()).toBe(true);
+  moveGate(true);
+  expect(drive()).toBe(false);
+  moveGate(false);
 });

@@ -301,7 +301,14 @@ export function stepCar(car: Car, input: Input, city: City, dt: number) {
       return 0;
     }
   }
+  const [freeX, freeZ] = [car.x, car.z];
   let hit = hitWalls(car, CAR_RADIUS, city, 0.4);
+  // Caught on a corner: turns past it, instead of standing there with spinning wheels.
+  const [outX, outZ] = [car.x - freeX, car.z - freeZ];
+  if (input.throttle > 0 && Math.min(Math.abs(outX), Math.abs(outZ)) > 1e-6) {
+    const [sin, cos] = [Math.sin(car.heading), Math.cos(car.heading)];
+    if (outX * sin + outZ * cos < 0) car.heading += Math.sign(outX * cos - outZ * sin) * 2.5 * dt;
+  }
 
   let ground = groundAt(city, car.x, car.z, car.y);
   if (ground - car.y > STEP_UP) {
