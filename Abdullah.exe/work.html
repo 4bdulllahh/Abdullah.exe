@@ -31,42 +31,114 @@
   <body class="font-display text-ink antialiased selection:bg-neo-black selection:text-neo-yellow">
     <!-- include nav -->
     <main id="main" tabindex="-1" class="outline-none">
-      <header class="mx-auto max-w-7xl px-4 pt-36 pb-16">
-        <div class="mb-6 inline-block rotate-[-2deg] border-2 border-line bg-paper px-4 py-1 shadow-hard">
-          <span class="mr-2 bg-black px-2 font-mono font-bold text-neo-green">&#9679;</span>
-          <span class="font-mono font-bold">FILE: WORK.DB</span>
-        </div>
-
+      <header class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-8 px-4 pt-32 pb-8">
         <h1
           data-hop
-          class="mb-8 text-[15vw] leading-[0.82] font-black tracking-tighter whitespace-nowrap uppercase md:text-[length:min(11vw,13.2rem)]"
+          class="text-[15vw] leading-[0.82] font-black tracking-tighter whitespace-nowrap uppercase md:text-[length:min(9vw,9rem)]"
         >
           SELECTED<br /><span class="text-paper" style="-webkit-text-stroke: 3px var(--line)">WORKS</span>
         </h1>
-
-        <p
-          class="max-w-3xl rotate-1 border-2 border-line bg-neo-yellow p-5 font-mono text-lg shadow-hard md:text-xl"
-        >
+        <p class="max-w-md rotate-1 border-2 border-line bg-neo-yellow p-5 font-mono shadow-hard md:text-lg">
           <!-- projects count -->
-          projects across web, mobile, machine learning, hardware and games. Each one tells you the problem it
-          solved, not just the framework it used.
+          projects on one street. The shape of a building tells you what it is, and the more went into it, the
+          taller it got. Knock on any door.
         </p>
       </header>
 
-      <section class="mx-auto max-w-7xl px-4 pb-8">
-        <div role="group" aria-label="Show projects by type" class="flex flex-wrap gap-4">
-          <!-- projects filters -->
+      <section aria-label="Projects" class="pb-8">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4">
+          <div role="group" aria-label="Show projects by type" class="flex flex-wrap gap-3">
+            <!-- projects filters -->
+          </div>
+          <p id="filter-status" role="status" class="sr-only"></p>
+          <div class="street-arrows ml-auto flex gap-3">
+            <button
+              id="street-prev"
+              type="button"
+              aria-label="Walk left"
+              class="cursor-hover press border-4 border-line bg-neo-green px-4 py-2 text-2xl text-black shadow-hard-sm"
+            >
+              <i class="ri-arrow-left-line block"></i>
+            </button>
+            <button
+              id="street-next"
+              type="button"
+              aria-label="Walk right"
+              class="cursor-hover press border-4 border-line bg-neo-green px-4 py-2 text-2xl text-black shadow-hard-sm"
+            >
+              <i class="ri-arrow-right-line block"></i>
+            </button>
+          </div>
         </div>
-        <p id="filter-status" role="status" class="sr-only"></p>
+        <div class="street-stage relative overflow-hidden">
+          <div id="street-far" aria-hidden="true"><!-- skyline --></div>
+          <ul id="street" class="cursor-hover">
+            <!-- projects street -->
+          </ul>
+        </div>
+        <div data-home="busy" class="street-pavement"></div>
+        <div class="street-road" aria-hidden="true">
+          <svg id="street-car" viewBox="0 0 96 46">
+            <g stroke="#000" stroke-width="4" stroke-linejoin="round">
+              <path d="M4 34V20l18-2L34 4h30l12 14 16 4v12z" fill="#ff2a2a" />
+              <path d="M30 18l8-9h10v9zM54 18V9h8l8 9z" fill="#fffdf5" />
+              <g class="wheel">
+                <circle cx="24" cy="36" r="8" fill="#121212" />
+                <path d="M24 31v10" stroke="#fff" stroke-width="3" />
+              </g>
+              <g class="wheel">
+                <circle cx="72" cy="36" r="8" fill="#121212" />
+                <path d="M72 31v10" stroke="#fff" stroke-width="3" />
+              </g>
+            </g>
+          </svg>
+        </div>
       </section>
 
+      <dialog id="visit" aria-labelledby="visit-count" data-lenis-prevent>
+        <div class="visit-bar">
+          <b id="visit-count" class="mr-auto font-mono text-sm"></b>
+          <button
+            id="visit-prev"
+            type="button"
+            aria-label="Previous building"
+            class="cursor-hover bg-neo-green"
+          >
+            <i class="ri-arrow-left-line block"></i>
+          </button>
+          <button id="visit-next" type="button" aria-label="Next building" class="cursor-hover bg-neo-green">
+            <i class="ri-arrow-right-line block"></i>
+          </button>
+          <button
+            id="visit-close"
+            type="button"
+            aria-label="Leave the building"
+            class="cursor-hover bg-neo-red"
+          >
+            <i class="ri-close-line block"></i>
+          </button>
+        </div>
+        <div id="visit-slot"></div>
+      </dialog>
+
       <section class="mx-auto max-w-7xl px-4 py-12">
-        <h2 class="sr-only">All projects</h2>
-        <div class="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <!-- projects all -->
+        <button
+          id="list-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="project-list"
+          class="cursor-hover press border-4 border-line bg-surface px-6 py-4 font-mono font-bold shadow-hard hover:bg-neo-yellow hover:text-black"
+        >
+          READ THEM ALL AS A LIST
+        </button>
+        <div id="project-list" class="pt-12">
+          <h2 class="sr-only">All projects</h2>
+          <div class="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <!-- projects all -->
+          </div>
         </div>
 
-        <div class="mt-20 flex flex-col items-stretch justify-center gap-6 sm:flex-row sm:items-center">
+        <div class="mt-14 flex flex-col items-stretch justify-center gap-6 sm:flex-row sm:items-center">
           <a
             href="https://github.com/4bdulllahh"
             target="_blank"

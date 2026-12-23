@@ -40,7 +40,7 @@ export function projectCard(project: Project) {
     ${section(managed ? 'My role' : 'What I built', built)}
     ${note ? `<p class="mb-4 border-l-4 border-(--accent) pl-3 font-mono text-xs text-muted">${escapeHtml(note)}</p>` : ''}`;
   return `
-<article data-stack="${kinds.join(' ')}" ${accent(project)} class="reveal project-card tilt group border-4 border-line bg-surface shadow-hard ${featured ? 'is-wide md:col-span-2 lg:col-span-3' : ''}">
+<article id="${slug(name)}" data-stack="${kinds.join(' ')}" ${accent(project)} class="reveal project-card tilt group border-4 border-line bg-surface shadow-hard ${featured ? 'is-wide md:col-span-2 lg:col-span-3' : ''}">
   <div data-cursor="LOOK" class="project-card-picture relative flex aspect-video items-center justify-center overflow-hidden border-b-4 border-line bg-neo-black">${picture(project)}</div>
   <div class="flex flex-1 flex-col p-6 ${featured ? 'lg:p-10' : ''}">
     <h3 class="glitch-hover mb-1 text-3xl font-black uppercase ${featured ? 'md:text-5xl' : ''}">${escapeHtml(name)}</h3>

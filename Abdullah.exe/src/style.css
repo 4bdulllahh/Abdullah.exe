@@ -669,7 +669,7 @@ body {
 }
 
 /* Cards fly to their new places when the filter changes. */
-.is-filtering .project-card {
+.is-filtering :is(.project-card, .bld) {
   view-transition-name: match-element;
   view-transition-class: card;
 }
@@ -1355,6 +1355,429 @@ body {
   to {
     scale: 1;
     rotate: 6deg;
+  }
+}
+
+/* The street on the Works page (lib/render-street.ts and ui/street.ts). */
+html:not(.js) :is(#list-toggle, .street-arrows, .street-road) {
+  display: none;
+}
+.js #project-list:not(.is-open) {
+  display: none;
+}
+.street-stage {
+  margin-top: 1rem;
+}
+#street-far {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2600px;
+  opacity: 0.16;
+  pointer-events: none;
+}
+#street-far .skyline {
+  height: 300px;
+}
+#street {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  min-height: 590px;
+  padding: 64px max(1rem, calc((100vw - 80rem) / 2)) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  user-select: none;
+}
+#street li {
+  flex: none;
+}
+.bld {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  transform-origin: 50% 100%;
+  transition: scale 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.bld[hidden] {
+  display: none;
+}
+#street li:has(> .bld[hidden]) {
+  display: none;
+}
+.bld.is-main {
+  width: 240px;
+}
+.bld-ai {
+  width: 168px;
+}
+.bld-roof {
+  display: block;
+  width: 100%;
+  margin-bottom: -2px;
+  overflow: visible;
+}
+.bld-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 4px solid var(--line);
+  border-bottom: 0;
+  background-color: var(--accent);
+  box-shadow: 10px 0 0 var(--side);
+}
+.bld-sign {
+  display: block;
+  padding: 7px 8px;
+  border-bottom: 4px solid var(--line);
+  background-color: #121212;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+.is-main .bld-sign {
+  font-size: 22px;
+}
+.bld-ad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  margin: 0 12px;
+  border: 3px solid #000;
+  background-color: #121212;
+  color: var(--accent);
+  font-size: 56px;
+  overflow: hidden;
+}
+.is-main .bld-ad {
+  height: 126px;
+}
+.bld-ad img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: scale 0.5s;
+}
+/* Columns come from the stripes, floors from the mask. */
+.bld-windows {
+  height: calc((var(--floors) - 1) * 36px);
+  margin: 0 14px;
+  background: repeating-linear-gradient(90deg, var(--glass, #121212) 0 18px, transparent 18px 30px);
+  mask: repeating-linear-gradient(#000 0 22px, transparent 22px 36px);
+  transition: background 0.2s;
+}
+[data-theme='dark'] .bld,
+.bld:is(:hover, :focus-visible) {
+  --glass: #fff6a0;
+}
+.bld-ground {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 84px;
+}
+.bld-door {
+  width: 44px;
+  height: 58px;
+  border: 4px solid #000;
+  border-bottom: 0;
+  background:
+    linear-gradient(90deg, #fffdf5 50%, transparent 50%) 0 0 / 200% 100%,
+    #121212;
+  transition: background-position 0.3s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.bld:is(:hover, :focus-visible) .bld-door {
+  background-position:
+    82% 0,
+    0 0;
+}
+.bld-awning {
+  position: absolute;
+  top: 0;
+  right: -10px;
+  left: -10px;
+  height: 22px;
+  border: 4px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  background: repeating-linear-gradient(90deg, #fffdf5 0 18px, #ff2a2a 18px 36px);
+}
+/* AI and data: a server tower with rows of lights. */
+.bld-ai .bld-ground {
+  border-top: 4px solid var(--line);
+}
+.bld-ai .bld-windows {
+  background: repeating-linear-gradient(90deg, #33ff57 0 6px, transparent 6px 12px), #121212;
+  mask: repeating-linear-gradient(#000 0 14px, transparent 14px 20px);
+  animation: bld-data 6s steps(24) infinite;
+}
+@keyframes bld-data {
+  to {
+    background-position:
+      144px 0,
+      0 0;
+  }
+}
+.bld-lamp {
+  animation: bld-lamp 1.8s steps(2, jump-none) infinite;
+}
+@keyframes bld-lamp {
+  to {
+    fill: #5a0a0a;
+  }
+}
+/* Hardware: a workshop with a gate, a turning gear and smoke. */
+.bld-door.is-gate {
+  width: 78px;
+  background:
+    repeating-linear-gradient(#fffdf5 0 7px, #b8b4a4 7px 10px) no-repeat,
+    #121212;
+  transition: background-position 0.35s;
+}
+.bld:is(:hover, :focus-visible) .bld-door.is-gate {
+  background-position:
+    0 -40px,
+    0 0;
+}
+.bld-gear {
+  width: 56px;
+  margin: auto 14px auto 0;
+  animation: tx-spin 7s linear infinite;
+}
+.bld-smoke circle {
+  transform-origin: 164px 10px;
+  animation: bld-smoke 3.6s ease-out infinite;
+}
+.bld-smoke circle:nth-child(2) {
+  animation-delay: -1.2s;
+}
+.bld-smoke circle:nth-child(3) {
+  animation-delay: -2.4s;
+}
+@keyframes bld-smoke {
+  from {
+    opacity: 1;
+    scale: 0.4;
+  }
+  to {
+    opacity: 0;
+    translate: 24px -34px;
+    scale: 1.7;
+  }
+}
+/* Mobile: the building is a phone. */
+.bld-mobile .bld-body {
+  position: relative;
+  padding: 34px 10px 0;
+  border-width: 9px;
+  border-color: #121212;
+  border-bottom: 0;
+  border-radius: 34px 34px 0 0;
+  outline: 3px solid var(--line);
+}
+.bld-mobile .bld-body::before {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 60px;
+  height: 14px;
+  margin-left: -30px;
+  border-radius: 9px;
+  background-color: #121212;
+  content: '';
+}
+.bld-mobile .bld-sign {
+  border: 0;
+  border-radius: 10px;
+}
+.bld-mobile .bld-ad {
+  height: 150px;
+  margin: 0;
+  border-radius: 10px;
+}
+/* The windows of a phone are its apps. */
+.bld-mobile .bld-windows {
+  margin: 0 4px;
+  background: repeating-linear-gradient(90deg, #fffdf5 0 28px, transparent 28px 40px);
+  mask: repeating-linear-gradient(#000 0 26px, transparent 26px 36px);
+}
+/* Games: an arcade cabinet. */
+.bld-bulbs circle {
+  animation: bld-bulb 1.2s steps(2, jump-none) infinite;
+}
+.bld-bulbs circle:nth-child(even) {
+  animation-delay: -0.6s;
+}
+@keyframes bld-bulb {
+  to {
+    fill: #ff70a6;
+  }
+}
+.bld-games .bld-ad {
+  border-width: 7px;
+  border-radius: 12px;
+}
+.bld-games .bld-ground {
+  margin: 0 -14px;
+  border: 4px solid var(--line);
+  border-bottom: 0;
+  background: linear-gradient(#121212 26px, #000 26px 30px, var(--accent) 30px);
+}
+.bld-games .bld-door {
+  height: 46px;
+}
+.bld-stick {
+  position: absolute;
+  top: -20px;
+  left: 34px;
+  width: 6px;
+  height: 32px;
+  background-color: #fffdf5;
+  outline: 3px solid #000;
+  transform-origin: 50% 100%;
+  animation: bld-stick 2.6s ease-in-out infinite alternate;
+}
+.bld-stick::before {
+  position: absolute;
+  top: -12px;
+  left: -8px;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #000;
+  border-radius: 50%;
+  background-color: #ff2a2a;
+  content: '';
+}
+@keyframes bld-stick {
+  0%,
+  20% {
+    rotate: -22deg;
+  }
+  50%,
+  60% {
+    rotate: 20deg;
+  }
+  80%,
+  100% {
+    rotate: -6deg;
+  }
+}
+.bld-buttons {
+  position: absolute;
+  top: 5px;
+  right: 24px;
+  width: 66px;
+  height: 15px;
+  background: radial-gradient(circle at 7px 7px, #33ff57 6px, transparent 7px) 0 0 / 24px 15px;
+}
+/* What the building says when you come close. */
+.bld-say {
+  position: absolute;
+  bottom: calc(100% - 24px);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 10px;
+  border: 3px solid #000;
+  background-color: #fffdf5;
+  color: #121212;
+  font: 700 12px/1.35 var(--font-mono);
+  opacity: 0;
+  scale: 0.5;
+  translate: -50% 10px;
+  transform-origin: 50% 100%;
+  transition:
+    scale 0.25s cubic-bezier(0.3, 1.8, 0.5, 1),
+    opacity 0.1s;
+  pointer-events: none;
+}
+.bld:is(:hover, :focus-visible) .bld-say {
+  opacity: 1;
+  scale: 1;
+}
+.bld:is(:hover, :focus-visible) {
+  z-index: 3;
+  scale: 1.03 1.05;
+}
+.bld:active {
+  scale: 1.06 0.94;
+}
+.street-pavement {
+  position: relative;
+  height: 22px;
+  border-block: 4px solid var(--line);
+  background: repeating-linear-gradient(90deg, #d8d4c4 0 76px, #000 76px 80px);
+}
+.street-road {
+  height: 74px;
+  padding-top: 14px;
+  border-bottom: 4px solid var(--line);
+  background: linear-gradient(90deg, #fbff48 50%, transparent 50%) 0 62px / 90px 5px repeat-x #2b2b2b;
+}
+#street-car {
+  width: 96px;
+  height: 46px;
+}
+#street-car > g {
+  transform-origin: 48px 40px;
+}
+#street-car.is-back > g {
+  scale: -1 1;
+}
+#street-car.is-driving .wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tx-spin 0.4s linear infinite;
+}
+#visit {
+  width: min(1100px, 100vw - 24px);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0 14px 22px 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: none;
+  color: var(--ink);
+}
+#visit::backdrop {
+  background-color: rgb(0 0 0 / 0.72);
+}
+.visit-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 4px solid var(--line);
+  border-bottom: 0;
+  background-color: #121212;
+  color: #fff;
+}
+.visit-bar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 3px solid #000;
+  color: #121212;
+  font-size: 22px;
+}
+@media (max-width: 767px) {
+  .filter-chip {
+    padding: 0.5rem 0.75rem;
+    border-width: 3px;
+  }
+  #street {
+    gap: 18px;
   }
 }
 

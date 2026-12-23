@@ -56,7 +56,8 @@ const pick = <T>(list: readonly T[]) => list[Math.floor(Math.random() * list.len
 /** Little people who live on the cards of every page. They work, climb and sleep, and can be picked up. */
 export function initFolk() {
   if (document.getElementById('city')) return;
-  const homes = [...document.querySelectorAll<HTMLElement>(HOMES)];
+  // Nobody lives in a list that is folded away.
+  const homes = [...document.querySelectorAll<HTMLElement>(HOMES)].filter((el) => el.offsetParent);
   const street = homes.length - 1; // The footer.
   if (street < 0) return;
   const page = location.pathname.split('/').pop()?.replace('.html', '') || 'index';

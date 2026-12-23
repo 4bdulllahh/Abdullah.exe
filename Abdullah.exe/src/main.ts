@@ -10,6 +10,7 @@ import { initHop } from './ui/hop';
 import { initLeanAway } from './ui/lean-away';
 import { initMobileMenu, initProgressBar, initProjectFilter, initReveal } from './ui/page';
 import { initSkillTree } from './ui/skill-tree';
+import { initStreet } from './ui/street';
 import { initSmoothScroll } from './ui/scroll';
 import { initSound } from './ui/sound';
 import { initTheme } from './ui/theme';
@@ -32,6 +33,7 @@ initTilt();
 initContactForm();
 initClimb();
 initSkillTree();
+initStreet();
 initFolk();
 
 /** The visitor asked for less data, or the device is very small. */

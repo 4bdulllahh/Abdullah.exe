@@ -6,6 +6,7 @@ import { PLACES } from './src/data/city.ts';
 import { PROJECTS } from './src/data/projects.ts';
 import { branchChips, skillList } from './src/lib/render-skills.ts';
 import { BRANCHES } from './src/data/skills.ts';
+import { street } from './src/lib/render-street.ts';
 import { skyline } from './src/lib/skyline.ts';
 import { cityList, featuredCard, filterChips, projectCard } from './src/lib/render-projects.ts';
 
@@ -25,6 +26,7 @@ function partials(): Plugin {
             readFileSync(resolve(dir, `${name}.html`), 'utf8'),
           )
           .replace('<!-- skyline -->', skyline)
+          .replace('<!-- projects street -->', () => street(PROJECTS))
           .replace('<!-- skills list -->', () => skillList(BRANCHES, PROJECTS))
           .replace('<!-- skills chips -->', () => branchChips(BRANCHES))
           .replace('<!-- projects all -->', () => PROJECTS.map(projectCard).join(''))

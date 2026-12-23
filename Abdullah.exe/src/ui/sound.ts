@@ -114,9 +114,9 @@ export function play(sound: Sound, step = 0, force = 1) {
   if (sound === 'keydown') {
     // A deep, creamy keyboard: a round pop, the key landing, and hardly any click. Big keys sound lower.
     const pitch = (1 + ((step * 7) % 11) / 60) * (force < 1 ? 0.78 : 1);
-    tone(audio, 'sine', 330 * pitch, 165 * pitch, 0.055, 0.4);
-    noise(audio, 'lowpass', 1500 * pitch, 380, 0.035, 0.35);
-    noise(audio, 'bandpass', 2700 * pitch, 2000, 0.009, 0.12);
+    tone(audio, 'sine', 330 * pitch, 165 * pitch, 0.055, 0.32);
+    noise(audio, 'lowpass', 1500 * pitch, 380, 0.035, 0.28);
+    noise(audio, 'bandpass', 2700 * pitch, 2000, 0.009, 0.1);
   }
   if (sound === 'keyup') {
     tone(audio, 'sine', 470, 330, 0.03, 0.12);

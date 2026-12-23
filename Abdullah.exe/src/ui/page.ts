@@ -69,8 +69,8 @@ export function initProjectFilter() {
       const show = want === 'all' || (card.dataset.stack ?? '').split(' ').includes(want);
       card.hidden = !show;
       if (!show) continue;
-      count++;
-      card.classList.add('active');
+      if (card.matches('.bld')) count++;
+      else card.classList.add('active');
     }
     for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.filter === want));
     if (status) status.textContent = `${count} projects shown`;
