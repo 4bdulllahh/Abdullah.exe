@@ -15,7 +15,12 @@ type Sound =
   | 'crate'
   | 'pin'
   | 'ball'
-  | 'letter';
+  | 'letter'
+  | 'keydown'
+  | 'keyup';
+
+/** The volume of the whole site. */
+const VOLUME = 0.088;
 
 let context: AudioContext | undefined;
 let output: GainNode | undefined;
@@ -24,7 +29,7 @@ let on = false;
 function start() {
   context ??= new AudioContext();
   if (!output) {
-    output = new GainNode(context, { gain: 0.22 });
+    output = new GainNode(context, { gain: VOLUME });
     // Keeps a pile of sounds at once from getting loud.
     output
       .connect(new DynamicsCompressorNode(context, { threshold: -20, ratio: 6 }))
@@ -84,7 +89,7 @@ export function play(sound: Sound, step = 0, force = 1) {
     return;
   }
   if (sound === 'press') tone(audio, 'square', 190, 60, 0.09, 0.5);
-  if (sound === 'note') tone(audio, 'triangle', noteFrequency(step), noteFrequency(step), 0.35, 0.7);
+  if (sound === 'note') tone(audio, 'triangle', noteFrequency(step), noteFrequency(step), 0.35, 0.32);
   if (sound === 'jump') tone(audio, 'square', 180, 520, 0.18, 0.35);
   if (sound === 'knock') {
     noise(audio, 'lowpass', 1800, 120, 0.18, 0.7);
@@ -92,6 +97,17 @@ export function play(sound: Sound, step = 0, force = 1) {
   }
   if (sound === 'found') {
     [0, 2, 4, 7].forEach((note, i) => window.setTimeout(() => play('note', note), i * 90));
+  }
+  if (sound === 'keydown') {
+    // A deep, creamy keyboard: a round pop, the key landing, and hardly any click. Big keys sound lower.
+    const pitch = (1 + ((step * 7) % 11) / 60) * (force < 1 ? 0.78 : 1);
+    tone(audio, 'sine', 330 * pitch, 165 * pitch, 0.055, 0.4);
+    noise(audio, 'lowpass', 1500 * pitch, 380, 0.035, 0.35);
+    noise(audio, 'bandpass', 2700 * pitch, 2000, 0.009, 0.12);
+  }
+  if (sound === 'keyup') {
+    tone(audio, 'sine', 470, 330, 0.03, 0.12);
+    noise(audio, 'lowpass', 2200, 700, 0.018, 0.12);
   }
   if (sound === 'crash') {
     noise(audio, 'lowpass', 900 + force * 1800, 90, 0.16 + force * 0.25, 0.35 + force * 0.5);
@@ -179,6 +195,16 @@ export function initSound() {
   document.addEventListener('pointerdown', (event) => {
     if ((event.target as Element).closest('a, button, summary')) play('press');
   });
+  // Typing sounds like a mechanical keyboard, except in the game, where the keys drive the car.
+  if (!document.getElementById('city')) {
+    const typed = ({ key, repeat, ctrlKey, metaKey, altKey }: KeyboardEvent) =>
+      !repeat && !ctrlKey && !metaKey && !altKey && (key.length === 1 || /^(Enter|Backspace)$/.test(key));
+    document.addEventListener('keydown', (event) => {
+      if (typed(event))
+        play('keydown', event.key.charCodeAt(0), /^(Enter|Backspace| )$/.test(event.key) ? 0.5 : 1);
+    });
+    document.addEventListener('keyup', (event) => typed(event) && play('keyup'));
+  }
   // Skill keys and title letters are a small piano: each one has its own note.
   document.addEventListener('pointerover', (event) => {
     const key = (event.target as Element).closest('.key, .hop');
