@@ -260,9 +260,14 @@ export function stepCar(car: Car, input: Input, city: City, dt: number) {
   return hit;
 }
 
-/** Moves the loose things and lets the car knock them around. Returns the hardest knock. */
-export function stepProps(props: Prop[], car: Car, city: City, dt: number) {
-  let knock = 0;
+/** Moves the loose things and lets the car knock them around. `onHit` hears about every knock. */
+export function stepProps<T extends Prop>(
+  props: T[],
+  car: Car,
+  city: City,
+  dt: number,
+  onHit?: (prop: T, strength: number, byCar: boolean) => void,
+) {
   for (const prop of props) {
     const dx = prop.x - car.x;
     const dy = prop.y - (car.y + 0.8);
@@ -282,7 +287,7 @@ export function stepProps(props: Prop[], car: Car, city: City, dt: number) {
         prop.vy += push * 0.45;
         car.vx -= push * prop.mass * nx;
         car.vz -= push * prop.mass * nz;
-        knock = Math.max(knock, closing);
+        onHit?.(prop, closing, true);
       }
       prop.asleep = false;
     }
@@ -324,6 +329,7 @@ export function stepProps(props: Prop[], car: Car, city: City, dt: number) {
       b.z += nz * gap * (1 - share);
       const closing = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny + (a.vz - b.vz) * nz;
       if (closing <= 0) continue;
+      onHit?.(b, closing, false);
       const push = 1.6 * closing;
       a.vx -= push * share * nx;
       a.vz -= push * share * nz;
@@ -333,5 +339,4 @@ export function stepProps(props: Prop[], car: Car, city: City, dt: number) {
       b.asleep = false;
     }
   }
-  return knock;
 }

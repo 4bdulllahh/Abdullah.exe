@@ -1,15 +1,35 @@
 import { noteFrequency } from '../lib/notes';
 
-type Sound = 'press' | 'smash' | 'wipe' | 'note' | 'knock' | 'jump' | 'found';
+type Sound =
+  | 'press'
+  | 'smash'
+  | 'wipe'
+  | 'note'
+  | 'knock'
+  | 'jump'
+  | 'found'
+  | 'crash'
+  | 'land'
+  | 'whoosh'
+  | 'horn'
+  | 'crate'
+  | 'pin'
+  | 'ball'
+  | 'letter';
 
 let context: AudioContext | undefined;
-let output: GainNode;
+let output: GainNode | undefined;
 let on = false;
 
 function start() {
   context ??= new AudioContext();
-  output ??= new GainNode(context, { gain: 0.22 });
-  output.connect(context.destination);
+  if (!output) {
+    output = new GainNode(context, { gain: 0.22 });
+    // Keeps a pile of sounds at once from getting loud.
+    output
+      .connect(new DynamicsCompressorNode(context, { threshold: -20, ratio: 6 }))
+      .connect(context.destination);
+  }
   return context;
 }
 
@@ -27,7 +47,7 @@ function tone(
   const volume = new GainNode(audio, { gain });
   voice.frequency.exponentialRampToValueAtTime(to, now + length);
   volume.gain.exponentialRampToValueAtTime(0.001, now + length);
-  voice.connect(volume).connect(output);
+  voice.connect(volume).connect(output!);
   voice.start(now);
   voice.stop(now + length);
 }
@@ -50,11 +70,12 @@ function noise(
   const volume = new GainNode(audio, { gain });
   filter.frequency.exponentialRampToValueAtTime(to, now + length);
   volume.gain.exponentialRampToValueAtTime(0.001, now + length);
-  source.connect(filter).connect(volume).connect(output);
+  source.connect(filter).connect(volume).connect(output!);
   source.start(now);
 }
 
-export function play(sound: Sound, step = 0) {
+/** `step` picks the note. `force` is how hard something hit, from 0 to 1. */
+export function play(sound: Sound, step = 0, force = 1) {
   if (!on) return;
   const audio = start();
   if (audio.state !== 'running') {
@@ -72,6 +93,40 @@ export function play(sound: Sound, step = 0) {
   if (sound === 'found') {
     [0, 2, 4, 7].forEach((note, i) => window.setTimeout(() => play('note', note), i * 90));
   }
+  if (sound === 'crash') {
+    noise(audio, 'lowpass', 900 + force * 1800, 90, 0.16 + force * 0.25, 0.35 + force * 0.5);
+    tone(audio, 'sine', 120, 38, 0.22, 0.7 * force + 0.2);
+    // Bits of trim ringing.
+    for (const pitch of [610, 880, 1330]) {
+      tone(
+        audio,
+        'triangle',
+        pitch * (0.9 + Math.random() * 0.2),
+        pitch * 0.8,
+        0.14 + force * 0.2,
+        0.07 * force,
+      );
+    }
+  }
+  if (sound === 'land') {
+    tone(audio, 'sine', 100, 34, 0.18, 0.4 + force * 0.6);
+    noise(audio, 'lowpass', 700, 120, 0.14, 0.25 + force * 0.35);
+    tone(audio, 'triangle', 420, 640, 0.09, 0.06);
+  }
+  if (sound === 'whoosh') noise(audio, 'bandpass', 380, 1500, 0.42, 0.3);
+  if (sound === 'horn') {
+    for (const pitch of [392, 494]) tone(audio, 'square', pitch, pitch * 0.99, 0.34, 0.13);
+  }
+  if (sound === 'crate') {
+    tone(audio, 'triangle', 240, 120, 0.09, 0.5 * force);
+    noise(audio, 'bandpass', 1100, 500, 0.08, 0.45 * force);
+  }
+  if (sound === 'pin') {
+    tone(audio, 'triangle', 900 + Math.random() * 500, 620, 0.07, 0.4 * force);
+    noise(audio, 'bandpass', 2600, 1500, 0.04, 0.35 * force);
+  }
+  if (sound === 'ball') tone(audio, 'sine', 150, 330, 0.16, 0.65 * force);
+  if (sound === 'letter') tone(audio, 'square', 150, 82, 0.13, 0.32 * force);
   if (sound === 'wipe') noise(audio, 'bandpass', 300, 3500, 0.5, 0.8);
   if (sound === 'smash') {
     noise(audio, 'lowpass', 4000, 150, 0.7, 1);
@@ -79,24 +134,10 @@ export function play(sound: Sound, step = 0) {
   }
 }
 
-let motor: { voice: OscillatorNode; volume: GainNode } | undefined;
-
-/** The hum of the car. 0 is silent, 1 is full speed. */
-export function engine(level: number) {
-  if (!on || context?.state !== 'running') {
-    if (motor && context) motor.volume.gain.setTargetAtTime(0, context.currentTime, 0.05);
-    return;
-  }
-  if (!motor) {
-    const voice = new OscillatorNode(context, { type: 'sawtooth', frequency: 45 });
-    const filter = new BiquadFilterNode(context, { type: 'lowpass', frequency: 420 });
-    const volume = new GainNode(context, { gain: 0 });
-    voice.connect(filter).connect(volume).connect(output);
-    voice.start();
-    motor = { voice, volume };
-  }
-  motor.voice.frequency.setTargetAtTime(42 + level * 110, context.currentTime, 0.06);
-  motor.volume.gain.setTargetAtTime(level > 0 ? 0.12 + level * 0.12 : 0, context.currentTime, 0.06);
+/** Where longer sounds plug in. Nothing while sound is off or the browser still blocks it. */
+export function mixer() {
+  if (!on || context?.state !== 'running' || !output) return;
+  return { context, output };
 }
 
 /** The sound switch. Off until the visitor turns it on, then remembered. */

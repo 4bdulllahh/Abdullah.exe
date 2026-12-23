@@ -49,7 +49,7 @@ Phones get lighter effects. The plain list of projects stays.
 | # | Milestone | Size | Status |
 | --- | --- | --- | --- |
 | G1 | Rally car, drift, flips, boost meter, camera, peeking block on the main page | L | Done |
-| G2 | Engine, tyre and crash sounds, horn, faint radio with 3 stations. **Stop for review** | M | |
+| G2 | Engine, tyre and crash sounds, horn, faint radio with 3 stations. **Stop for review** | M | Done, waiting for review |
 | G3 | Beach, harbour, bridge, tunnel, gravel hill, stunt park, breakable street things | L | |
 | G4 | AI traffic, people, cats, birds, day, sunset, night, rain | L | |
 | G5 | Buildings with their own look, big screens and showrooms. **Stop for review** | L | |
@@ -57,6 +57,8 @@ Phones get lighter effects. The plain list of projects stays.
 | G7 | Coins, UFO, secret doors, map, tutorial, device checks. **Stop for review** | M | |
 
 - **Controls:** one button (Space) jumps, drifts when steering at speed, and flips in the air. Shift boosts, C changes the camera.
+- **Sound:** `src/three/car-audio.ts` is the engine, tyres and wind (`LOUD` sets the volumes), `src/lib/gearbox.ts` the pretend gears,
+  `src/three/radio.ts` plays the songs written in `src/lib/stations.ts`. H is the horn, M the radio.
 - `src/three/kit.ts` merges many coloured blocks into one model with a black edge. Use it for cars, people and buildings.
 - `src/three/rally-car.ts` is the car, `src/three/effects.ts` is smoke, sparks, flames, confetti and tyre marks.
 

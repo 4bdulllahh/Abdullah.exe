@@ -1,9 +1,11 @@
 import { Vector3 } from 'three';
-import { CITY, HALF, PLACES, START, makeProps, placeNear, type Place } from '../data/city';
+import { CITY, HALF, PLACES, START, makeProps, placeNear, type CityProp, type Place } from '../data/city';
 import { forwardSpeed, groundAt, makeCar, stepCar, stepProps, type Input } from '../lib/car';
 import { reduceMotion } from '../lib/motion';
-import { engine, play } from '../ui/sound';
+import { play } from '../ui/sound';
+import { makeCarAudio } from './car-audio';
 import { NEON, makeScene } from './city-scene';
+import { makeRadio } from './radio';
 
 const STEP = 1 / 120;
 const KEYS: Record<string, 'up' | 'down' | 'left' | 'right' | 'boost' | 'jump'> = {
@@ -71,6 +73,8 @@ export function startCity(root: HTMLElement) {
     }
     if (event.code === 'KeyR') reset();
     if (event.code === 'KeyC') nextView();
+    if (event.code === 'KeyM') tune();
+    if (event.code === 'KeyH' && !event.repeat) honk();
     if ((event.code === 'Enter' || event.code === 'KeyE') && !onControl && !event.repeat) {
       find('links').querySelector('a')?.click();
     }
@@ -151,6 +155,37 @@ export function startCity(root: HTMLElement) {
   find('view').addEventListener('click', () => {
     nextView();
     canvas.focus();
+  });
+
+  const carAudio = makeCarAudio();
+  const radio = makeRadio();
+  function tune() {
+    radio.next();
+    say(radio.name);
+    find('radio').textContent = radio.name;
+  }
+  find('radio').textContent = radio.name;
+  find('radio').addEventListener('click', () => {
+    tune();
+    canvas.focus();
+  });
+  function honk() {
+    play('horn');
+  }
+  find('horn').addEventListener('click', () => {
+    honk();
+    canvas.focus();
+  });
+  // The page already has a sound switch. This button is only here because the game is better with it.
+  const soundSwitch = document.querySelector<HTMLElement>('[data-sound-toggle]');
+  const soundButton = find('sound');
+  const showSound = () =>
+    (soundButton.hidden = !soundSwitch || soundSwitch.hidden || soundSwitch.ariaPressed === 'true');
+  showSound();
+  soundButton.addEventListener('click', () => {
+    soundSwitch?.click();
+    showSound();
+    find('start').focus();
   });
 
   const toast = find('toast');
@@ -445,8 +480,8 @@ export function startCity(root: HTMLElement) {
     squashSpeed -= Math.min(7, fall * 0.28);
     if (fall > 11) {
       shake = Math.max(shake, Math.min(0.7, fall * 0.025));
-      play('knock');
     }
+    if (fall > 5) play('land', 0, Math.min(1, fall / 22));
     if (reduceMotion || fall < 6) return;
     for (let i = 0; i < 14; i++) {
       const angle = (i / 14) * Math.PI * 2;
@@ -478,6 +513,15 @@ export function startCity(root: HTMLElement) {
   new MutationObserver(view.paint).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   resize();
 
+  /** One sound per kind of thing at a time, or a full strike would be a wall of noise. */
+  const quietUntil: Record<string, number> = {};
+  function clack(kind: CityProp['kind'], force: number) {
+    const now = performance.now();
+    if (now < (quietUntil[kind] ?? 0)) return;
+    quietUntil[kind] = now + 45;
+    play(kind, 0, force);
+  }
+
   let last = performance.now();
   let left = 0;
   let frames = 0;
@@ -499,11 +543,15 @@ export function startCity(root: HTMLElement) {
       const wasGrounded = car.grounded;
       const fall = -car.vy;
       const bump = stepCar(car, input, CITY, STEP);
-      const knock = stepProps(props, car, CITY, STEP);
+      let knock = 0;
+      stepProps(props, car, CITY, STEP, (prop, strength, byCar) => {
+        if (byCar) knock = Math.max(knock, strength);
+        if (strength > 3) clack(prop.kind, Math.min(1, strength / 24));
+      });
       if (wasGrounded && !car.grounded && input.jump) play('jump');
       if (!wasGrounded && car.grounded) land(fall);
       if (bump > 9 || knock > 9) {
-        play('knock');
+        if (bump > 9) play('crash', 0, Math.min(1, bump / 40));
         if (bump > 9 && !reduceMotion) {
           for (let i = 0; i < 10; i++) {
             const speed = { vx: spread(16), vy: Math.random() * 9, vz: spread(16) };
@@ -536,6 +584,7 @@ export function startCity(root: HTMLElement) {
     drawCar(dt, input);
     moveCamera(dt);
     view.effects.update(dt * pace);
+    if (!wasFlipping && car.flip > 0) play('whoosh');
     if (wasFlipping && car.flip === 0)
       say(car.flipAxis === 'z' ? 'BARREL ROLL' : car.flipDir > 0 ? 'FRONT FLIP' : 'BACK FLIP');
     wasFlipping = car.flip > 0;
@@ -550,7 +599,23 @@ export function startCity(root: HTMLElement) {
     if (driving) {
       const place = placeNear(car.x, car.z);
       if (place !== near) showPlace(place);
-      engine(busy() ? 0 : Math.abs(forwardSpeed(car)) / 55 + Math.abs(input.throttle) * 0.15);
+      radio.update(!document.hidden);
+      if (busy()) carAudio.silence();
+      else {
+        const slide = Math.abs(car.vx * Math.cos(car.heading) - car.vz * Math.sin(car.heading));
+        carAudio.update(
+          {
+            speed: Math.abs(forwardSpeed(car)),
+            throttle: input.throttle,
+            loose: !car.grounded || car.drifting,
+            slide,
+            boosting: car.boosting,
+            grounded: car.grounded,
+            gravel: false,
+          },
+          dt,
+        );
+      }
       if (frames % 3 === 0) drawMap();
     }
     if (frames % 20 === 0) view.loadScreens(driving ? car.x : 0, driving ? car.z : 0);
@@ -569,5 +634,9 @@ export function startCity(root: HTMLElement) {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  document.addEventListener('visibilitychange', () => document.hidden && engine(0));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    carAudio.silence();
+    radio.update(false);
+  });
 }
