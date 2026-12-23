@@ -1,4 +1,4 @@
-const TIMEOUT_MS = 45_000; // FormSubmit sometimes needs over 10 seconds.
+const TIMEOUT_MS = 15_000;
 
 export type SendResult = 'sent' | 'failed' | 'unknown';
 
@@ -22,4 +22,11 @@ export async function sendMessage(action: string, body: FormData): Promise<SendR
     console.error('Contact form:', error);
     return error instanceof DOMException && error.name === 'TimeoutError' ? 'unknown' : 'failed';
   }
+}
+
+/** A link that opens the visitor's own email app with their message filled in. */
+export function mailLink(to: string, body: FormData) {
+  const text = (name: string) => String(body.get(name) ?? '');
+  const subject = encodeURIComponent(`Message from ${text('name')}`);
+  return `mailto:${to}?subject=${subject}&body=${encodeURIComponent(text('message'))}`;
 }

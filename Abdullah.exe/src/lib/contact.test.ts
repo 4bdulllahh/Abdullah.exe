@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { sendMessage } from './contact';
+import { mailLink, sendMessage } from './contact';
 
 const url = 'https://formsubmit.co/me@example.com';
 const reply = (body: string) => vi.fn(() => Promise.resolve(new Response(body)));
@@ -24,4 +24,14 @@ test('tells offline apart from a slow answer', async () => {
   expect(await sendMessage(url, new FormData())).toBe('failed');
   vi.stubGlobal('fetch', () => Promise.reject(new DOMException('slow', 'TimeoutError')));
   expect(await sendMessage(url, new FormData())).toBe('unknown');
+});
+
+test('the backup link keeps the whole message', () => {
+  const body = new FormData();
+  body.set('name', 'A & B');
+  body.set('message', 'Hi?\nLine 2 & more');
+  const url = new URL(mailLink('me@example.com', body));
+  expect(url.pathname).toBe('me@example.com');
+  expect(url.searchParams.get('subject')).toBe('Message from A & B');
+  expect(url.searchParams.get('body')).toBe('Hi?\nLine 2 & more');
 });
