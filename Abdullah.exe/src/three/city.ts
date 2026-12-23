@@ -1,4 +1,4 @@
-import { Matrix4, Quaternion, Vector3 } from 'three';
+import { Box3, Matrix4, Quaternion, Raycaster, Vector2, Vector3 } from 'three';
 import {
   CITY,
   PARKS,
@@ -103,6 +103,8 @@ export function startCity(root: HTMLElement) {
   const stick = { id: -1, x: 0, y: 0, dx: 0, dy: 0 };
   let driving = false;
   let near: Place | undefined;
+  /** A clicked building keeps its card open for a moment, also from further away. */
+  const picked = { place: undefined as Place | undefined, until: 0 };
   const found = readFound();
 
   // ---- Controls -----------------------------------------------------------------------------
@@ -181,6 +183,41 @@ export function startCity(root: HTMLElement) {
     const length = Math.max(1, Math.hypot(dx, dy));
     Object.assign(stick, { dx: dx / length, dy: dy / length });
     showStick();
+  });
+  // A short click or tap on a building close by. Holding is steering or looking around.
+  const tap = { time: 0, x: 0, y: 0 };
+  const ray = new Raycaster();
+  canvas.addEventListener('pointerdown', ({ timeStamp, clientX, clientY, button }) =>
+    Object.assign(tap, { time: button ? 0 : timeStamp, x: clientX, y: clientY }),
+  );
+  canvas.addEventListener('pointerup', (event) => {
+    if (
+      busy() ||
+      event.timeStamp - tap.time > 300 ||
+      Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 9
+    )
+      return;
+    const { left, top, width, height } = canvas.getBoundingClientRect();
+    ray.setFromCamera(
+      new Vector2(((event.clientX - left) / width) * 2 - 1, 1 - ((event.clientY - top) / height) * 2),
+      view.camera,
+    );
+    let nearest = Infinity;
+    let place: Place | undefined;
+    const hit = new Vector3();
+    for (const p of PLACES) {
+      const box = new Box3(
+        new Vector3(p.x - p.size - 1, 0, p.z - p.size - 1),
+        new Vector3(p.x + p.size + 1, p.height + 6, p.z + p.size + 1),
+      );
+      if (!ray.ray.intersectBox(box, hit)) continue;
+      const far = hit.distanceTo(view.camera.position);
+      if (far < nearest) [nearest, place] = [far, p];
+    }
+    if (!place || Math.max(Math.abs(place.x - car.x), Math.abs(place.z - car.z)) - place.size > 13) return;
+    view.pokeBuilding(place);
+    play('hello', 4);
+    Object.assign(picked, { place, until: performance.now() + 6000 });
   });
   const release = (event: PointerEvent) => {
     if (event.pointerId === orbit.id) orbit.id = -1;
@@ -1005,6 +1042,7 @@ export function startCity(root: HTMLElement) {
       __camera: () => camera.position.toArray(),
       __life: { traffic, crowd },
       __ids: () => PLACES.map((p) => p.id),
+      __place: (id: string) => PLACES.find((p) => p.id === id),
       __target: () => games.target,
       __ball: () => games.ball.x,
       __football: () => games.football,
@@ -1153,9 +1191,15 @@ export function startCity(root: HTMLElement) {
     });
     stepCrowd(crowd, car, dt * pace, ({ cat }) => driving && play(cat ? 'meow' : 'hop'));
     if (Math.hypot(car.vx, car.vz) > 4 && life.scareBirds(car.x, car.z, 12)) play('flutter');
-    view.updateBuildings(dt * pace, driving ? car : START_VIEW, calm, (i) => {
-      if (driving) play('hello', i % 5);
-    });
+    view.updateBuildings(
+      dt * pace,
+      driving ? car : START_VIEW,
+      calm,
+      (i) => {
+        if (driving) play('hello', i % 5);
+      },
+      camera.position,
+    );
     life.update(dt * pace, now / 1000);
     traffic.forEach((c, i) => sky.setBeam(i, c.x, c.y - c.radius, c.z, c.heading, !c.knocked));
     const inTunnel = inCut(car.x, car.z) && covered(car.z) && car.y < 4;
@@ -1166,7 +1210,7 @@ export function startCity(root: HTMLElement) {
     });
     if (newSky) showSky();
     if (driving) {
-      const place = games.active ? undefined : placeNear(car.x, car.z);
+      const place = games.active ? undefined : now < picked.until ? picked.place : placeNear(car.x, car.z);
       const game = games.signNear(car.x, car.z);
       if (game !== offer) showOffer(game);
       if (!game && (place !== near || (place && !card.classList.contains('is-up')))) showPlace(place);

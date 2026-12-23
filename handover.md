@@ -51,14 +51,22 @@ The whole site is a city for little people. Text stays real HTML, everything pau
 | C5  | Work page as a street of buildings                              | M    | Done   |
 | C6  | About page                                                      | M    | Done   |
 | C7  | Logs page                                                       | S    | Done   |
-| C8  | Game: buildings shaped by the type and size of the project      | M    |        |
-| C9  | Game: every building has its own personality                    | M    |        |
-| C10 | Phone, tablet and laptop checks, speed, polish                  | S    |        |
+| C8  | Game: buildings shaped by the type and size of the project      | M    | Done   |
+| C9  | Game: every building has its own personality                    | M    | Done   |
+| C10 | Phone, tablet and laptop checks, speed, polish                  | S    | Done   |
 
 - **People:** `src/lib/folk.ts` has the rules (tested), `src/ui/folk.ts` draws them, `src/ui/folk-lines.ts` has who they are and what they say.
   They live on every `.tilt`, `.step` and `[data-home]` element. Add `data-home` to give a new block people.
 - **Icons:** write `ri-name` and the build adds only that icon (`icons()` in `vite.config.ts`). The icon font is gone.
 - **Pictures:** WebP, at most 1000 px wide.
+- **Skill tree:** skills live in `src/data/skills.ts`. The build writes them as a list on the page, and `src/ui/skill-tree.ts` draws the tree from
+  that list. `src/lib/tree.ts` packs the bubbles (its test fails when two of them overlap).
+- **Works street:** `src/lib/building.ts` decides the shape (kind) and the floors (stack size) of a project, for the street and for the 3D game.
+  `src/lib/render-street.ts` draws the fronts, `src/ui/street.ts` moves a card into the window and back. `work.html#dekor` opens that building.
+- **Reading lift:** put `data-lift` on a block and a lift follows the reader (`src/ui/lift.ts`).
+- **About:** the small scenes are inline SVG that CSS moves. `src/ui/about.ts` has stamps, belt, turret and terminal. Commands: `src/lib/shell.ts`.
+- **Contact form:** the strip above the button only says DELIVERED when the message really arrived.
+- **Phones:** `class="swipe"` turns a grid of cards into a row to swipe.
 
 ## Game overhaul (approved, push each milestone to `main`)
 
@@ -93,7 +101,10 @@ Phones get lighter effects. The plain list of projects stays.
 - **Secrets:** `src/data/secrets.ts` has the 24 coins and the painted tunnels, `src/three/secrets.ts` draws the coins and the UFO
   (only at night, over the farm). Coins are saved by their place in the list under `city-coins`, so only add new ones at the end.
   Every place, medal and coin together make 100%, which turns the car gold. P opens the map. First-visit tips: `city-tips`.
-- **Greetings:** buildings wave, peek and bounce when the car is close (`makeGreeter` in `src/three/buildings.ts`).
+- **Building shapes:** `dress()` in `src/three/city-scene.ts` makes shops, server towers, workshops, phones and arcades. `measure()` in `src/data/city.ts`
+  sets the size. `makeExtras` in `src/three/buildings.ts` has the moving parts (gears, smoke, joysticks).
+- **Greetings:** `src/data/personality.ts` has the style and the words of every building, `STYLES` in `src/three/buildings.ts` the moves.
+  A new project needs a line there (the test fails without one). A click or tap on a close building opens its card.
 - **Round corners:** the ground is made of 3 m squares, so `BENDS` in `src/data/world.ts` lays round pieces on top.
 - **Football:** the first goal ends the match, and the score is the seconds left. `stepRival` in `src/lib/games.ts` is the brain of the
   blue cars. A test bot won about two of three matches, so change `RIVAL_SPEED` in small steps.

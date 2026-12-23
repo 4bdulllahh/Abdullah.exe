@@ -9,7 +9,8 @@ import {
   terrainAt,
   type Surface,
 } from './world.ts';
-import { PROJECTS, type Color, type Project } from './projects.ts';
+import { floorsOf, shapeOf } from '../lib/building.ts';
+import { PROJECTS, type Color, type Kind, type Project } from './projects.ts';
 
 export const CELL = 34; // One block and the road beside it.
 export const SLAB = 20; // The pavement of one block.
@@ -30,6 +31,8 @@ export interface Place {
   size: number;
   height: number;
   image?: string;
+  /** What the building looks like. Pages of the site have their own shapes. */
+  shape?: Kind;
   /** Cars can drive through the ground floor. */
   hall?: boolean;
   links: { label: string; url: string }[];
@@ -60,6 +63,27 @@ const LANDMARKS = [
   page('cv', 'CV', 'One page, all facts', 'red', '/Assets/Resume/Abdullah_Kamran_CV.pdf'),
   page('home', 'Home', 'Back to the normal site', 'purple', '/index.html'),
 ];
+
+/** Where the picture hangs on the walls: width, height and the height of its middle. */
+export function screenOf({ size, height, shape }: Pick<Place, 'size' | 'height' | 'shape'>) {
+  const width = size * 2 + 0.36;
+  const tall = width * (shape === 'mobile' ? 1.35 : 9 / 16);
+  // An arcade needs room for its lit sign, a phone for its edge.
+  const drop = shape === 'games' ? 3 : shape === 'mobile' ? 1 : 0.5;
+  return { width, tall, y: height - drop - tall / 2 };
+}
+
+/** The more went into a project, the bigger its building. */
+function measure(project: Project) {
+  const { featured } = project;
+  const floors = floorsOf(project);
+  const shape = shapeOf(project);
+  const size = featured ? 7 : shape === 'mobile' ? 4.6 : 5 + floors * 0.25;
+  const top = screenOf({ size, height: 0, shape });
+  // Never so low that the picture would hang over the door.
+  const least = top.tall / 2 - top.y + (featured ? HALL + 2 : shape === 'mobile' ? 2.4 : 4.6);
+  return { shape, size, height: Math.max(least, (featured ? 12 : 7.5) + floors * 1.7) };
+}
 
 /** The cells of one square ring around the plaza, walking round it. */
 function ring(r: number) {
@@ -106,11 +130,9 @@ export function planCity(projects: Project[]) {
     const at = { id, name, tagline, color, links, x, z };
     if ('landmark' in lot) places.push({ ...at, landmark: lot.landmark, size: 5, height: 9 });
     else {
-      const tall = lot.featured ? 17 : 9 + ((i * 7) % 5);
       places.push({
         ...at,
-        size: lot.featured ? 7 : 6,
-        height: tall,
+        ...measure(lot),
         ...(lot.featured && { hall: true }),
         ...(lot.image && { image: lot.image }),
       });

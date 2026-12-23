@@ -27,7 +27,18 @@ import {
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { Font, type FontData } from 'three/addons/loaders/FontLoader.js';
 import fontData from '../assets/space-grotesk-bold.json';
-import { CELL, CITY, HALL, PARKS, PLACES, SLAB, TREES, type CityProp, type Place } from '../data/city';
+import {
+  CELL,
+  CITY,
+  HALL,
+  PARKS,
+  PLACES,
+  SLAB,
+  TREES,
+  screenOf,
+  type CityProp,
+  type Place,
+} from '../data/city';
 import type { Color as ColorName } from '../data/projects';
 import { BEND_DASHES, WORLD_BRICKS, type Brick } from '../data/world';
 import { makeBuildings } from './buildings';
@@ -105,8 +116,9 @@ export function bricks(): CityBrick[] {
     owner = place.id;
     if (place.landmark) landmark(place, add);
     else {
-      const { x, z, size, height, color } = place;
-      add(x, height, z, size * 2 + 0.8, 0.6, size * 2 + 0.8, WHITE);
+      const { x, z, size, height, color, shape } = place;
+      add(x, height, z, size * 2 + 0.8, 0.6, size * 2 + 0.8, shape === 'mobile' ? NEON[color] : WHITE);
+      dress(place, add);
       if (place.hall) {
         add(x, HALL, z, size * 2, height - HALL, size * 2, NEON[color]);
         for (const side of [-1, 1]) {
@@ -130,18 +142,13 @@ export function bricks(): CityBrick[] {
         }
         continue;
       }
-      add(x, 0, z, size * 2, height, size * 2, NEON[color]);
+      add(x, 0, z, size * 2, height, size * 2, shape === 'mobile' ? '#26242e' : NEON[color]);
+      if (shape === 'mobile') continue;
       add(x, 0, z, size * 2 + 0.3, 0.9, size * 2 + 0.3, BLACK);
       // Doors and windows go straight through, so every side of the building gets them.
       const through = size * 2 + 0.34;
       add(x, 0, z, 2.6, 3, through, BLACK);
       add(x, 0, z, through, 3, 2.6, BLACK);
-      if (place.height > 14) {
-        for (const at of [-4.6, 4.6]) {
-          add(x + at, 2.6, z, 2.4, 2.8, through, 'window');
-          add(x, 2.6, z + at, through, 2.8, 2.4, 'window');
-        }
-      }
     }
   }
   return [...list, ...WORLD_BRICKS];
@@ -157,6 +164,89 @@ type AddBrick = (
   color: string,
   turn?: number,
 ) => void;
+
+/** What makes a shop a shop and an arcade an arcade. Everything hangs above the roofs of the cars. */
+function dress({ x, z, size, height, color, shape, hall, image }: Place, add: AddBrick) {
+  const wide = size * 2;
+  const { y, tall } = screenOf({ size, height, shape });
+  const base = hall ? HALL + 0.5 : 3.6;
+  const free = (image ? y - tall / 2 : height) - base;
+  /** The same thing on all four walls. `at` runs along the wall, `out` is how far it sticks out in total. */
+  const around = (at: number, low: number, w: number, h: number, out: number, paint: string) => {
+    add(x + at, low, z, w, h, wide + out, paint);
+    add(x, low, z + at, wide + out, h, w, paint);
+  };
+  const windows = (from: number, step: number, w: number, columns: number[]) => {
+    for (let low = from; low + 1.4 < base + free - 0.3; low += step) {
+      for (const at of columns) around(at * size, low, w, 1.4, 0.24, 'window');
+    }
+  };
+  if (shape === 'web') {
+    // A shop: striped awnings over the door, and a window for every floor.
+    const stripe = wide / 8;
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 8; i++) {
+        const at = (i - 3.5) * stripe;
+        const paint = i % 2 ? WHITE : color === 'red' ? NEON.blue : NEON.red;
+        add(x + at, base - 0.1, z + side * (size + 0.8), stripe, 0.55, 1.6, paint);
+        add(x + side * (size + 0.8), base - 0.1, z + at, 1.6, 0.55, stripe, paint);
+      }
+    }
+    windows(base + 1, 2.3, 1.9, [-0.66, 0, 0.66]);
+  }
+  if (shape === 'ai') {
+    // A server tower: racks between dark shelves, lights up the corners and antennas on top.
+    for (let low = base + 0.2; low < base + free - 0.5; low += 1.15) {
+      add(x, low, z, wide + 0.5, 0.3, wide + 0.5, BLACK);
+      for (const at of [-0.7, -0.45, -0.2]) around(at * size, low + 0.5, 0.7, 0.4, 0.3, 'window');
+      around(0.6 * size, low + 0.5, 2, 0.34, 0.3, NEON[color === 'green' ? 'blue' : 'green']);
+    }
+    for (const [sx, sz] of [
+      [-1, 1],
+      [1, -1],
+    ] as const) {
+      const mast = hall ? 2.6 : 5;
+      add(x + sx * (size - 0.7), height + 0.6, z + sz * (size - 0.7), 0.4, mast, 0.4, BLACK);
+      add(x + sx * (size - 0.7), height + 0.6 + mast, z + sz * (size - 0.7), 0.9, 0.9, 0.9, NEON.red);
+    }
+  }
+  if (shape === 'hardware') {
+    // A workshop: two chimneys, and pipes that run around the walls. The gears are in buildings.ts.
+    for (const side of [-1, 1]) {
+      const [cx, cz] = [x + side * (size - 0.7), z - size + 0.7];
+      add(cx, base, cz, 2.1, height - base + 4 + side, 2.1, '#8d8a99');
+      add(cx, height + 4 + side, cz, 2.6, 0.8, 2.6, BLACK);
+    }
+    add(x, base + free - 0.75, z, wide + 0.9, 0.45, wide + 0.9, NEON.orange);
+  }
+  if (shape === 'games') {
+    // An arcade cabinet: a lit sign on top and a panel with buttons.
+    add(x, height - 2.7, z, wide + 1.8, 2.3, wide + 1.8, BLACK);
+    for (let i = 0; i < 6; i++) {
+      const at = ((i - 2.5) / 3) * size;
+      const paint = i % 2 ? NEON.pink : 'window';
+      for (const side of [-1, 1]) {
+        add(x + at, height - 1.95, z + side * (size + 0.8), 0.8, 0.8, 0.5, paint);
+        add(x + side * (size + 0.8), height - 1.95, z + at, 0.5, 0.8, 0.8, paint);
+      }
+    }
+    add(x, base + 0.1, z, wide + 2.8, 0.6, wide + 2.8, BLACK);
+    for (const side of [-1, 1]) {
+      [NEON.red, NEON.yellow, NEON.green].forEach((paint, i) => {
+        const at = (0.2 + i * 0.25) * size;
+        add(x + at, base + 0.7, z + side * (size + 0.75), 0.9, 0.35, 0.9, paint);
+        add(x + side * (size + 0.75), base + 0.7, z - at, 0.9, 0.35, 0.9, paint);
+      });
+    }
+    windows(base + 1.5, 2.3, 1.6, [-0.7, -0.35, 0, 0.35, 0.7]);
+  }
+  if (shape === 'mobile') {
+    // A phone: the picture fills the front, with a camera on top and the line at the bottom.
+    around(0, y + tall / 2 - 1.1, 2.6, 0.7, 0.7, BLACK);
+    around(0, 1, 3.4, 0.35, 0.3, WHITE);
+    for (const low of [height * 0.62, height * 0.5]) around(size - 0.35, low, 0.5, 1.3, 0.8, NEON[color]);
+  }
+}
 
 /** The site's own pages. Each one looks like what is inside. */
 function landmark({ landmark: kind, x, z }: Place, add: AddBrick) {
@@ -230,17 +320,18 @@ function signLines(name: string) {
 }
 
 /** Reads a picture at a small size: 29 full screenshots would fill a phone's graphics memory. */
-async function smallTexture(file: string) {
+async function smallTexture(file: string, upright = false) {
   const image = new Image();
   image.src = `/Assets/images/${encodeURIComponent(file)}`;
   await image.decode();
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 288;
-  const scale = Math.max(512 / image.width, 288 / image.height);
+  const [w, h] = upright ? [320, 432] : [512, 288];
+  canvas.width = w;
+  canvas.height = h;
+  const scale = Math.max(w / image.width, h / image.height);
   canvas
     .getContext('2d')!
-    .drawImage(image, (512 - image.width * scale) / 2, 0, image.width * scale, image.height * scale);
+    .drawImage(image, (w - image.width * scale) / 2, 0, image.width * scale, image.height * scale);
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   return texture;
@@ -306,9 +397,23 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
 
   const list = bricks();
   const pose = new Object3D();
-  const put = (mesh: InstancedMesh, i: number, b: CityBrick, rim: number, by = 1) => {
-    pose.position.set(b.x, b.y * by, b.z);
-    pose.rotation.set(b.tilt ?? 0, b.turn ?? 0, 0);
+  const put = (
+    mesh: InstancedMesh,
+    i: number,
+    b: CityBrick,
+    rim: number,
+    by = 1,
+    twist = 0,
+    lift = 0,
+    at?: Place,
+  ) => {
+    pose.position.set(b.x, b.y * by + lift, b.z);
+    if (at && twist) {
+      const [dx, dz] = [b.x - at.x, b.z - at.z];
+      pose.position.x = at.x + dx * Math.cos(twist) + dz * Math.sin(twist);
+      pose.position.z = at.z - dx * Math.sin(twist) + dz * Math.cos(twist);
+    }
+    pose.rotation.set(b.tilt ?? 0, (b.turn ?? 0) + twist, 0);
     pose.scale.set(b.w + rim, b.h * by + rim, b.d + rim);
     pose.updateMatrix();
     mesh.setMatrixAt(i, pose.matrix);
@@ -366,8 +471,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
 
   // Every project shows its picture on all four walls. Pictures load once the car gets near.
   const screens = PLACES.filter((p) => p.image).map((spot) => {
-    const width = spot.size * 2 + 0.36;
-    const height = (width * 9) / 16;
+    const { width, tall: height, y } = screenOf(spot);
     const picture = new MeshBasicMaterial({ color: '#2b2b2b' });
     const frame = material(BLACK);
     const mesh = new Mesh(new BoxGeometry(width, height, width), [
@@ -378,7 +482,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
       picture,
       picture,
     ]);
-    mesh.position.set(spot.x, spot.height - height / 2 - 0.5, spot.z);
+    mesh.position.set(spot.x, y, spot.z);
     scene.add(mesh);
     if (spot.hall) {
       // The same picture on both walls inside.
@@ -394,7 +498,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     for (const screen of screens) {
       if (screen.asked || Math.hypot(screen.spot.x - x, screen.spot.z - z) > 110) continue;
       screen.asked = true;
-      smallTexture(screen.spot.image!).then(
+      smallTexture(screen.spot.image!, screen.spot.shape === 'mobile').then(
         (texture) => {
           screen.picture.map = texture;
           screen.picture.color.set('#ffffff');
@@ -446,16 +550,17 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
   );
   const rally = makeRallyCar(outline, font);
   scene.add(rally.car);
-  const buildings = makeBuildings(scene, outline, PLACES, (spot, by) => {
+  const buildings = makeBuildings(scene, outline, PLACES, (spot, by, twist, lift) => {
     const { all, solid, walls, edges } = sets[0]!;
     const own = parts.get(spot.id)!;
-    for (const i of own.walls) put(walls, i, all[i]!, 0, by);
-    for (const i of own.edges) put(edges, i, solid[i]!, RIM * 2, by);
+    for (const i of own.walls) put(walls, i, all[i]!, 0, by, twist, lift, spot);
+    for (const i of own.edges) put(edges, i, solid[i]!, RIM * 2, by, twist, lift, spot);
     walls.instanceMatrix.needsUpdate = edges.instanceMatrix.needsUpdate = true;
     const screen = screens.find((s) => s.spot === spot);
     if (!screen) return;
     screen.mesh.scale.y = by;
-    screen.mesh.position.y = (spot.height - ((spot.size * 2 + 0.36) * 9) / 16 / 2 - 0.5) * by;
+    screen.mesh.position.y = screenOf(spot).y * by + lift;
+    screen.mesh.rotation.y = twist;
   });
   const effects = makeEffects(scene, phone);
 
@@ -489,6 +594,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     syncProp: street.sync,
     updateWorld: world.update,
     updateBuildings: buildings.update,
+    pokeBuilding: buildings.poke,
     signs,
     sky,
     lamps,

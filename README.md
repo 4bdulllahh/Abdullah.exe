@@ -75,6 +75,7 @@ This is the source for my portfolio, version 2.0.1, live at [abdullahexe.online]
 
 - **A 3D headline** you can smash, drag and throw, with its own small physics engine.
 - **A hidden driving game** where every project is a building. I won't say how to get in.
+- **A city of little people** who live on every page. Pick one up. The work page is their street and the skills page their tree.
 - **Light and dark themes,** optional sound, and a calm version for people who ask for less motion.
 - **One project list.** Add a project to `src/data/projects.ts` and it gets a card, a filter count and a building.
 

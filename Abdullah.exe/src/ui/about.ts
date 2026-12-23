@@ -55,6 +55,20 @@ function belt() {
   cards.forEach((card, i) => {
     for (const type of ['pointerenter', 'click']) card.addEventListener(type, () => i !== at && go(i));
   });
+  // On phones the cards are a row: the belt brings the crate to the card in the middle.
+  const row = cards[0]?.parentElement;
+  row?.addEventListener(
+    'scroll',
+    () => {
+      const middle = (card: HTMLElement) => {
+        const { left, width } = card.getBoundingClientRect();
+        return Math.abs(left + width / 2 - innerWidth / 2);
+      };
+      const nearest = cards.reduce((best, card, i) => (middle(card) < middle(cards[best]!) ? i : best), 0);
+      if (nearest !== at) go(nearest);
+    },
+    { passive: true },
+  );
   new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? false;
     go(at);

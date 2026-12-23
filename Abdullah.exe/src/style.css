@@ -885,6 +885,7 @@ body {
   z-index: 40;
   width: 100%;
   height: 0;
+  overflow-x: clip; /* Somebody at the edge would make the page wider on phones. */
 }
 .folk,
 .roof {
@@ -2262,6 +2263,30 @@ html:not(.js) :is(#list-toggle, .street-arrows, .street-road) {
 }
 [data-station] {
   transition: background-color 0.3s;
+}
+
+/* On phones a stack of cards becomes a row to swipe through. The next card always shows a little. */
+@media (max-width: 767px) {
+  .swipe {
+    display: flex;
+    gap: 1.25rem;
+    margin-inline: -1rem;
+    padding: 2.75rem 1rem 1.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .swipe > * {
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: center;
+  }
+  .swipe h3 {
+    font-size: min(1.5rem, 5.6vw);
+  }
+  .swipe > .reveal {
+    translate: none;
+  }
 }
 
 /* The driving game. The card of the nearest building jumps up from below the screen. */
