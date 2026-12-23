@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found | Abdullah.exe</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#121212" />
+    <link rel="icon" href="/Assets/images/title_icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script src="/boot.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+
+  <body class="font-display text-ink antialiased selection:bg-neo-black selection:text-neo-yellow">
+    <!-- include nav -->
+
+    <section
+      id="hero"
+      class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 pt-20"
+    >
+      <canvas
+        id="headline"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full"
+      ></canvas>
+      <div class="relative z-10 max-w-5xl text-center">
+        <h1
+          class="mb-10 text-[22vw] leading-[0.8] font-black tracking-tighter uppercase md:text-[length:min(17vw,20rem)]"
+        >
+          404<br /><span class="text-[0.42em] text-paper" style="-webkit-text-stroke: 3px var(--line)"
+            >NOT HERE</span
+          >
+        </h1>
+        <p
+          class="mx-auto mb-10 max-w-2xl rotate-1 border-2 border-line bg-neo-yellow p-4 font-mono text-lg shadow-hard md:text-xl"
+        >
+          This page does not exist. Smash the letters, it helps.
+        </p>
+        <div class="flex flex-col justify-center gap-6 md:flex-row">
+          <a
+            href="/index.html"
+            class="cursor-hover press border-2 border-line bg-black px-10 py-5 text-xl font-bold text-white shadow-hard hover:bg-neo-green hover:text-black"
+            >GO HOME</a
+          >
+          <a
+            href="/work.html"
+            class="cursor-hover press border-2 border-line bg-paper px-10 py-5 text-xl font-bold text-ink shadow-hard hover:bg-neo-pink hover:text-black"
+            >SEE MY WORK</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- include footer -->
+  </body>
+</html>

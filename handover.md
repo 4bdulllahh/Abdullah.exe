@@ -24,28 +24,30 @@ carry on with the next milestone. The plan below is approved, including pushing 
 
 | # | Milestone | Size | Status |
 | --- | --- | --- | --- |
-| M1 | Contact form really sends | S | Moving to Web3Forms, needs the key |
+| M1 | Contact form really sends | S | Done, delivery is slow |
 | M2 | Vite and TypeScript base, same look | M | Done |
 | M3 | All projects in one list, plus the new ones | M | Done |
 | M4 | Design base: 3D blocks, light and dark | M | Done |
 | M5 | Cursor, leaning buttons, smooth scroll, loading screen | M | Done |
-| M6 | Smashable 3D headline. **Stop for review** | M | Done, waiting for review |
+| M6 | Smashable 3D headline. **Stop for review** | M | Done |
 | M7 | Main page shortened | M | Done |
 | M8 | Works page | M | Done |
 | M9 | About, Skills and Logs | M | Done |
-| M10 | Sound switch and 404 page. **Stop for review** | S | |
+| M10 | Sound switch and 404 page. **Stop for review** | S | Done, waiting for review |
 | M11 | Game: city, car, controls | M | |
 | M12 | Game: buildings, landmarks, clue. **Stop for review** | M | |
 | M13 | Device checks, speed, accessibility, icon, share image, README | M | |
 
 ## Current state
 
-- **Next:** the user reviews the headline. After their OK, M7 (shorten the main page).
+- **Next:** the user reviews the finished pages. After their OK, M11 (game city, car and controls).
+- **Sound:** `src/ui/sound.ts` makes every sound in code, off by default. Reuse `play()` in the game.
+- **404 page:** reuses the 3D headline through `#hero`, `#headline` and an `h1`.
 - **Where things are:** `src/lib/letters.ts` (letter physics, tested), `src/three/headline.ts` (3D scene, loaded
   only on the main page), `src/lib/render-projects.ts` (project cards), block and theme styles at the top of `src/style.css`.
 - The 3D font is `src/assets/space-grotesk-bold.json` (A to Z, 0 to 9 and `.-&?!/_`). Reuse it for signs in the game.
 - **M12:** add the odd block that opens the game to the headline scene.
-- **Contact form:** FormSubmit was down on 2026-12-23 (522 errors), so we are moving to Web3Forms. Waiting for
-  the user's access key. Then: post to `https://api.web3forms.com/submit` with `access_key` and the `botcheck`
-  spam trap, update the CSP in `vercel.json`, and send one real test from the live page. Until then a failed
-  send offers a button that opens the visitor's own email app.
+- **Contact form:** FormSubmit works (the user got the test message on 2026-12-23) but it is slow and often times
+  out: that message took 27 minutes. A failed send offers a button that opens the visitor's own email app. Moving to
+  Web3Forms is still a good idea and needs an access key from the user: post to `https://api.web3forms.com/submit`
+  with `access_key` and `botcheck`, update the CSP in `vercel.json`, then ask before sending one real test.

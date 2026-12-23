@@ -20,18 +20,27 @@
     <div class="flex items-center justify-between">
       <a
         href="/index.html"
-        class="cursor-hover press border-2 border-line bg-paper px-4 py-1 text-2xl font-black shadow-hard hover:bg-neo-yellow"
+        class="cursor-hover press border-2 border-line bg-paper px-4 py-1 text-lg font-black shadow-hard hover:bg-neo-yellow max-[359px]:px-2 sm:text-2xl"
       >
         Abdullah.exe
       </a>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          data-sound-toggle
+          aria-label="Sound"
+          aria-pressed="false"
+          class="cursor-hover press flex h-12 w-12 items-center justify-center border-2 border-line bg-neo-green shadow-hard max-[359px]:h-10 max-[359px]:w-10"
+        >
+          <i class="ri-volume-mute-fill text-2xl" aria-hidden="true"></i>
+        </button>
         <button
           type="button"
           data-theme-toggle
           aria-label="Dark theme"
           aria-pressed="false"
-          class="cursor-hover press flex h-12 w-12 items-center justify-center border-2 border-line bg-neo-pink shadow-hard"
+          class="cursor-hover press flex h-12 w-12 items-center justify-center border-2 border-line bg-neo-pink shadow-hard max-[359px]:h-10 max-[359px]:w-10"
         >
           <i class="ri-contrast-2-fill text-2xl" aria-hidden="true"></i>
         </button>
@@ -73,7 +82,7 @@
           aria-expanded="false"
           aria-controls="mobile-menu"
           aria-label="Toggle navigation menu"
-          class="cursor-hover press flex h-12 w-12 items-center justify-center border-2 border-line bg-neo-yellow shadow-hard lg:hidden"
+          class="cursor-hover press flex h-12 w-12 items-center justify-center border-2 border-line bg-neo-yellow shadow-hard max-[359px]:h-10 max-[359px]:w-10 lg:hidden"
         >
           <i class="ri-menu-line text-2xl"></i>
         </button>

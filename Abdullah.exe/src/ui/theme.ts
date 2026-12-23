@@ -1,4 +1,5 @@
 import { reduceMotion } from '../lib/motion';
+import { play } from './sound';
 
 const root = document.documentElement;
 
@@ -22,6 +23,7 @@ export function initTheme() {
 
   show();
   button.addEventListener('click', () => {
+    play('wipe');
     if (reduceMotion || !document.startViewTransition) return flip();
     const box = button.getBoundingClientRect();
     const x = box.left + box.width / 2;

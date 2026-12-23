@@ -20,6 +20,7 @@ import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { Font, type FontData } from 'three/addons/loaders/FontLoader.js';
 import fontData from '../assets/space-grotesk-bold.json';
 import { drop, makeLetter, smash, step, type Letter, type World } from '../lib/letters';
+import { play } from '../ui/sound';
 
 const SIDES = ['#fbff48', '#ff70a6', '#33ff57', '#3b82f6', '#ff9f1c', '#ff2a2a', '#a855f7'];
 const FOV = 28;
@@ -176,6 +177,7 @@ export function startHeadline(section: HTMLElement, title: HTMLElement, canvas: 
     null;
 
   function smashAll({ x, y }: { x: number; y: number }) {
+    play('smash');
     const letters = blocks.map((b) => b.letter);
     smash(letters, x, y - 20, Math.max(canvas.clientWidth * 0.45, 260));
   }

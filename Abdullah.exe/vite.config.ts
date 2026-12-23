@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { PROJECTS } from './src/data/projects.ts';
 import { featuredCard, filterChips, projectCard } from './src/lib/render-projects.ts';
 
-const PAGES = ['index', 'about', 'skills', 'logs', 'work'];
+const PAGES = ['index', 'about', 'skills', 'logs', 'work', '404'];
 
 /** Fills in the project lists, replaces `<!-- include nav -->` with src/partials/nav.html and marks the current page's link. */
 function partials(): Plugin {

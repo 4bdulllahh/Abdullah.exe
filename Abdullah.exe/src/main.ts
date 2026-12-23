@@ -6,11 +6,13 @@ import { initHop } from './ui/hop';
 import { initLeanAway } from './ui/lean-away';
 import { initMobileMenu, initProgressBar, initProjectFilter, initReveal } from './ui/page';
 import { initSmoothScroll } from './ui/scroll';
+import { initSound } from './ui/sound';
 import { initTheme } from './ui/theme';
 import { initTilt } from './ui/tilt';
 import { initPageTransitions, playBoot } from './ui/transitions';
 
 initTheme();
+initSound();
 initSmoothScroll();
 initCursor();
 initLeanAway();
