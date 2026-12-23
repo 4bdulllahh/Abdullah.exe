@@ -65,6 +65,13 @@ const CARS: ((kit: Kit, color: string) => void)[] = [
   },
 ];
 
+/** One ordinary car: 0 is small, 1 a taxi, 2 a van and 3 a pickup. */
+export function carModel(outline: Material, kind: number, color: string) {
+  const kit = makeKit(0.08);
+  CARS[kind]!(kit, color);
+  return kit.build(outline);
+}
+
 const SKIN = ['#8d5a36', '#f0c39a', '#c98a5b', '#5d3a22'];
 const SHIRTS = [N.pink, N.blue, N.yellow, N.purple, N.orange, WHITE];
 function person({ box }: Kit, n: number) {
@@ -136,9 +143,7 @@ export function makeLife(
 ) {
   const colors = [N.blue, N.green, N.pink, N.purple, N.orange, N.red];
   const cars = traffic.map((_, i) => {
-    const kit = makeKit(0.08);
-    CARS[i % CARS.length]!(kit, colors[(i * 5) % colors.length]!);
-    const model = kit.build(outline);
+    const model = carModel(outline, i % CARS.length, colors[(i * 5) % colors.length]!);
     scene.add(model);
     return model;
   });

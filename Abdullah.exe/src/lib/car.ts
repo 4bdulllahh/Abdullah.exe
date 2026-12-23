@@ -323,6 +323,36 @@ export function stepCar(car: Car, input: Input, city: City, dt: number) {
   return hit;
 }
 
+/** Lets a car knock one loose thing away. */
+export function hitProp<T extends Prop>(
+  prop: T,
+  car: Car,
+  onHit?: (prop: T, strength: number, byCar: boolean) => void,
+) {
+  const dx = prop.x - car.x;
+  const dy = prop.y - (car.y + 0.8);
+  const dz = prop.z - car.z;
+  const reach = prop.radius + CAR_RADIUS;
+  const distance = Math.hypot(dx, dy, dz) || 0.001;
+  if (distance < reach) {
+    const nx = dx / distance;
+    const nz = dz / distance;
+    prop.x += nx * (reach - distance);
+    prop.z += nz * (reach - distance);
+    const closing = (car.vx - prop.vx) * nx + (car.vz - prop.vz) * nz;
+    if (closing > 0) {
+      const push = (1.5 * closing) / (1 + prop.mass);
+      prop.vx += push * nx;
+      prop.vz += push * nz;
+      prop.vy += push * 0.45;
+      car.vx -= push * prop.mass * nx;
+      car.vz -= push * prop.mass * nz;
+      onHit?.(prop, closing, true);
+    }
+    prop.asleep = false;
+  }
+}
+
 /** Moves the loose things and lets the car knock them around. `onHit` hears about every knock. */
 export function stepProps<T extends Prop>(
   props: T[],
@@ -332,28 +362,7 @@ export function stepProps<T extends Prop>(
   onHit?: (prop: T, strength: number, byCar: boolean) => void,
 ) {
   for (const prop of props) {
-    const dx = prop.x - car.x;
-    const dy = prop.y - (car.y + 0.8);
-    const dz = prop.z - car.z;
-    const reach = prop.radius + CAR_RADIUS;
-    const distance = Math.hypot(dx, dy, dz) || 0.001;
-    if (distance < reach) {
-      const nx = dx / distance;
-      const nz = dz / distance;
-      prop.x += nx * (reach - distance);
-      prop.z += nz * (reach - distance);
-      const closing = (car.vx - prop.vx) * nx + (car.vz - prop.vz) * nz;
-      if (closing > 0) {
-        const push = (1.5 * closing) / (1 + prop.mass);
-        prop.vx += push * nx;
-        prop.vz += push * nz;
-        prop.vy += push * 0.45;
-        car.vx -= push * prop.mass * nx;
-        car.vz -= push * prop.mass * nz;
-        onHit?.(prop, closing, true);
-      }
-      prop.asleep = false;
-    }
+    hitProp(prop, car, onHit);
     if (prop.asleep) continue;
 
     prop.vy -= GRAVITY * dt;

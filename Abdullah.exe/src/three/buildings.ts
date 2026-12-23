@@ -1,15 +1,19 @@
 import {
   BoxGeometry,
+  BufferGeometry,
   Color,
   ConeGeometry,
   CylinderGeometry,
   Group,
   IcosahedronGeometry,
   InstancedMesh,
+  Line,
+  LineBasicMaterial,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
   Object3D,
+  Vector3,
   type Material,
   type Scene,
 } from 'three';
@@ -218,12 +222,14 @@ const SHOWROOMS: Record<string, Build> = {
       box(0.45, 0.45, 0.2, N.red, [0, 1.1, 1.45], undefined, false);
     });
     head.position.y = 2.7;
-    const beam = new Mesh(
-      new BoxGeometry(0.14, 0.14, 1).translate(0, 0, 0.5),
-      new MeshBasicMaterial({ color: '#ff1a1a' }),
+    // A line keeps its width, even when it passes right by the camera.
+    const beam = new Line(
+      new BufferGeometry().setFromPoints([new Vector3(), new Vector3(0, 0, 1)]),
+      new LineBasicMaterial({ color: '#ff1a1a' }),
     );
+    beam.frustumCulled = false;
     beam.position.y = 2.7;
-    const dot = new Mesh(new BoxGeometry(0.4, 0.4, 0.4), beam.material);
+    const dot = new Mesh(new BoxGeometry(0.4, 0.4, 0.4), new MeshBasicMaterial({ color: '#ff1a1a' }));
     const aim = new Object3D();
     return {
       group: new Group().add(foot, head, beam, dot),

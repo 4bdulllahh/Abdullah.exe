@@ -15,11 +15,13 @@ import { EDGE, SEA, areaAt, covered, inCut, surfaceAt, terrainAt, type Surface }
 import { forwardSpeed, groundAt, makeCar, stepCar, stepProps, type Input } from '../lib/car';
 import { makeCrowd, startle, stepCrowd } from '../lib/crowd';
 import { reduceMotion } from '../lib/motion';
+import { GAMES, type Game } from '../lib/games';
 import { makeTraffic, stepTraffic } from '../lib/traffic';
 import { play } from '../ui/sound';
 import { makeCarAudio } from './car-audio';
 import { NEON, makeScene } from './city-scene';
 import { makeLife } from './life-models';
+import { makeGames } from './minigames';
 import { makeRadio } from './radio';
 
 const STEP = 1 / 120;
@@ -98,7 +100,7 @@ export function startCity(root: HTMLElement) {
   const found = readFound();
 
   // ---- Controls -----------------------------------------------------------------------------
-  const busy = () => list.open || !driving;
+  const busy = () => list.open || games.open || !driving;
   window.addEventListener('keydown', (event) => {
     if (busy() || event.ctrlKey || event.metaKey || event.altKey) return;
     // Keyboard users can still tab to the buttons and press them.
@@ -109,12 +111,13 @@ export function startCity(root: HTMLElement) {
       held.add(key);
     }
     if (event.code === 'KeyR') reset();
+    if (event.code === 'KeyG') games.showMenu();
     if (event.code === 'KeyC') nextView();
     if (event.code === 'KeyM') tune();
     if (event.code === 'KeyT') nextSky();
     if (event.code === 'KeyH' && !event.repeat) honk();
     if ((event.code === 'Enter' || event.code === 'KeyE') && !onControl && !event.repeat) {
-      find('links').querySelector('a')?.click();
+      find('links').querySelector<HTMLElement>('a, button')?.click();
     }
   });
   window.addEventListener('keyup', (event) => held.delete(KEYS[event.code] ?? ''));
@@ -173,18 +176,21 @@ export function startCity(root: HTMLElement) {
   }
 
   function reset() {
+    games.stop();
     car = makeCar(START.x, START.z, START.heading);
-    const fresh = makeProps();
-    props.forEach((prop, i) => Object.assign(prop, fresh[i]));
     makeTraffic(traffic.length).forEach((fresh, i) => Object.assign(traffic[i]!, fresh));
     resetProps();
-    spouts.length = 0;
     trail.length = 0;
     yaw = START.heading;
   }
   /** How far each street thing has fallen over, and in which direction. */
   const falls = props.map(() => ({ tip: 0, spin: 0, axis: new Vector3() }));
+  /** Broken hydrants. */
+  const spouts: { x: number; y: number; z: number; until: number }[] = [];
   function resetProps() {
+    spouts.length = 0;
+    const fresh = makeProps();
+    props.forEach((prop, i) => Object.assign(prop, fresh[i]));
     props.forEach((prop, i) => {
       Object.assign(falls[i]!, { tip: 0, spin: 0 });
       const mesh = view.propMeshes[i]!;
@@ -199,8 +205,6 @@ export function startCity(root: HTMLElement) {
     sky.setPool(i, x + Math.sin(turn) * 1.8, z + Math.cos(turn) * 1.8, on);
   }
   resetProps();
-  /** Broken hydrants. */
-  const spouts: { x: number; y: number; z: number; until: number }[] = [];
   function onKnock(prop: CityProp, i: number) {
     if (prop.kind === 'lamp') showPool(prop, view.lamps.indexOf(prop), false);
     if (prop.kind !== 'hydrant' || falls[i]!.tip) return;
@@ -330,16 +334,55 @@ export function startCity(root: HTMLElement) {
     canvas.focus();
   });
 
+  const games = makeGames({
+    scene,
+    outline: view.outline,
+    find,
+    car: () => car,
+    place(x, z, heading) {
+      car = { ...makeCar(x, z, heading), boost: 1 };
+      yaw = heading;
+      trail.length = 0;
+      held.clear();
+    },
+    tidy: resetProps,
+    say,
+    burst: (x, y, z) => burst(x, y, z),
+  });
+  find('open-games').addEventListener('click', () => games.showMenu());
+
   // ---- Finding places -----------------------------------------------------------------------
   const card = find('card');
+  function fillCard(name: string, tagline: string, color: string) {
+    card.style.setProperty('--accent', color);
+    find('name').textContent = name;
+    find('tagline').textContent = tagline;
+  }
+  let offer: Game | undefined;
+  /** The card for a minigame, at its sign. */
+  function showOffer(game: Game | undefined) {
+    offer = game;
+    card.classList.toggle('is-up', Boolean(game));
+    card.inert = !game;
+    if (!game) return;
+    fillCard(game.name, game.how, game.color);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'PLAY';
+    button.className =
+      'press cursor-hover border-2 border-line bg-(--accent) px-4 py-2 font-mono text-sm font-bold text-black shadow-hard-sm';
+    button.addEventListener('click', () => {
+      games.start(game);
+      canvas.focus();
+    });
+    find('links').replaceChildren(button);
+  }
   function showPlace(place: Place | undefined) {
     near = place;
     card.classList.toggle('is-up', Boolean(place));
     card.inert = !place;
     if (!place) return;
-    card.style.setProperty('--accent', NEON[place.color]);
-    find('name').textContent = place.name;
-    find('tagline').textContent = place.tagline;
+    fillCard(place.name, place.tagline, NEON[place.color]);
     find('links').replaceChildren(
       ...place.links.map(({ label, url }) => {
         const link = document.createElement('a');
@@ -397,6 +440,7 @@ export function startCity(root: HTMLElement) {
     gravel: '#a5672f',
     sand: '#c9a24a',
     water: '#1d4ed8',
+    pitch: '#33ff57',
   };
   const mapLand = document.createElement('canvas');
   mapLand.width = mapLand.height = 160;
@@ -417,6 +461,17 @@ export function startCity(root: HTMLElement) {
       const side = place.landmark ? 11 : 14;
       pen.fillStyle = found.has(place.id) ? NEON[place.color] : '#77738a';
       pen.fillRect(at(place.x) - side / 2, at(place.z) - side / 2, side, side);
+    }
+    for (const { start, sign, color } of games.active ? [] : GAMES) {
+      const { x, z } = sign ?? start;
+      pen.fillStyle = color;
+      pen.beginPath();
+      pen.arc(at(x), at(z), 7, 0, Math.PI * 2);
+      pen.fill();
+    }
+    if (games.target) {
+      pen.fillStyle = '#fbff48';
+      pen.fillRect(at(games.target.x) - 13, at(games.target.z) - 13, 26, 26);
     }
     pen.fillStyle = '#ffffff';
     for (const { x, z } of traffic) pen.fillRect(at(x) - 2, at(z) - 2, 4, 4);
@@ -714,6 +769,8 @@ export function startCity(root: HTMLElement) {
       },
       __where: () => ({ ...car }),
       __life: { traffic, crowd },
+      __target: () => games.target,
+      __ball: () => games.ball.x,
     });
   }
 
@@ -724,6 +781,7 @@ export function startCity(root: HTMLElement) {
   let pace = 1;
   let wasFlipping = false;
   let inLoop = false;
+  let crashed = false;
   const meter = find('meter');
   const still: Input = { throttle: 0, steer: 0, boost: false, jump: false };
   function frame(now: number) {
@@ -739,10 +797,13 @@ export function startCity(root: HTMLElement) {
       const wasGrounded = car.grounded;
       const fall = -car.vy;
       const bump = stepCar(car, input, CITY, STEP);
+      if (bump > 14) crashed = true;
+      games.step(STEP, car);
       let knock = 0;
       stepProps(props, car, CITY, STEP, (prop, strength, byCar) => {
         if (byCar) knock = Math.max(knock, strength);
         if (byCar) onKnock(prop, props.indexOf(prop));
+        if (strength > 2) games.smashed(prop);
         if (strength > 3) clack(prop.kind, Math.min(1, strength / 24));
       });
       stepProps(traffic, car, CITY, STEP, (_, strength, byCar) => {
@@ -811,11 +872,17 @@ export function startCity(root: HTMLElement) {
     moveCamera(dt);
     view.effects.update(dt * pace);
     if (!wasFlipping && car.flip > 0) play('whoosh');
-    if (inLoop && !car.loop) say('LOOP!');
+    let trick: string | undefined;
+    if (inLoop && !car.loop) {
+      trick = 'LOOP';
+      say('LOOP!');
+    }
     inLoop = Boolean(car.loop);
     if (wasFlipping && car.flip === 0)
-      say(car.flipAxis === 'z' ? 'BARREL ROLL' : car.flipDir > 0 ? 'FRONT FLIP' : 'BACK FLIP');
+      say((trick = car.flipAxis === 'z' ? 'BARREL ROLL' : car.flipDir > 0 ? 'FRONT FLIP' : 'BACK FLIP'));
     wasFlipping = car.flip > 0;
+    if (driving && !games.open) games.update(dt * pace, now / 1000, { trick, crashed });
+    crashed = false;
     meter.style.scale = `${car.boost.toFixed(3)} 1`;
     meter.classList.toggle('is-low', car.boost < 0.15);
     for (const sign of view.signs) {
@@ -839,8 +906,10 @@ export function startCity(root: HTMLElement) {
     });
     if (newSky) showSky();
     if (driving) {
-      const place = placeNear(car.x, car.z);
-      if (place !== near) showPlace(place);
+      const place = games.active ? undefined : placeNear(car.x, car.z);
+      const game = games.signNear(car.x, car.z);
+      if (game !== offer) showOffer(game);
+      if (!game && (place !== near || (place && !card.classList.contains('is-up')))) showPlace(place);
       radio.update(!document.hidden);
       if (busy()) carAudio.silence();
       else {

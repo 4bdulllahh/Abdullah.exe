@@ -254,6 +254,7 @@ const FEEL: Record<Surface, Feel> = {
   grass: { grip: 0.65, pace: 0.82 },
   sand: { grip: 0.6, pace: 0.7 },
   water: { grip: 0.5, pace: 0.4 },
+  pitch: { grip: 0.95, pace: 1 },
 };
 
 /** Rain makes every road a little slippery. */

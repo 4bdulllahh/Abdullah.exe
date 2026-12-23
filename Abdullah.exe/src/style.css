@@ -887,6 +887,9 @@ body {
   translate: -50% 0;
   visibility: visible;
 }
+#city-score.is-late #city-clock {
+  color: #d00000;
+}
 #city-meter.is-low {
   background: var(--color-neo-red);
 }

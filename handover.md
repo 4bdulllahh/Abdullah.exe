@@ -52,8 +52,8 @@ Phones get lighter effects. The plain list of projects stays.
 | G2 | Engine, tyre and crash sounds, horn, faint radio with 3 stations. **Stop for review** | M | Done |
 | G3 | Beach, harbour, bridge, tunnel, gravel hill, stunt park, breakable street things | L | Done |
 | G4 | AI traffic, people, cats, birds, day, sunset, night, rain | L | Done |
-| G5 | Buildings with their own look, big screens and showrooms. **Stop for review** | L | Done, waiting for review |
-| G6 | Minigames with medals and saved scores | L | |
+| G5 | Buildings with their own look, big screens and showrooms. **Stop for review** | L | Done |
+| G6 | Minigames with medals and saved scores | L | Done |
 | G7 | Coins, UFO, secret doors, map, tutorial, device checks. **Stop for review** | M | |
 
 - **Controls:** one button (Space) jumps, drifts when steering at speed, and flips in the air. Shift boosts, C changes the camera.
@@ -68,6 +68,8 @@ Phones get lighter effects. The plain list of projects stays.
 - Never read a page style inside the frame loop: it cut the frame rate by 40%.
 - **Buildings:** `src/three/buildings.ts` has the roof pieces: six showrooms and one small piece for every other project.
   A new project without its own piece gets a plain spinning block. Featured projects (`hall: true`) can be driven through, front to back.
+- **Minigames:** `src/lib/games.ts` has the rules, times and medals, `src/three/minigames.ts` runs and draws them. Best scores are saved
+  in the browser under `city-games`. Combos also count while driving around freely. G opens the menu.
 - `npx vite build --mode test-drive` adds `window.__car(x, y, z, heading)` to jump anywhere. The normal build leaves it out.
 - `src/three/kit.ts` merges many coloured blocks into one model with a black edge. Use it for cars, people and buildings.
 - `src/three/rally-car.ts` is the car, `src/three/effects.ts` is smoke, sparks, flames, confetti and tyre marks.

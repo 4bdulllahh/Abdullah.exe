@@ -1,4 +1,5 @@
 import type { Box, Loop, Ramp } from '../lib/car';
+import { ALLEY, PITCH } from '../lib/games';
 
 /** Everything around the city: hill, beach, harbour, island, stunt park and farm. No three.js in here. */
 
@@ -8,8 +9,8 @@ export const TILE = 3; // Size of one square of ground.
 export const TILES = (EDGE * 2) / TILE;
 export const SEA = -1;
 
-export type Surface = 'road' | 'grass' | 'gravel' | 'sand' | 'water' | 'concrete';
-const SURFACES: Surface[] = ['road', 'grass', 'gravel', 'sand', 'water', 'concrete'];
+export type Surface = 'road' | 'grass' | 'gravel' | 'sand' | 'water' | 'concrete' | 'pitch';
+const SURFACES: Surface[] = ['road', 'grass', 'gravel', 'sand', 'water', 'concrete', 'pitch'];
 
 export interface Brick {
   x: number;
@@ -76,9 +77,19 @@ function shape(x: number, z: number) {
   }
   // Rolling countryside, flat where a road runs.
   const rolling = (Math.sin(x / 11) * Math.cos(z / 14) + Math.sin(z / 23 + x / 31)) * 1.3 + 0.9;
-  const calm = smooth(3, 21, out) * (inRoads(x, z, 9) ? 0 : 1);
+  const calm = smooth(3, 21, out) * (inRoads(x, z, 9) ? 0 : 1) * smooth(8, 20, fromFlats(x, z));
   return Math.max(0, rolling * calm * (1 - smooth(0, 8, hill(x, z)))) + hill(x, z);
 }
+
+/** The football pitch and the bowling lane. */
+const FLATS: Rect[] = [
+  [PITCH.x - PITCH.w, PITCH.z - PITCH.d, PITCH.x + PITCH.w, PITCH.z + PITCH.d],
+  [ALLEY.x - ALLEY.w, ALLEY.from, ALLEY.x + ALLEY.w, ALLEY.to],
+];
+const fromFlats = (x: number, z: number) =>
+  Math.min(
+    ...FLATS.map(([x1, z1, x2, z2]) => Math.hypot(Math.max(x1 - x, 0, x - x2), Math.max(z1 - z, 0, z - z2))),
+  );
 
 type Rect = [x1: number, z1: number, x2: number, z2: number];
 const ROADS: Rect[] = [
@@ -129,6 +140,7 @@ function distanceTo(path: Point[], x: number, z: number) {
 function surface(x: number, z: number): Surface {
   if (Math.max(Math.abs(x), Math.abs(z)) < TOWN || inRoads(x, z)) return 'road';
   if (z > 141 && Math.abs(x) < 99) return 'concrete';
+  if (fromFlats(x, z) === 0) return x > 0 ? 'pitch' : 'concrete';
   if (z < -TOWN) {
     if (Math.abs(x - QUAY.x) < QUAY.half && z > QUAY.end) return 'concrete';
     if (Math.hypot(x - ISLAND.x, z - ISLAND.z) < ISLAND.radius - 5) return 'grass';
@@ -380,6 +392,50 @@ for (const { x, z, radius, shift } of LOOPS) {
 }
 for (const x of [-10, 10]) wall(x, 0, 142, 1.6, 9, 1.6, BLACK);
 show(0, 8, 142, 22, 3, 1.8, N.yellow);
+
+// Football pitch. The ball has to stay in, so the walls are higher than its middle.
+{
+  const { x, z, w, d, goal } = PITCH;
+  wall(x, 0, z - d - 0.5, w * 2 + 2, 4, 1, WHITE);
+  wall(x, 0, z + d + 0.5, w * 2 + 2, 4, 1, WHITE);
+  for (const end of [-1, 1]) {
+    const paint = end > 0 ? N.pink : N.blue;
+    for (const side of [-1, 1]) {
+      const long = d - goal;
+      wall(x + end * (w + 0.5), 0, z + side * (goal + long / 2), 1, 4, long, WHITE);
+      wall(x + end * (w + 3), 0, z + side * (goal + 0.5), 6, 5, 1, paint);
+    }
+    wall(x + end * (w + 6), 0, z, 1, 5, goal * 2 + 2, paint);
+    show(x + end * (w + 0.5), 5, z, 1.4, 1, goal * 2 + 2.4, paint);
+    WORLD_BRICKS.push({ x: x + end * (w - 8), y: 0.05, z, w: 0.5, h: 0.06, d: 26, color: WHITE, flat: true });
+  }
+  WORLD_BRICKS.push({ x, y: 0.05, z, w: 0.5, h: 0.06, d: d * 2, color: WHITE, flat: true });
+}
+// Bowling lane.
+for (const side of [-1, 1]) {
+  wall(
+    ALLEY.x + side * (ALLEY.w + 0.5),
+    0,
+    (ALLEY.ball - 4 + ALLEY.to) / 2,
+    1,
+    3,
+    ALLEY.to - ALLEY.ball + 4,
+    N.blue,
+  );
+}
+wall(ALLEY.x, 0, ALLEY.to + 0.5, ALLEY.w * 2 + 2, 7, 1, N.purple);
+for (let i = 0; i < 10; i++) {
+  WORLD_BRICKS.push({
+    x: ALLEY.x - 6.75 + i * 1.5,
+    y: 0.06,
+    z: ALLEY.line,
+    w: 1.5,
+    h: 0.06,
+    d: 1.2,
+    color: i % 2 ? BLACK : N.yellow,
+    flat: true,
+  });
+}
 
 // Farm: a barn you can drive through, a windmill and hills full of trees.
 for (const side of [-1, 1]) wall(-192 + side * 6.5, 0, -6, 1, 7, 16, N.red);
