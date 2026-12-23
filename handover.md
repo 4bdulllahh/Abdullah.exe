@@ -2,14 +2,13 @@
 
 For the next Claude session. The user starts it with **"continue read the handover"**: read this
 file, check `git status` and `git log --oneline -5`, say in 2 or 3 lines where things stand, then
-carry on with the next milestone. The plan below is approved, including pushing to `main` after each one.
+read **Current state** at the end. Every milestone below is done. For new work, make a new plan and ask before pushing.
 
 ## Agreed choices
 
 - **Main page:** headline, short about, 6 projects, skills highlights, short timeline, certificates, contact.
 - **The 6:** JackarooArena, QRscape, DocSanitize, Typencut, HomingPigeon, Face-Tracking Laser.
-- **New on Works:** JackarooArena, QRscape, Imbalance, ration. SkillBridge is left out: it is a fork and
-  every commit is by abubakarzahid01. Add it only if the user says which part they made.
+- **New on Works:** JackarooArena, QRscape, Imbalance, ration, and SkillBridge (the user managed it, see the end of this file).
 - **3D:** big moments only (headline and game). Elsewhere thick blocks that tilt and press.
 - **Headline:** FULL STACK DEVELOPER in 3D letters that lean from the mouse, can be thrown, then snap back.
 - **Cursor:** a hard-edged block that stretches with speed, snaps to buttons, and shows OPEN or DRAG.
@@ -84,7 +83,7 @@ Phones get lighter effects. The plain list of projects stays.
 | G4  | AI traffic, people, cats, birds, day, sunset, night, rain                             | L    | Done                     |
 | G5  | Buildings with their own look, big screens and showrooms. **Stop for review**         | L    | Done                     |
 | G6  | Minigames with medals and saved scores                                                | L    | Done                     |
-| G7  | Coins, UFO, secret doors, map, tutorial, device checks. **Stop for review**           | M    | Done, waiting for review |
+| G7  | Coins, UFO, secret doors, map, tutorial, device checks. **Stop for review**           | M    | Done                     |
 
 - **Controls:** one button (Space) jumps, drifts when steering at speed, and flips in the air. Shift boosts, C changes the camera.
 - **Sound:** `src/three/car-audio.ts` is the engine, tyres and wind (`LOUD` sets the volumes), `src/lib/gearbox.ts` the pretend gears,
@@ -121,8 +120,14 @@ Phones get lighter effects. The plain list of projects stays.
 
 ## Current state
 
-- **Next:** the game overhaul above. The site is version 2.0.1. The user still has to test on real phones and Safari,
-  and may send a new CV: replace `public/Assets/Resume/Abdullah_Kamran_CV.pdf` and keep its name.
+- **Version 2.1.0** is live, tagged and released (24 December 2026). It has the game overhaul (G1 to G7) and the city overhaul (C1 to C10).
+- **Next:** nothing is planned. Wait for the user's feedback. Still open: how it runs on a real phone, real Safari and real Firefox,
+  if the rain is calm enough, and if football is too easy or too hard.
+- **Browser tests** are not in the repo. They are in `%TEMP%\pw` on the user's PC (`gate.sh` runs several, `k1` to `k9` cover the city overhaul)
+  and may be gone after a clean-up. `clue` and `k1` depend on timing, so run them alone. Save screenshots there, never in the repo.
+- **Checking phones:** compare the page width with the screen width you asked for. A phone browser widens the page by itself, so
+  "nothing scrolls sideways" can pass while something sticks out.
+- **New CV:** the user may send one: replace `public/Assets/Resume/Abdullah_Kamran_CV.pdf` and keep its name.
 - **Main address:** `https://www.abdullahexe.online`. The one without `www` redirects to it.
 - **Head tags** (icons and share image) are in `src/partials/head.html`. `public/share.jpg` is a 1200 by 630
   screenshot of the headline.

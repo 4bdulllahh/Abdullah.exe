@@ -71,13 +71,18 @@ All 28 projects are at [abdullahexe.online/work.html](https://www.abdullahexe.on
 
 [![CI](https://github.com/4bdulllahh/Abdullah.exe/actions/workflows/ci.yml/badge.svg)](https://github.com/4bdulllahh/Abdullah.exe/actions/workflows/ci.yml)
 
-This is the source for my portfolio, version 2.0.1, live at [abdullahexe.online](https://www.abdullahexe.online). It is a neo-brutalist site made with TypeScript, Vite, Tailwind CSS and Three.js, with no framework. See [what is new in 2.0.0](docs/releases/v2.0.0.md).
+This is the source for my portfolio, version 2.1.0, live at [abdullahexe.online](https://www.abdullahexe.online). It is a neo-brutalist site made with TypeScript, Vite, Tailwind CSS and Three.js, with no framework. See [what is new in 2.1.0](docs/releases/v2.1.0.md).
+
+<p>
+  <img src=".github/street.webp" alt="The Works page: projects as buildings on a street" width="49%">
+  <img src=".github/tree.webp" alt="The Skills page: skills as bubbles on a tree" width="49%">
+</p>
 
 - **A 3D headline** you can smash, drag and throw, with its own small physics engine.
 - **A hidden driving game** where every project is a building. I won't say how to get in.
 - **A city of little people** who live on every page. Pick one up. The work page is their street and the skills page their tree.
 - **Light and dark themes,** optional sound, and a calm version for people who ask for less motion.
-- **One project list.** Add a project to `src/data/projects.ts` and it gets a card, a filter count and a building.
+- **One project list.** Add a project to `src/data/projects.ts` and it gets a card, a filter count and a building on the street and in the game.
 
 ```
 Abdullah.exe/
