@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { makeCar, stepCar, type Car, type Input } from '../lib/car';
-import { CITY, makeProps } from './city';
+import { CITY, PLACES, hallAt, makeProps } from './city';
 import { AREAS, CLIMB, HILL, LOOPS, RALLY, SEA, areaAt, surfaceAt, terrainAt } from './world';
 
 const STEP = 1 / 120;
@@ -105,4 +105,21 @@ test('loose things start on dry ground, outside walls', () => {
 test('every area can be found', () => {
   for (const { name, at } of AREAS) expect(areaAt((at[0] + at[2]) / 2, (at[1] + at[3]) / 2)).toBe(name);
   expect(areaAt(0, 0)).toBeUndefined();
+});
+
+test('all six showrooms can be driven through without a scratch', () => {
+  const halls = PLACES.filter((p) => p.hall);
+  expect(halls).toHaveLength(6);
+  for (const { name, x, z } of halls) {
+    let visited = false;
+    let hit = 0;
+    const car = makeCar(x, z - 15, 0);
+    for (let i = 0; i < 120 * 5 && car.z < z + 11; i++) {
+      hit = Math.max(hit, stepCar(car, { throttle: 1, steer: 0, boost: false, jump: false }, CITY, STEP));
+      visited ||= hallAt(car.x, car.z)?.name === name;
+    }
+    expect(hit, name).toBe(0);
+    expect(visited, name).toBe(true);
+    expect(car.z, name).toBeGreaterThan(z + 10);
+  }
 });

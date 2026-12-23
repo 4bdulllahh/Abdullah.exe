@@ -16,6 +16,9 @@ export const SLAB = 20; // The pavement of one block.
 const RINGS = 3;
 export const HALF = (RINGS + 0.5) * CELL + 7;
 
+/** Height of the ceiling in a showroom. */
+export const HALL = 6.6;
+
 export interface Place {
   id: string;
   name: string;
@@ -27,6 +30,8 @@ export interface Place {
   size: number;
   height: number;
   image?: string;
+  /** Cars can drive through the ground floor. */
+  hall?: boolean;
   links: { label: string; url: string }[];
   landmark?: 'home' | 'about' | 'skills' | 'logs' | 'work' | 'contact' | 'cv';
 }
@@ -106,6 +111,7 @@ export function planCity(projects: Project[]) {
         ...at,
         size: lot.featured ? 7 : 6,
         height: tall,
+        ...(lot.featured && { hall: true }),
         ...(lot.image && { image: lot.image }),
       });
     }
@@ -263,11 +269,20 @@ export const CITY: City = {
     return { grip: grip * weather.grip, pace };
   },
   boxes: [
-    ...PLACES.map(({ x, z, size, height }): Box => ({ x, z, w: size, d: size, top: height })),
+    ...PLACES.flatMap(({ x, z, size, height, hall }): Box[] => {
+      if (!hall) return [{ x, z, w: size, d: size, top: height }];
+      // Open at the front and the back.
+      const side = (way: number) => ({ x: x + way * (size - 0.5), z, w: 0.5, d: size, top: height });
+      return [side(-1), side(1), { x, z, w: size, d: size, top: height, base: HALL }];
+    }),
     ...TREES.map(({ x, z }): Box => ({ x, z, w: 0.7, d: 0.7, top: 6 })),
     ...WORLD_BOXES,
   ],
 };
+
+/** The showroom a car is in. */
+export const hallAt = (x: number, z: number) =>
+  PLACES.find((p) => p.hall && Math.abs(x - p.x) < p.size && Math.abs(z - p.z) < p.size);
 
 export const START = { x: 0, z: -7.5, heading: 0 };
 const REACH = 7;

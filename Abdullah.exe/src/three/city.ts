@@ -4,6 +4,7 @@ import {
   PARKS,
   PLACES,
   START,
+  hallAt,
   makeProps,
   placeNear,
   weather,
@@ -210,6 +211,7 @@ export function startCity(root: HTMLElement) {
   /** The last dry place, to come back to after a swim. */
   const dry = { x: START.x, y: 0, z: START.z, heading: START.heading };
   let area: string | undefined;
+  let hall: Place | undefined;
   function watchGround() {
     const ground = surfaceAt(car.x, car.z);
     if (car.y < SEA - 1.5) {
@@ -231,6 +233,13 @@ export function startCity(root: HTMLElement) {
     if (car.grounded && ground !== 'water' && ground !== 'sand') {
       Object.assign(dry, { x: car.x, y: car.y, z: car.z, heading: car.heading });
     }
+    const inside = hallAt(car.x, car.z);
+    if (inside && inside !== hall) {
+      say(`INSIDE ${inside.name.toUpperCase()}`);
+      car.boost = 1;
+      play('whoosh');
+    }
+    hall = inside;
     const now = areaAt(car.x, car.z);
     if (now && now !== area) say(now);
     area = now;
@@ -492,6 +501,8 @@ export function startCity(root: HTMLElement) {
       // The loop is best seen from the side.
       if (car.loop && !reduceMotion) goal.set(car.loop.x + 24, 13, car.loop.z - 16);
       else if (inCut(goal.x, goal.z) && car.y < 3 && (covered(goal.z) || covered(car.z))) goal.y = 4.6;
+      else if ((hallAt(car.x, car.z) || (goal.y < 9 && hallAt(goal.x, goal.z))) && car.y < 3)
+        goal.y = Math.min(goal.y, 4.4);
       else goal.y = Math.max(goal.y, terrainAt(goal.x, goal.z, goal.y) + 1.5);
       eye.lerp(goal, 1 - Math.exp(-dt * (reduceMotion ? 60 : 9)));
       // Looks a little into the corner.
@@ -817,6 +828,7 @@ export function startCity(root: HTMLElement) {
     });
     stepCrowd(crowd, car, dt * pace, ({ cat }) => driving && play(cat ? 'meow' : 'hop'));
     if (Math.hypot(car.vx, car.vz) > 4 && life.scareBirds(car.x, car.z, 12)) play('flutter');
+    view.updateBuildings(dt * pace, driving ? car : START_VIEW, calm);
     life.update(dt * pace, now / 1000);
     traffic.forEach((c, i) => sky.setBeam(i, c.x, c.y - c.radius, c.z, c.heading, !c.knocked));
     const inTunnel = inCut(car.x, car.z) && covered(car.z) && car.y < 4;

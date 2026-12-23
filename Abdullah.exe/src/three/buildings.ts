@@ -1,0 +1,468 @@
+import {
+  BoxGeometry,
+  Color,
+  ConeGeometry,
+  CylinderGeometry,
+  Group,
+  IcosahedronGeometry,
+  InstancedMesh,
+  Mesh,
+  MeshBasicMaterial,
+  MeshLambertMaterial,
+  Object3D,
+  type Material,
+  type Scene,
+} from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { Place } from '../data/city';
+import { NEON_WORLD as N } from '../data/world';
+import { makeKit } from './kit';
+
+/** What stands on the roofs. Each piece sleeps until the car comes near, then it starts to move. */
+
+const BLACK = '#121212';
+const WHITE = '#fffdf5';
+const WOOD = '#a5672f';
+const WAKE = 65; // How close the car has to be. Roofs are only in view from a distance.
+type Kit = ReturnType<typeof makeKit>;
+interface Target {
+  x: number;
+  y: number;
+  z: number;
+}
+/** `time` only runs while the piece is awake. `awake` goes from 0 to 1. */
+type Move = (time: number, awake: number, car: Target) => void;
+type Build = (outline: Material, place: Place) => { group: Group; move: Move };
+
+const model = (outline: Material, build: (kit: Kit) => void) => {
+  const kit = makeKit(0.1);
+  build(kit);
+  return kit.build(outline);
+};
+
+// ---- The six showrooms ------------------------------------------------------------------------
+const SHOWROOMS: Record<string, Build> = {
+  /** A card table that turns, with cards floating over it. */
+  jackarooarena(outline) {
+    const table = model(outline, ({ add, box }) => {
+      add(new CylinderGeometry(4.4, 4.4, 0.7, 12), WOOD, [0, 1.3, 0]);
+      add(new CylinderGeometry(3.8, 3.8, 0.2, 12), '#0f8a3c', [0, 1.7, 0], undefined, false);
+      add(new CylinderGeometry(0.8, 1.4, 1, 8), WOOD, [0, 0.5, 0]);
+      for (let i = 0; i < 16; i++) {
+        const angle = (i / 16) * Math.PI * 2;
+        const color = [N.red, N.blue, N.yellow, N.green][i % 4]!;
+        add(new IcosahedronGeometry(0.32, 0), color, [Math.sin(angle) * 3.1, 2, Math.cos(angle) * 3.1]);
+      }
+      box(1, 0.1, 1.4, WHITE, [0.7, 1.86, 0], [0, 0.4, 0]);
+      box(1, 0.1, 1.4, N.red, [-0.7, 1.86, 0.2], [0, -0.3, 0]);
+    });
+    const cards = model(outline, ({ box }) => {
+      for (let i = 0; i < 5; i++) {
+        const angle = (i / 5) * Math.PI * 2;
+        const [x, z] = [Math.sin(angle) * 2.6, Math.cos(angle) * 2.6];
+        box(1.5, 2.1, 0.14, WHITE, [x, 0, z], [0, angle, 0]);
+        box(0.6, 0.6, 0.2, i % 2 ? N.red : BLACK, [x, 0, z], [0, angle, Math.PI / 4], false);
+      }
+    });
+    return {
+      group: new Group().add(table, cards),
+      move(time, awake) {
+        table.rotation.y = time * 0.7;
+        cards.rotation.y = -time * 1.1;
+        cards.position.y = 1.9 + awake * 2 + Math.sin(time * 2) * 0.25;
+      },
+    };
+  },
+
+  /** A tiny world that grows out of a QR code. */
+  qrscape() {
+    const SIDE = 11;
+    const cells = new InstancedMesh(new BoxGeometry(1, 1, 1), new MeshLambertMaterial(), SIDE * SIDE);
+    cells.castShadow = true;
+    const color = new Color();
+    const heights: number[] = [];
+    for (let i = 0; i < SIDE * SIDE; i++) {
+      const [x, z] = [i % SIDE, Math.floor(i / SIDE)];
+      // The three squares in the corners of every QR code.
+      const corner = [[0, 0], [SIDE - 4, 0], [0, SIDE - 4]].find(([a, b]) => x >= a! && x < a! + 4 && z >= b! && z < b! + 4); // prettier-ignore
+      const ring =
+        corner && (x === corner[0] || x === corner[0]! + 3 || z === corner[1] || z === corner[1]! + 3);
+      const filled = corner ? ring : (x * 7 + z * 5 + x * z) % 3 !== 0;
+      heights.push(filled ? (corner ? 1.6 : 1 + ((x * 13 + z * 7) % 5) * 0.8) : 0.25);
+      const tone = corner ? BLACK : [N.green, '#1fa83a', N.blue, N.yellow, '#8a4b20'][(x * 3 + z) % 5]!;
+      cells.setColorAt(i, color.set(filled ? tone : WHITE));
+    }
+    const pose = new Object3D();
+    return {
+      group: new Group().add(cells),
+      move(time, awake) {
+        heights.forEach((height, i) => {
+          const wave = Math.max(0, Math.min(1, awake * 2.4 - ((i * 7) % 10) / 8));
+          const tall = 0.25 + (height - 0.25) * wave * (1 + Math.sin(time * 2 + i) * 0.08);
+          pose.position.set(((i % SIDE) - 5) * 1.02, tall / 2, (Math.floor(i / SIDE) - 5) * 1.02);
+          pose.scale.set(1, tall, 1);
+          pose.updateMatrix();
+          cells.setMatrixAt(i, pose.matrix);
+        });
+        cells.instanceMatrix.needsUpdate = true;
+      },
+    };
+  },
+
+  /** Papers ride through a machine that blacks out the private lines. */
+  docsanitize(outline) {
+    const machine = model(outline, ({ box }) => {
+      box(12, 0.8, 3.6, BLACK, [0, 0.4, 0]);
+      for (const z of [-2, 2]) box(3, 4.4, 0.7, N.red, [0, 2.2, z]);
+      box(3, 1.3, 4.7, N.red, [0, 4.6, 0]);
+      box(1.8, 0.5, 4.9, WHITE, [0, 4.6, 0], undefined, false);
+    });
+    const papers = [0, 1, 2].map(() => {
+      const sheet = model(outline, ({ box }) => {
+        box(2.2, 3, 0.16, WHITE, [0, 0, 0]);
+        for (let i = 0; i < 4; i++) box(1.5, 0.16, 0.2, '#8b879b', [0, 0.9 - i * 0.6, 0], undefined, false);
+      });
+      const bars = model(outline, ({ box }) => {
+        for (const y of [0.9, -0.3]) box(1.7, 0.42, 0.26, BLACK, [0, y, 0], undefined, false);
+      });
+      return { paper: new Group().add(sheet, bars), bars };
+    });
+    return {
+      group: new Group().add(machine, ...papers.map((p) => p.paper)),
+      move(time) {
+        papers.forEach(({ paper, bars }, i) => {
+          const along = (time * 0.16 + i / 3) % 1;
+          paper.position.set(-6 + along * 12, 2.4 + Math.abs(Math.sin(time * 5 + i)) * 0.12, 0);
+          paper.scale.setScalar(Math.min(1, Math.sin(along * Math.PI) * 4));
+          bars.visible = along > 0.5;
+        });
+      },
+    };
+  },
+
+  /** A giant keyboard that types, and a car that weaves over it. */
+  typencut(outline) {
+    const keys = Array.from({ length: 18 }, (_, i) =>
+      model(outline, ({ box }) =>
+        box(1.9, 0.9, 1.9, [WHITE, N.pink, N.yellow][((i * 5) % 7) % 3]!, [0, 0.45, 0]),
+      ),
+    );
+    const base = model(outline, ({ box }) => box(13.4, 0.5, 7.4, BLACK, [0, 0.25, 0]));
+    const racer = model(outline, ({ box }) => {
+      box(1.5, 0.5, 2.8, N.pink, [0, 0.5, 0]);
+      box(1.2, 0.45, 1.2, BLACK, [0, 0.95, -0.2]);
+      box(1.7, 0.16, 0.5, N.yellow, [0, 1.15, -1.3]);
+      for (const x of [-0.75, 0.75]) for (const z of [-0.9, 0.9]) box(0.3, 0.6, 0.6, BLACK, [x, 0.3, z]);
+    });
+    return {
+      group: new Group().add(base, racer, ...keys),
+      move(time, awake) {
+        keys.forEach((key, i) => {
+          const press = Math.max(0, Math.sin(time * 5 - i * 1.7)) ** 8;
+          key.position.set(((i % 6) - 2.5) * 2.15, 0.45 - press * 0.45, (Math.floor(i / 6) - 1) * 2.2);
+        });
+        const lane = Math.sin(time * 1.6);
+        racer.position.set(lane * 5, 1.35 + awake * 0.6, Math.cos(time * 0.8) * 2);
+        racer.rotation.set(0, Math.cos(time * 1.6) * 0.7, -lane * 0.15);
+      },
+    };
+  },
+
+  /** Pigeons carry letters around their tower. */
+  homingpigeon(outline) {
+    const tower = model(outline, ({ box, add }) => {
+      box(3.4, 3, 3.4, WHITE, [0, 1.5, 0]);
+      add(new ConeGeometry(3.2, 2, 4), N.green, [0, 4, 0], [0, Math.PI / 4, 0]);
+      for (const x of [-0.8, 0.8]) box(0.8, 1, 3.6, BLACK, [x, 1.8, 0], undefined, false);
+      for (const z of [-0.8, 0.8]) box(3.6, 1, 0.8, BLACK, [0, 1.8, z], undefined, false);
+    });
+    const birds = Array.from({ length: 6 }, () => {
+      const body = model(outline, ({ box }) => {
+        box(0.7, 0.7, 1.4, '#a9adc2', [0, 0, 0]);
+        box(0.5, 0.55, 0.5, '#5a5e78', [0, 0.45, 0.75]);
+        box(0.2, 0.16, 0.3, N.orange, [0, 0.42, 1.1], undefined, false);
+        box(1.1, 0.7, 0.12, WHITE, [0, -0.9, 0.2]);
+        box(0.4, 0.3, 0.18, N.red, [0, -0.85, 0.2], undefined, false);
+      });
+      const wings = model(outline, ({ box }) => box(3, 0.12, 0.8, '#d7daea', [0, 0.2, 0]));
+      return { bird: new Group().add(body, wings), wings };
+    });
+    return {
+      group: new Group().add(tower, ...birds.map((b) => b.bird)),
+      move(time, awake) {
+        birds.forEach(({ bird, wings }, i) => {
+          const angle = time * 0.9 + (i / 6) * Math.PI * 2;
+          const wide = 2.6 + awake * (3.6 + (i % 2) * 1.6);
+          bird.position.set(
+            Math.sin(angle) * wide,
+            2.4 + awake * 1.4 + Math.sin(time * 2 + i) * 0.6,
+            Math.cos(angle) * wide,
+          );
+          bird.rotation.y = angle + Math.PI / 2;
+          wings.rotation.z = Math.sin(time * 12 + i * 2) * 0.55 * awake;
+        });
+      },
+    };
+  },
+
+  /** The turret looks at you. All the time. */
+  'face-tracking-laser-turret'(outline, place) {
+    const foot = model(outline, ({ add, box }) => {
+      add(new CylinderGeometry(1.8, 2.6, 1.6, 8), BLACK, [0, 0.8, 0]);
+      box(5, 0.4, 5, N.yellow, [0, 0.2, 0]);
+    });
+    const head = model(outline, ({ box }) => {
+      box(2.4, 2, 2.6, N.purple, [0, 0, 0]);
+      box(0.6, 0.6, 2.4, BLACK, [0, 0, 2.2]);
+      box(1.1, 0.8, 0.5, WHITE, [0, 1.1, 1.1]);
+      box(0.45, 0.45, 0.2, N.red, [0, 1.1, 1.45], undefined, false);
+    });
+    head.position.y = 2.7;
+    const beam = new Mesh(
+      new BoxGeometry(0.14, 0.14, 1).translate(0, 0, 0.5),
+      new MeshBasicMaterial({ color: '#ff1a1a' }),
+    );
+    beam.position.y = 2.7;
+    const dot = new Mesh(new BoxGeometry(0.4, 0.4, 0.4), beam.material);
+    const aim = new Object3D();
+    return {
+      group: new Group().add(foot, head, beam, dot),
+      move(time, awake, car) {
+        // Everything here is measured from the middle of the roof.
+        const at = { x: car.x - place.x, y: car.y + 1.5 - place.height - 0.6, z: car.z - place.z };
+        head.lookAt(car.x, car.y + 1.5, car.z);
+        aim.position.copy(head.position);
+        aim.lookAt(at.x, at.y, at.z);
+        beam.quaternion.copy(aim.quaternion);
+        beam.scale.z = Math.hypot(at.x, at.y - 2.7, at.z);
+        dot.position.set(at.x, at.y, at.z);
+        beam.visible = dot.visible = awake > 0.5 && Math.sin(time * 18) > -0.7;
+      },
+    };
+  },
+};
+
+// ---- Everybody else ---------------------------------------------------------------------------
+type Motion = 'spin' | 'bob' | 'beat' | 'hop' | 'swing' | 'fly';
+const TOPPERS: Record<string, [Motion, (kit: Kit) => void]> = {
+  // Scales that never settle.
+  imbalance: ['swing', ({ box, add }) => {
+    box(0.4, 4, 0.4, BLACK, [0, 2, 0]);
+    box(6.4, 0.4, 0.4, N.yellow, [0, 4, 0]);
+    for (const x of [-3, 3]) add(new CylinderGeometry(1.2, 0.7, 0.6, 8), x < 0 ? N.orange : N.purple, [x, 2.9, 0]);
+  }],
+  // A shrinking pile of tokens.
+  ration: ['beat', ({ add }) => {
+    for (let i = 0; i < 6; i++) add(new CylinderGeometry(1.7, 1.7, 0.5, 10), i % 2 ? N.yellow : N.orange, [Math.sin(i * 2) * 0.25, 0.3 + i * 0.6, 0]);
+  }],
+  skillbridge: ['spin', ({ box }) => {
+    box(3, 1, 3, BLACK, [0, 1.6, 0]);
+    box(5, 0.35, 5, N.blue, [0, 2.4, 0], [0, Math.PI / 4, 0]);
+    box(0.2, 1.8, 0.2, N.yellow, [2.6, 1.6, 0]);
+    box(0.5, 0.7, 0.5, N.yellow, [2.6, 0.7, 0]);
+  }],
+  paperless: ['fly', ({ box }) => {
+    box(2.6, 0.12, 3.6, WHITE, [-1, 0.25, 0], [0, 0.35, 0.35]);
+    box(2.6, 0.12, 3.6, WHITE, [1, 0.25, 0], [0, -0.35, -0.35]);
+    box(0.3, 1, 3.4, N.orange, [0, 0, 0]);
+  }],
+  geoharvest: ['hop', ({ add, box }) => {
+    add(new IcosahedronGeometry(1.7, 1), N.red, [0, 3.6, 0]);
+    add(new ConeGeometry(1.2, 2.4, 8), N.red, [0, 1.5, 0], [Math.PI, 0, 0]);
+    box(1, 1, 3.6, WHITE, [0, 3.7, 0], undefined, false);
+  }],
+  matrixii: ['beat', ({ box }) => {
+    for (let i = 0; i < 7; i++) for (let j = 0; j <= (i * 3) % 5; j++) box(0.8, 0.7, 0.8, j ? '#0f8a3c' : N.green, [(i - 3) * 1.2, 4 - j * 0.9, (i % 2) - 0.5]);
+  }],
+  'perfect-shades': ['spin', ({ add, box }) => {
+    box(0.4, 3.4, 0.4, BLACK, [0, 1.7, 0]);
+    add(new ConeGeometry(4, 1.6, 4), N.yellow, [0, 4, 0]);
+    add(new ConeGeometry(2.6, 1.2, 4), WHITE, [0, 5, 0], [0, 0.8, 0]);
+  }],
+  dekor: ['bob', ({ box }) => {
+    box(5, 1, 2.2, N.red, [0, 1, 0]);
+    box(5, 1.8, 0.7, N.red, [0, 2, -0.9]);
+    for (const x of [-2.5, 2.5]) box(0.7, 1.7, 2.4, '#c21a1a', [x, 1.3, 0]);
+    box(1.2, 1, 0.5, N.yellow, [-1.2, 1.9, -0.3], [0, 0, 0.3]);
+  }],
+  'hannah-morgan-homes': ['bob', ({ box, add }) => {
+    box(3.4, 2.4, 3, WHITE, [0, 1.2, 0]);
+    add(new ConeGeometry(3.1, 2, 4), N.blue, [0, 3.4, 0], [0, Math.PI / 4, 0]);
+    box(0.9, 1.5, 3.2, BLACK, [0, 0.75, 0], undefined, false);
+    box(0.6, 1.6, 0.6, N.red, [1.2, 3.8, 0]);
+  }],
+  // A crane that swings around.
+  'prime-real-estate': ['spin', ({ box }) => {
+    box(0.8, 5, 0.8, N.yellow, [0, 2.5, 0]);
+    box(8, 0.6, 0.6, N.yellow, [1.8, 5.2, 0]);
+    box(1.4, 1.2, 1, BLACK, [-2, 4.9, 0]);
+    box(0.12, 2, 0.12, BLACK, [5, 4, 0]);
+    box(1.4, 1, 1.4, N.blue, [5, 2.6, 0]);
+  }],
+  'stroke-prediction-model': ['beat', ({ box }) => {
+    box(2.4, 2.4, 1.4, N.red, [0, 2.2, 0], [0, 0, Math.PI / 4]);
+    for (const x of [-1, 1]) box(1.7, 1.7, 1.4, N.red, [x, 3.3, 0], [0, 0, Math.PI / 4]);
+    box(5.6, 0.3, 1.7, WHITE, [0, 2.7, 0], undefined, false);
+  }],
+  uniformers: ['spin', ({ box }) => {
+    box(2.8, 3.2, 1.2, '#22304a', [0, 2, 0]);
+    for (const x of [-1.9, 1.9]) box(1, 2, 1.1, '#22304a', [x, 2.6, 0], [0, 0, x > 0 ? 0.35 : -0.35]);
+    box(0.9, 1.3, 1.3, WHITE, [0, 3, 0], undefined, false);
+    box(0.35, 1.7, 1.4, N.pink, [0, 2.7, 0], undefined, false);
+  }],
+  // The block from the main page.
+  'abdullah-exe': ['hop', ({ box }) => {
+    box(3.6, 3.6, 3.6, N.blue, [0, 2, 0]);
+    for (const x of [-0.9, 0.9]) {
+      box(0.9, 0.9, 3.8, BLACK, [x, 2.7, 0], undefined, false);
+      box(0.35, 0.35, 4, WHITE, [x, 2.8, 0], undefined, false);
+    }
+    box(1.3, 1.4, 3.8, BLACK, [0, 0.95, 0], undefined, false);
+  }],
+  leadpulse: ['spin', ({ add, box }) => {
+    box(0.5, 2, 0.5, BLACK, [0, 1, 0]);
+    add(new CylinderGeometry(2.6, 0.8, 1.2, 10), WHITE, [0, 2.8, 0.4], [1, 0, 0]);
+    box(0.3, 0.3, 2.4, N.red, [0, 3.7, 1.4], [-0.6, 0, 0]);
+  }],
+  'al-habibi-bakery': ['spin', ({ box, add }) => {
+    add(new CylinderGeometry(2.6, 2.6, 1.2, 10), WOOD, [0, 0.7, 0]);
+    add(new CylinderGeometry(2, 2, 1.1, 10), N.pink, [0, 1.9, 0]);
+    add(new CylinderGeometry(1.3, 1.3, 1, 10), WHITE, [0, 3, 0]);
+    box(0.3, 1.1, 0.3, N.yellow, [0, 4, 0]);
+  }],
+  'supercar-app': ['spin', ({ box, add }) => {
+    add(new CylinderGeometry(3.6, 3.6, 0.5, 12), BLACK, [0, 0.3, 0]);
+    box(2.2, 0.7, 4.8, N.orange, [0, 1.2, 0]);
+    box(1.8, 0.6, 1.9, BLACK, [0, 1.8, -0.2]);
+    box(2.4, 0.2, 0.6, N.orange, [0, 2, -2.2]);
+    for (const x of [-1.1, 1.1]) for (const z of [-1.5, 1.5]) box(0.4, 0.9, 0.9, '#33304a', [x, 0.95, z]);
+  }],
+  'trivia-app': ['swing', ({ box }) => {
+    box(0.9, 0.9, 0.9, BLACK, [0, 0.6, 0]);
+    box(0.9, 1.4, 0.9, BLACK, [0, 2.1, 0]);
+    box(2, 0.9, 0.9, BLACK, [0.6, 3, 0]);
+    box(0.9, 1.6, 0.9, BLACK, [1.4, 4, 0]);
+    box(3, 0.9, 0.9, BLACK, [0.2, 5, 0]);
+    box(0.9, 1, 0.9, BLACK, [-1.2, 4.4, 0]);
+  }],
+  'dragons-knights': ['bob', ({ box, add }) => {
+    box(1.8, 1.8, 3.4, '#1fa83a', [0, 2, 0]);
+    box(1.5, 1.5, 2, N.green, [0, 3.7, 2]);
+    box(1.2, 0.6, 1.2, N.red, [0, 3.2, 3], undefined, false);
+    for (const x of [-0.5, 0.5]) {
+      box(0.35, 0.35, 0.3, N.yellow, [x, 4.1, 3], undefined, false);
+      add(new ConeGeometry(0.3, 1, 4), WHITE, [x, 4.9, 1.6]);
+    }
+    for (const x of [-2.6, 2.6]) box(3.6, 0.3, 2.2, N.purple, [x, 3.2, -0.2], [0, 0, x > 0 ? 0.5 : -0.5]);
+    box(0.9, 0.9, 2.6, '#1fa83a', [0, 1.6, -2.8], [0.3, 0, 0]);
+  }],
+  // A door that goes nowhere.
+  hallways: ['swing', ({ box }) => {
+    for (const x of [-1.6, 1.6]) box(0.6, 5, 0.8, BLACK, [x, 2.5, 0]);
+    box(3.8, 0.6, 0.8, BLACK, [0, 5.2, 0]);
+    box(2.6, 4.7, 0.3, N.red, [0, 2.5, 0.8], [0, 0.6, 0]);
+    box(0.4, 0.4, 0.8, N.yellow, [0.8, 2.4, 0.4]);
+  }],
+  bound: ['spin', ({ box }) => {
+    for (let i = 0; i < 5; i++) {
+      const turn = (i - 2) * 0.35;
+      box(1.8, 2.8, 0.16, [N.red, WHITE, N.purple, WHITE, N.blue][i]!, [-Math.sin(turn) * -2.6, 1.2 + Math.cos(turn) * 2, i * 0.22 - 0.5], [0, 0, -turn]);
+    }
+  }],
+  'creative-coding': ['spin', ({ box }) => {
+    for (let i = 0; i < 14; i++) {
+      const angle = i * 0.75;
+      const size = 1.5 - i * 0.07;
+      box(size, size, size, Object.values(N)[i % 7]!, [Math.sin(angle) * (3 - i * 0.16), 0.8 + i * 0.36, Math.cos(angle) * (3 - i * 0.16)], [angle, angle, 0]);
+    }
+  }],
+  'arduino-projects': ['bob', ({ box }) => {
+    box(6, 0.5, 4.2, '#0e7490', [0, 1, 0]);
+    box(2, 0.6, 1.4, BLACK, [0.4, 1.5, 0]);
+    box(1.4, 1, 1.4, '#c9ccd8', [-2.6, 1.6, 1]);
+    for (let i = 0; i < 8; i++) box(0.4, 0.7, 0.4, BLACK, [-1.6 + i * 0.6, 1.5, -1.7], undefined, false);
+    box(0.5, 0.9, 0.5, N.red, [2.4, 1.7, 1.2]);
+    box(0.5, 0.9, 0.5, N.green, [1.5, 1.7, 1.2]);
+  }],
+}; // prettier-ignore
+
+const MOTIONS: Record<Motion, (thing: Object3D, time: number, awake: number) => void> = {
+  spin: (thing, time) => (thing.rotation.y = time * 1.3),
+  bob(thing, time, awake) {
+    thing.position.y = awake * (0.5 + Math.sin(time * 2.6) * 0.5);
+    thing.rotation.y = Math.sin(time * 1.3) * 0.5;
+  },
+  beat: (thing, time, awake) =>
+    thing.scale.setScalar(1 + awake * Math.max(0, Math.sin(time * 6)) ** 4 * 0.22),
+  hop(thing, time, awake) {
+    const up = Math.abs(Math.sin(time * 3.4)) * awake;
+    thing.position.y = up * 2;
+    thing.scale.set(1.1 - up * 0.1, 0.88 + up * 0.14, 1.1 - up * 0.1);
+    thing.rotation.y = time * 0.8;
+  },
+  swing: (thing, time, awake) => (thing.rotation.z = Math.sin(time * 2.2) * 0.2 * awake),
+  fly(thing, time, awake) {
+    thing.position.set(
+      Math.sin(time) * 5 * awake,
+      2 + awake * 1.6 + Math.sin(time * 2) * 0.5,
+      Math.cos(time) * 5 * awake,
+    );
+    thing.rotation.set(0, time + Math.PI / 2, -0.35 * awake);
+  },
+};
+
+/** Two bright bands around the screens. */
+function neonFrame({ size, height, color }: Place) {
+  const wide = size * 2 + 0.7;
+  const tall = ((size * 2 + 0.36) * 9) / 16;
+  const bands = [height - 0.35, height - tall - 0.7].map((y) =>
+    new BoxGeometry(wide, 0.35, wide).translate(0, y, 0),
+  );
+  const frame = new Mesh(mergeGeometries(bands), new MeshBasicMaterial({ color: N[color] }));
+  return { frame, base: new Color(N[color]) };
+}
+
+export function makeBuildings(scene: Scene, outline: Material, places: Place[]) {
+  const pieces = places.flatMap((place, i) => {
+    if (place.landmark) return [];
+    const show = SHOWROOMS[place.id];
+    let group: Group;
+    let move: Move;
+    if (show) ({ group, move } = show(outline, place));
+    else {
+      const [motion, build] = TOPPERS[place.id] ?? [
+        'spin',
+        (kit: Kit) => kit.box(3, 3, 3, N[place.color], [0, 2, 0]),
+      ];
+      const thing = model(outline, build);
+      group = new Group().add(thing);
+      move = (time, awake) => MOTIONS[motion](thing, time, awake);
+    }
+    group.position.set(place.x, place.height + 0.6, place.z);
+    scene.add(group);
+    const neon = place.image ? neonFrame(place) : undefined;
+    if (neon) {
+      neon.frame.position.set(place.x, 0, place.z);
+      scene.add(neon.frame);
+    }
+    move(i, 0, { x: place.x, y: 0, z: place.z + 40 });
+    return [{ place, move, neon, awake: 0, time: i }];
+  });
+
+  return {
+    /** `calm` shows every piece finished and still. */
+    update(dt: number, car: Target, calm: boolean) {
+      for (const piece of pieces) {
+        const { place, neon } = piece;
+        const near = Math.hypot(place.x - car.x, place.z - car.z) < WAKE;
+        if (!near && piece.awake < 0.004) continue;
+        piece.awake += (Number(near) - piece.awake) * (calm ? 1 : 1 - Math.exp(-dt * 2.5));
+        if (!calm) piece.time += dt * piece.awake;
+        piece.move(piece.time, piece.awake, car);
+        const blink = calm ? 0 : Math.max(0, Math.sin(piece.time * 7)) * piece.awake * 0.6;
+        neon?.frame.material.color.copy(neon.base).lerp(LIGHT, blink);
+      }
+    },
+  };
+}
+const LIGHT = new Color('#ffffff');

@@ -49,10 +49,10 @@ Phones get lighter effects. The plain list of projects stays.
 | # | Milestone | Size | Status |
 | --- | --- | --- | --- |
 | G1 | Rally car, drift, flips, boost meter, camera, peeking block on the main page | L | Done |
-| G2 | Engine, tyre and crash sounds, horn, faint radio with 3 stations. **Stop for review** | M | Done, waiting for review |
+| G2 | Engine, tyre and crash sounds, horn, faint radio with 3 stations. **Stop for review** | M | Done |
 | G3 | Beach, harbour, bridge, tunnel, gravel hill, stunt park, breakable street things | L | Done |
 | G4 | AI traffic, people, cats, birds, day, sunset, night, rain | L | Done |
-| G5 | Buildings with their own look, big screens and showrooms. **Stop for review** | L | |
+| G5 | Buildings with their own look, big screens and showrooms. **Stop for review** | L | Done, waiting for review |
 | G6 | Minigames with medals and saved scores | L | |
 | G7 | Coins, UFO, secret doors, map, tutorial, device checks. **Stop for review** | M | |
 
@@ -66,6 +66,8 @@ Phones get lighter effects. The plain list of projects stays.
   `src/three/life-models.ts` (how they look, and the pigeons), `src/three/sky.ts` (day, sunset, night, rain, lights). T changes the sky.
   The dark theme starts at night. Phones get about half the cars, people and rain.
 - Never read a page style inside the frame loop: it cut the frame rate by 40%.
+- **Buildings:** `src/three/buildings.ts` has the roof pieces: six showrooms and one small piece for every other project.
+  A new project without its own piece gets a plain spinning block. Featured projects (`hall: true`) can be driven through, front to back.
 - `npx vite build --mode test-drive` adds `window.__car(x, y, z, heading)` to jump anywhere. The normal build leaves it out.
 - `src/three/kit.ts` merges many coloured blocks into one model with a black edge. Use it for cars, people and buildings.
 - `src/three/rally-car.ts` is the car, `src/three/effects.ts` is smoke, sparks, flames, confetti and tyre marks.

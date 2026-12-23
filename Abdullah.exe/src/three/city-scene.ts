@@ -27,9 +27,10 @@ import {
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { Font, type FontData } from 'three/addons/loaders/FontLoader.js';
 import fontData from '../assets/space-grotesk-bold.json';
-import { CELL, CITY, PARKS, PLACES, SLAB, TREES, type CityProp, type Place } from '../data/city';
+import { CELL, CITY, HALL, PARKS, PLACES, SLAB, TREES, type CityProp, type Place } from '../data/city';
 import type { Color as ColorName } from '../data/projects';
 import { WORLD_BRICKS, type Brick } from '../data/world';
+import { makeBuildings } from './buildings';
 import { makeEffects } from './effects';
 import { makeRallyCar } from './rally-car';
 import { makeStreet } from './street-models';
@@ -107,9 +108,32 @@ function bricks() {
     if (place.landmark) landmark(place, add);
     else {
       const { x, z, size, height, color } = place;
+      add(x, height, z, size * 2 + 0.8, 0.6, size * 2 + 0.8, WHITE);
+      if (place.hall) {
+        add(x, HALL, z, size * 2, height - HALL, size * 2, NEON[color]);
+        for (const side of [-1, 1]) {
+          add(x + side * (size - 0.5), 0, z, 1, HALL, size * 2, NEON[color]);
+          add(x + side * (size - 0.5), 0, z, 1.3, 0.9, size * 2 + 0.3, BLACK);
+          // Lit strips on the ceiling, a frame around the door and arrows on the floor.
+          add(x + side * 4.4, HALL - 0.35, z, 0.7, 0.3, size * 2 - 1, 'window');
+          add(x, HALL - 1, z + side * size, size * 2 + 0.3, 1.2, 0.8, BLACK);
+          for (let i = -2; i <= 2; i++) {
+            const arrow = {
+              y: 0.16,
+              z: z + i * 2.6,
+              w: 0.6,
+              h: 0.06,
+              d: 2.4,
+              color: NEON.yellow,
+              flat: true,
+            };
+            list.push({ ...arrow, x: x + side * 0.75, turn: side * -0.75 });
+          }
+        }
+        continue;
+      }
       add(x, 0, z, size * 2, height, size * 2, NEON[color]);
       add(x, 0, z, size * 2 + 0.3, 0.9, size * 2 + 0.3, BLACK);
-      add(x, height, z, size * 2 + 0.8, 0.6, size * 2 + 0.8, WHITE);
       // Doors and windows go straight through, so every side of the building gets them.
       const through = size * 2 + 0.34;
       add(x, 0, z, 2.6, 3, through, BLACK);
@@ -319,7 +343,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     });
     const width = Math.max(...lines.map((l) => l.length)) * 1.45;
     group.scale.setScalar(Math.min(1.5, (spot.size * 2.4) / width));
-    group.position.set(spot.x, spot.height + (spot.landmark ? 3.4 : 1.5), spot.z);
+    group.position.set(spot.x, spot.height + (spot.landmark ? 3.4 : 7.2), spot.z);
     scene.add(group);
     return group;
   });
@@ -340,6 +364,14 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     ]);
     mesh.position.set(spot.x, spot.height - height / 2 - 0.5, spot.z);
     scene.add(mesh);
+    if (spot.hall) {
+      // The same picture on both walls inside.
+      for (const side of [-1, 1]) {
+        const inner = new Mesh(new BoxGeometry(0.2, 5, 8.9), [picture, picture, frame, frame, frame, frame]);
+        inner.position.set(spot.x + side * (spot.size - 1.1), 3.4, spot.z);
+        scene.add(inner);
+      }
+    }
     return { spot, picture, asked: false };
   });
   function loadScreens(x: number, z: number) {
@@ -391,6 +423,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
 
   const rally = makeRallyCar(outline, font);
   scene.add(rally.car);
+  const buildings = makeBuildings(scene, outline, PLACES);
   const effects = makeEffects(scene, phone);
 
   // More than white, so windows shine at night.
@@ -420,6 +453,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     propMeshes,
     syncProp: street.sync,
     updateWorld: world.update,
+    updateBuildings: buildings.update,
     signs,
     sky,
     lamps,
