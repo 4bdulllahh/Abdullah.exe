@@ -58,6 +58,7 @@ interface Stage {
   /** Stands every loose thing in the city up again. */
   tidy: () => void;
   say: (text: string) => void;
+  onMedal: () => void;
   burst: (x: number, y: number, z: number) => void;
 }
 
@@ -78,7 +79,7 @@ function actor(prop: Prop, model: Group) {
 }
 
 /** Deliveries, stunts, bowling, football and smashing. One runs at a time. */
-export function makeGames({ scene, outline, find, car, place, tidy, say, burst }: Stage) {
+export function makeGames({ scene, outline, find, car, place, tidy, say, burst, onMedal }: Stage) {
   let best: Partial<Record<GameId, number>> = {};
   try {
     best = readBest(localStorage.getItem(STORE));
@@ -309,7 +310,10 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst }
       final > before && before
         ? `New record. It was ${before}.`
         : `Bronze ${bronze}, silver ${silver}, gold ${gold}.`;
-    if (medal) burst(car().x, 6, car().z);
+    if (medal) {
+      burst(car().x, 6, car().z);
+      onMedal();
+    }
     play(medal ? 'found' : 'land');
     result.showModal();
   }
@@ -420,6 +424,10 @@ export function makeGames({ scene, outline, find, car, place, tidy, say, burst }
     },
     get target() {
       return target;
+    },
+    /** Games with at least bronze. */
+    get medals() {
+      return GAMES.filter((g) => medalFor(g, best[g.id] ?? 0)).length;
     },
     stop,
     /** A loose thing in the city was hit. */

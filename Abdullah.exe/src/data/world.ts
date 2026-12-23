@@ -231,6 +231,24 @@ for (const side of [-1, 1]) {
   wall(0, -6, side * (EDGE + 1), EDGE * 2 + 4, 10, 2, N.pink);
 }
 
+/** Shows up at night. Its beam takes the car up. */
+export const UFO = { x: -196, z: 84, y: 15, reach: 4.5 };
+
+/** Tunnels painted on the wall at both ends of the world. They work anyway. */
+export const PORTAL = { z: -90, half: 4.5 };
+// Tunnels painted on the walls at both ends, with a road that leads nowhere.
+for (const side of [-1, 1]) {
+  const x = side * (EDGE - 0.1);
+  show(x, -1, PORTAL.z, 0.5, 8.6, 12, N.orange);
+  show(x - side * 0.2, -1, PORTAL.z, 0.5, 7.4, 9, BLACK);
+  for (let i = 0; i < 3; i++)
+    show(x - side * 0.35, 0.6 + i * 1.6, PORTAL.z, 0.5, 1 - i * 0.25, 0.7 - i * 0.18, WHITE);
+}
+/** High over a crossing. The UFO puts cars down here. */
+export const SKY_DECK = { x: -51, z: -51, top: 46 };
+wall(SKY_DECK.x, SKY_DECK.top - 2, SKY_DECK.z, 24, 2, 24, 'cloud');
+show(SKY_DECK.x, SKY_DECK.top - 4, SKY_DECK.z, 16, 2, 16, 'cloud');
+
 // Tunnel: walls that hold the hill back, a roof with lights, and a painted gate at both ends.
 let wasCovered = false;
 for (let z = HILL.z - HILL.radius + 1.5; z < HILL.z + HILL.radius; z += TILE) {
@@ -462,7 +480,10 @@ for (let i = 0, placed = 0; i < 900 && placed < 120; i++) {
   const z = -118 + chance(i * 3 + 2) * (EDGE + 112);
   const clear = [0, 4, -4].every((dx) => [0, 4, -4].every((dz) => surfaceAt(x + dx, z + dz) === 'grass'));
   const taken = WORLD_BOXES.some((b) => Math.abs(b.x - x) < b.w + 5 && Math.abs(b.z - z) < b.d + 5);
-  if (!clear || taken || inCut(x, z) || Math.abs(x - TUNNEL.x) < 11) continue;
+  const secret = Math.hypot(x - UFO.x, z - UFO.z) < 12 || (Math.abs(z - PORTAL.z) < 10 && Math.abs(x) > 205);
+  // Nothing may stand in the run-up to the stunt park.
+  const runUp = z > TOWN && z < 145 && Math.abs(x) < 100;
+  if (!clear || taken || secret || runUp || inCut(x, z) || Math.abs(x - TUNNEL.x) < 11) continue;
   if (placed++ % 6) tree(x, z, i);
   else {
     const y = terrainAt(x, z, 99);

@@ -18,6 +18,8 @@ type Sound =
   | 'letter'
   | 'clang'
   | 'splash'
+  | 'coin'
+  | 'ufo'
   | 'beep'
   | 'meow'
   | 'hop'
@@ -52,10 +54,14 @@ function tone(
   to: number,
   length: number,
   gain: number,
+  delay = 0,
 ) {
-  const now = audio.currentTime;
+  const now = audio.currentTime + delay;
   const voice = new OscillatorNode(audio, { type, frequency: from });
   const volume = new GainNode(audio, { gain });
+  // Without a fixed start, a slide with a delay would begin too early.
+  voice.frequency.setValueAtTime(from, now);
+  volume.gain.setValueAtTime(gain, now);
   voice.frequency.exponentialRampToValueAtTime(to, now + length);
   volume.gain.exponentialRampToValueAtTime(0.001, now + length);
   voice.connect(volume).connect(output!);
@@ -155,6 +161,12 @@ export function play(sound: Sound, step = 0, force = 1) {
   if (sound === 'hop') tone(audio, 'triangle', 420 + Math.random() * 260, 900, 0.12, 0.2);
   if (sound === 'flutter')
     for (let i = 0; i < 3; i++) noise(audio, 'bandpass', 900 + i * 300, 500, 0.12 + i * 0.07, 0.14);
+  if (sound === 'coin') {
+    tone(audio, 'square', 988, 988, 0.07, 0.12);
+    tone(audio, 'square', 1319, 1319, 0.28, 0.12, 0.07);
+  }
+  if (sound === 'ufo')
+    for (let i = 0; i < 8; i++) tone(audio, 'sine', 300 + i * 90, 700 + i * 90, 0.4, 0.2, i * 0.4);
   if (sound === 'splash') {
     noise(audio, 'lowpass', 2400, 260, 0.6, 0.7);
     noise(audio, 'bandpass', 3600, 1200, 0.3, 0.25);

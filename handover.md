@@ -22,21 +22,21 @@ carry on with the next milestone. The plan below is approved, including pushing 
 
 ## Milestones
 
-| # | Milestone | Size | Status |
-| --- | --- | --- | --- |
-| M1 | Contact form really sends | S | Done, delivery is slow |
-| M2 | Vite and TypeScript base, same look | M | Done |
-| M3 | All projects in one list, plus the new ones | M | Done |
-| M4 | Design base: 3D blocks, light and dark | M | Done |
-| M5 | Cursor, leaning buttons, smooth scroll, loading screen | M | Done |
-| M6 | Smashable 3D headline. **Stop for review** | M | Done |
-| M7 | Main page shortened | M | Done |
-| M8 | Works page | M | Done |
-| M9 | About, Skills and Logs | M | Done |
-| M10 | Sound switch and 404 page. **Stop for review** | S | Done |
-| M11 | Game: city, car, controls | M | Done |
-| M12 | Game: buildings, landmarks, clue. **Stop for review** | M | Done |
-| M13 | Device checks, speed, accessibility, icon, share image, README | M | Done |
+| #   | Milestone                                                      | Size | Status                 |
+| --- | -------------------------------------------------------------- | ---- | ---------------------- |
+| M1  | Contact form really sends                                      | S    | Done, delivery is slow |
+| M2  | Vite and TypeScript base, same look                            | M    | Done                   |
+| M3  | All projects in one list, plus the new ones                    | M    | Done                   |
+| M4  | Design base: 3D blocks, light and dark                         | M    | Done                   |
+| M5  | Cursor, leaning buttons, smooth scroll, loading screen         | M    | Done                   |
+| M6  | Smashable 3D headline. **Stop for review**                     | M    | Done                   |
+| M7  | Main page shortened                                            | M    | Done                   |
+| M8  | Works page                                                     | M    | Done                   |
+| M9  | About, Skills and Logs                                         | M    | Done                   |
+| M10 | Sound switch and 404 page. **Stop for review**                 | S    | Done                   |
+| M11 | Game: city, car, controls                                      | M    | Done                   |
+| M12 | Game: buildings, landmarks, clue. **Stop for review**          | M    | Done                   |
+| M13 | Device checks, speed, accessibility, icon, share image, README | M    | Done                   |
 
 ## Game overhaul (approved, push each milestone to `main`)
 
@@ -46,15 +46,15 @@ and drifting, bowling, car football and smashing. No races. AI cars drive around
 a big screen, and the 6 best can be driven into. The city gets traffic, people, day, night, rain, new areas and secrets.
 Phones get lighter effects. The plain list of projects stays.
 
-| # | Milestone | Size | Status |
-| --- | --- | --- | --- |
-| G1 | Rally car, drift, flips, boost meter, camera, peeking block on the main page | L | Done |
-| G2 | Engine, tyre and crash sounds, horn, faint radio with 3 stations. **Stop for review** | M | Done |
-| G3 | Beach, harbour, bridge, tunnel, gravel hill, stunt park, breakable street things | L | Done |
-| G4 | AI traffic, people, cats, birds, day, sunset, night, rain | L | Done |
-| G5 | Buildings with their own look, big screens and showrooms. **Stop for review** | L | Done |
-| G6 | Minigames with medals and saved scores | L | Done |
-| G7 | Coins, UFO, secret doors, map, tutorial, device checks. **Stop for review** | M | |
+| #   | Milestone                                                                             | Size | Status                   |
+| --- | ------------------------------------------------------------------------------------- | ---- | ------------------------ |
+| G1  | Rally car, drift, flips, boost meter, camera, peeking block on the main page          | L    | Done                     |
+| G2  | Engine, tyre and crash sounds, horn, faint radio with 3 stations. **Stop for review** | M    | Done                     |
+| G3  | Beach, harbour, bridge, tunnel, gravel hill, stunt park, breakable street things      | L    | Done                     |
+| G4  | AI traffic, people, cats, birds, day, sunset, night, rain                             | L    | Done                     |
+| G5  | Buildings with their own look, big screens and showrooms. **Stop for review**         | L    | Done                     |
+| G6  | Minigames with medals and saved scores                                                | L    | Done                     |
+| G7  | Coins, UFO, secret doors, map, tutorial, device checks. **Stop for review**           | M    | Done, waiting for review |
 
 - **Controls:** one button (Space) jumps, drifts when steering at speed, and flips in the air. Shift boosts, C changes the camera.
 - **Sound:** `src/three/car-audio.ts` is the engine, tyres and wind (`LOUD` sets the volumes), `src/lib/gearbox.ts` the pretend gears,
@@ -68,6 +68,9 @@ Phones get lighter effects. The plain list of projects stays.
 - Never read a page style inside the frame loop: it cut the frame rate by 40%.
 - **Buildings:** `src/three/buildings.ts` has the roof pieces: six showrooms and one small piece for every other project.
   A new project without its own piece gets a plain spinning block. Featured projects (`hall: true`) can be driven through, front to back.
+- **Secrets:** `src/data/secrets.ts` has the 24 coins and the painted tunnels, `src/three/secrets.ts` draws the coins and the UFO
+  (only at night, over the farm). Coins are saved by their place in the list under `city-coins`, so only add new ones at the end.
+  Every place, medal and coin together make 100%, which turns the car gold. P opens the map. First-visit tips: `city-tips`.
 - **Minigames:** `src/lib/games.ts` has the rules, times and medals, `src/three/minigames.ts` runs and draws them. Best scores are saved
   in the browser under `city-games`. Combos also count while driving around freely. G opens the menu.
 - `npx vite build --mode test-drive` adds `window.__car(x, y, z, heading)` to jump anywhere. The normal build leaves it out.

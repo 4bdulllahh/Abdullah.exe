@@ -11,7 +11,8 @@ import {
   type CityProp,
   type Place,
 } from '../data/city';
-import { EDGE, SEA, areaAt, covered, inCut, surfaceAt, terrainAt, type Surface } from '../data/world';
+import { AREAS, EDGE, SEA, areaAt, covered, inCut, surfaceAt, terrainAt, type Surface } from '../data/world';
+import { COINS, coinArea, throughPortal } from '../data/secrets';
 import { forwardSpeed, groundAt, makeCar, stepCar, stepProps, type Input } from '../lib/car';
 import { makeCrowd, startle, stepCrowd } from '../lib/crowd';
 import { reduceMotion } from '../lib/motion';
@@ -23,6 +24,7 @@ import { NEON, makeScene } from './city-scene';
 import { makeLife } from './life-models';
 import { makeGames } from './minigames';
 import { makeRadio } from './radio';
+import { goldPlate, makeSecrets } from './secrets';
 
 const STEP = 1 / 120;
 const KEYS: Record<string, 'up' | 'down' | 'left' | 'right' | 'boost' | 'jump'> = {
@@ -100,7 +102,8 @@ export function startCity(root: HTMLElement) {
   const found = readFound();
 
   // ---- Controls -----------------------------------------------------------------------------
-  const busy = () => list.open || games.open || !driving;
+  const atlas = find<HTMLDialogElement>('atlas');
+  const busy = () => list.open || atlas.open || games.open || !driving;
   window.addEventListener('keydown', (event) => {
     if (busy() || event.ctrlKey || event.metaKey || event.altKey) return;
     // Keyboard users can still tab to the buttons and press them.
@@ -112,6 +115,7 @@ export function startCity(root: HTMLElement) {
     }
     if (event.code === 'KeyR') reset();
     if (event.code === 'KeyG') games.showMenu();
+    if (event.code === 'KeyP') openAtlas();
     if (event.code === 'KeyC') nextView();
     if (event.code === 'KeyM') tune();
     if (event.code === 'KeyT') nextSky();
@@ -346,10 +350,16 @@ export function startCity(root: HTMLElement) {
       held.clear();
     },
     tidy: resetProps,
+    onMedal: () => checkAll(),
     say,
     burst: (x, y, z) => burst(x, y, z),
   });
   find('open-games').addEventListener('click', () => games.showMenu());
+  const secrets = makeSecrets(scene, view.outline, (count, { x, y, z }) => {
+    say(count === COINS.length ? 'ALL COINS FOUND!' : `COIN ${count} / ${COINS.length}`);
+    burst(x, y, z);
+    checkAll();
+  });
 
   // ---- Finding places -----------------------------------------------------------------------
   const card = find('card');
@@ -400,6 +410,7 @@ export function startCity(root: HTMLElement) {
     if (found.has(place.id)) return;
     found.add(place.id);
     showCount();
+    checkAll();
     burst(place.x, place.height, place.z);
     play('found');
     try {
@@ -431,8 +442,6 @@ export function startCity(root: HTMLElement) {
   }
 
   // ---- Map ----------------------------------------------------------------------------------
-  const map = find<HTMLCanvasElement>('map');
-  const pen = map.getContext('2d')!;
   const MAP_COLORS: Record<Surface, string> = {
     road: '#121212',
     concrete: '#3a3a3a',
@@ -452,8 +461,12 @@ export function startCity(root: HTMLElement) {
       earth.fillRect(i, j, 1, 1);
     }
   }
-  function drawMap() {
-    const size = map.width;
+  function drawMap(map: HTMLCanvasElement) {
+    const pen = map.getContext('2d')!;
+    // Everything below is measured for a map of this size.
+    const size = 320;
+    pen.setTransform(map.width / size, 0, 0, map.width / size, 0, 0);
+    pen.imageSmoothingEnabled = false;
     // The start looks along +z with +x on the left, so both axes are flipped to match the view.
     const at = (v: number) => size / 2 - (v / EDGE) * (size / 2);
     pen.drawImage(mapLand, 0, 0, size, size);
@@ -489,6 +502,120 @@ export function startCity(root: HTMLElement) {
     pen.fill();
     pen.stroke();
     pen.restore();
+  }
+
+  const smallMap = find<HTMLCanvasElement>('map');
+
+  /** The big map, with everything there is to find. Coins only give away their area. */
+  function openAtlas() {
+    held.clear();
+    const big = find<HTMLCanvasElement>('big-map');
+    drawMap(big);
+    const pen = big.getContext('2d')!;
+    pen.font = '700 9px "Space Grotesk", sans-serif';
+    pen.textAlign = 'center';
+    for (const {
+      name,
+      at: [x1, z1, x2, z2],
+    } of AREAS) {
+      const [x, y] = [160 - ((x1 + x2) / 2 / EDGE) * 160, 160 - ((z1 + z2) / 2 / EDGE) * 160];
+      const wide = pen.measureText(name).width + 8;
+      const left = Math.max(2, Math.min(318 - wide, x - wide / 2));
+      pen.fillStyle = '#fbff48';
+      pen.fillRect(left, y - 7, wide, 13);
+      pen.fillStyle = '#121212';
+      pen.fillText(name, left + wide / 2, y + 3);
+    }
+    const row = (name: string, done: number, all: number) => {
+      const item = document.createElement('li');
+      item.className = 'flex justify-between gap-4 border-b-2 border-line py-1 font-mono text-sm';
+      const label = document.createElement('span');
+      label.textContent = name;
+      const value = document.createElement('b');
+      value.textContent = `${done} / ${all}`;
+      item.append(label, value);
+      if (done === all) item.classList.add('bg-neo-green', 'px-2', 'text-black');
+      return item;
+    };
+    const areas = [...new Set(COINS.map(coinArea))];
+    find('progress').replaceChildren(
+      row('Places', found.size, PLACES.length),
+      row('Medals', games.medals, GAMES.length),
+      row('Coins', secrets.taken.size, COINS.length),
+    );
+    find('coin-areas').replaceChildren(
+      ...areas.map((area) => {
+        const mine = COINS.flatMap((coin, i) => (coinArea(coin) === area ? [i] : []));
+        return row(area, mine.filter((i) => secrets.taken.has(i)).length, mine.length);
+      }),
+    );
+    find('percent').textContent = `${Math.floor(doneShare() * 100)}%`;
+    atlas.showModal();
+  }
+  find('open-map').addEventListener('click', openAtlas);
+  find('close-atlas').addEventListener('click', () => atlas.close());
+  atlas.addEventListener('close', () => canvas.focus());
+
+  const doneShare = () =>
+    (found.size + games.medals + secrets.taken.size) / (PLACES.length + GAMES.length + COINS.length);
+  let golden = false;
+  /** Everything found: the car turns to gold, now and on every later visit. */
+  function checkAll(quiet = false) {
+    if (golden || doneShare() < 1) return;
+    golden = true;
+    goldPlate(view.rally.car);
+    if (quiet) return;
+    say('100%! GOLDEN CAR');
+    play('found');
+    for (let i = 0; i < 3; i++) burst(car.x + spread(20), 12, car.z + spread(20));
+  }
+
+  // ---- Tips ---------------------------------------------------------------------------------
+  /** Shown one after another on the first visit. Each one goes away when you do it. */
+  const tips: { text: string; done: () => boolean }[] = [
+    {
+      text: phone ? 'Push your thumb up to drive' : 'Hold W or the up arrow to drive',
+      done: () => Math.hypot(car.vx, car.vz) > 14,
+    },
+    {
+      text: phone ? 'Hold JUMP in a corner to drift' : 'Hold SPACE in a corner to drift',
+      done: () => car.drifting,
+    },
+    {
+      text: phone ? 'Drifting fills your BOOST. Use it!' : 'Drifting fills your boost. Hold SHIFT!',
+      done: () => car.boosting,
+    },
+    {
+      text: phone
+        ? 'GAMES has five minigames. Tap the map for secrets'
+        : 'G has five minigames, P has the map and secrets',
+      done: () => tipAge > 7,
+    },
+  ];
+  let tip = 0;
+  let tipAge = 0;
+  try {
+    tip = localStorage.getItem('city-tips') ? tips.length : 0;
+  } catch {
+    // Storage is blocked. The tips simply come back next time.
+  }
+  function showTips(dt: number) {
+    const box = find('tip');
+    tipAge += dt;
+    const current = tips[tip];
+    box.hidden = !current || games.active || card.classList.contains('is-up');
+    if (!current) return;
+    if (box.textContent !== current.text) box.textContent = current.text;
+    // Every tip stays long enough to be read.
+    if (tipAge < 1.5 || !current.done()) return;
+    tip++;
+    tipAge = 0;
+    if (tip < tips.length) return;
+    try {
+      localStorage.setItem('city-tips', 'done');
+    } catch (error) {
+      console.warn('The tips could not be saved:', error);
+    }
   }
 
   // ---- Drawing ------------------------------------------------------------------------------
@@ -769,11 +896,13 @@ export function startCity(root: HTMLElement) {
       },
       __where: () => ({ ...car }),
       __life: { traffic, crowd },
+      __ids: () => PLACES.map((p) => p.id),
       __target: () => games.target,
       __ball: () => games.ball.x,
     });
   }
 
+  checkAll(true);
   let last = performance.now();
   let left = 0;
   let frames = 0;
@@ -796,7 +925,7 @@ export function startCity(root: HTMLElement) {
       left -= STEP;
       const wasGrounded = car.grounded;
       const fall = -car.vy;
-      const bump = stepCar(car, input, CITY, STEP);
+      const bump = secrets.carry(car, STEP) ? 0 : stepCar(car, input, CITY, STEP);
       if (bump > 14) crashed = true;
       games.step(STEP, car);
       let knock = 0;
@@ -868,6 +997,25 @@ export function startCity(root: HTMLElement) {
     if (!reduceMotion) view.updateWorld(now / 1000);
 
     if (driving) watchGround();
+    if (driving) {
+      if (secrets.update(now / 1000, sky.name === 'NIGHT', car)) {
+        games.stop();
+        say('BEAM ME UP');
+      }
+      const other = throughPortal(car);
+      if (other !== undefined) {
+        // The camera jumps along, so it looks like one long tunnel.
+        eye.x += other - car.x;
+        look.x += other - car.x;
+        car.x = other;
+        // The name of the area would cover the joke.
+        area = areaAt(car.x, car.z);
+        trail.length = 0;
+        play('whoosh');
+        say('IT WAS PAINT!');
+      }
+      showTips(dt);
+    }
     drawCar(dt, input);
     moveCamera(dt);
     view.effects.update(dt * pace);
@@ -928,7 +1076,7 @@ export function startCity(root: HTMLElement) {
           dt,
         );
       }
-      if (frames % 3 === 0) drawMap();
+      if (frames % 3 === 0) drawMap(smallMap);
     }
     if (frames % 20 === 0) view.loadScreens(driving ? car.x : 0, driving ? car.z : 0);
     renderer.render(scene, camera);

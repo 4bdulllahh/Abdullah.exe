@@ -39,7 +39,7 @@
             <li><b>Space</b> jumps. In a corner it drifts, in the air it flips</li>
             <li><b>Shift</b> boosts. Drifts, jumps and flips fill it up</li>
             <li><b>C</b> camera, <b>H</b> horn, <b>M</b> radio, <b>T</b> weather</li>
-            <li><b>G</b> minigames</li>
+            <li><b>G</b> minigames, <b>P</b> map and progress</li>
             <li><b>Enter</b> opens the building next to you</li>
             <li><b>R</b> puts everything back</li>
           </ul>
@@ -75,11 +75,24 @@
 
       <div id="city-hud" hidden>
         <div class="absolute top-24 left-4 w-24 border-4 border-line bg-neo-black shadow-hard-sm md:w-40">
-          <canvas id="city-map" width="320" height="320" aria-hidden="true" class="block w-full"></canvas>
-          <p class="bg-neo-yellow px-2 py-1 text-center font-mono text-xs font-bold md:text-sm">
+          <button
+            id="city-open-map"
+            type="button"
+            aria-label="Open the big map and your progress"
+            class="cursor-hover block w-full"
+          >
+            <canvas id="city-map" width="320" height="320" aria-hidden="true" class="block w-full"></canvas>
+          </button>
+          <p class="bg-neo-yellow px-2 py-1 text-center font-mono text-xs font-bold text-black md:text-sm">
             <span id="city-count" role="status"></span> FOUND
           </p>
         </div>
+        <p
+          id="city-tip"
+          hidden
+          role="status"
+          class="pointer-events-none absolute bottom-8 left-1/2 w-max max-w-[calc(100%-2rem)] -translate-x-1/2 border-4 border-black bg-white px-4 py-2 text-center font-mono text-sm font-bold text-black shadow-hard-sm md:text-lg pointer-coarse:bottom-36 [@media(max-height:500px)]:bottom-4! [@media(max-height:500px)]:max-w-md"
+        ></p>
         <div
           class="absolute top-24 right-4 grid gap-3 [@media(max-height:500px)]:grid-cols-2 [@media(max-height:500px)]:gap-2"
         >
@@ -224,6 +237,43 @@
         </div>
       </div>
 
+      <dialog
+        id="city-atlas"
+        aria-label="Map and progress"
+        data-lenis-prevent
+        class="m-auto max-h-[85dvh] w-[min(60rem,calc(100%-2rem))] overflow-y-auto border-4 border-line bg-paper p-5 text-ink backdrop:bg-black/70 md:p-8"
+      >
+        <div class="mb-5 flex items-center justify-between gap-4">
+          <h2 class="text-3xl font-black uppercase md:text-5xl">Map <span id="city-percent"></span></h2>
+          <button
+            id="city-close-atlas"
+            type="button"
+            class="cursor-hover press border-2 border-line bg-neo-pink px-3 py-2 font-mono text-sm font-bold text-black shadow-hard-sm"
+          >
+            CLOSE
+          </button>
+        </div>
+        <div class="grid gap-6 md:grid-cols-[3fr_2fr]">
+          <canvas
+            id="city-big-map"
+            width="960"
+            height="960"
+            role="img"
+            aria-label="Map of the city and everything around it"
+            class="block w-full border-4 border-line"
+          ></canvas>
+          <div>
+            <h3 class="mb-1 text-xl font-black uppercase">Your progress</h3>
+            <ul id="city-progress" class="mb-5"></ul>
+            <h3 class="mb-1 text-xl font-black uppercase">Coins by area</h3>
+            <ul id="city-coin-areas" class="mb-5"></ul>
+            <p class="font-mono text-sm">
+              The round dots on the map are minigames. Strange lights were seen over the farm at night. And
+              not every painted wall is a wall.
+            </p>
+          </div>
+        </div>
+      </dialog>
       <dialog
         id="city-games"
         aria-label="Minigames"

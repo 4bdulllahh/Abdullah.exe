@@ -104,7 +104,7 @@ function pigeon({ box }: Kit) {
 }
 
 /** Draws many copies of one model in two calls. */
-function copies(scene: Scene, model: Group, count: number) {
+export function copies(scene: Scene, model: Group, count: number) {
   const meshes = model.children.map((part) => {
     const { geometry, material } = part as Mesh;
     const mesh = new InstancedMesh(geometry, material, count);
