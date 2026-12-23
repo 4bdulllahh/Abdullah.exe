@@ -32,7 +32,7 @@ carry on with the next milestone. The plan below is approved, including pushing 
 | M6 | Smashable 3D headline. **Stop for review** | M | Done, waiting for review |
 | M7 | Main page shortened | M | Done |
 | M8 | Works page | M | Done |
-| M9 | About, Skills and Logs | M | |
+| M9 | About, Skills and Logs | M | Done |
 | M10 | Sound switch and 404 page. **Stop for review** | S | |
 | M11 | Game: city, car, controls | M | |
 | M12 | Game: buildings, landmarks, clue. **Stop for review** | M | |

@@ -173,7 +173,7 @@ Self-taught software engineer and Full Stack Developer based in the United Arab 
 ## Professional Milestone Log
 
 ### Full Stack Developer | Self-Employed (Dec 2025 - Present)
-- Assumes complete product ownership across full product life cycles—translating initial mockups into deployment-ready backend logic and custom client application instances.
+- Assumes complete product ownership across full product life cycles: translating initial mockups into deployment-ready backend logic and custom client application instances.
 - Manages client-facing feedback structures, version-control pipelines, and production release windows independently.
 
 ### Web Developer | Freelancer (Jun 2023 - Dec 2025)

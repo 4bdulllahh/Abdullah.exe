@@ -684,7 +684,75 @@ body {
    ========================================================================== */
 .skill-bar-fill {
   width: 0;
+  --side: #6b6b6b;
+  --depth: 6px;
+  @apply extrude;
   transition: width 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Big page titles: the letters drop in one by one, then hop when touched (see ui/hop.ts). */
+.hop {
+  display: inline-block;
+  animation: boot-drop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: calc(0.15s + var(--i) * 0.04s);
+}
+
+/* The fact sheet on the About page types itself out, one line at a time. */
+.terminal > div:nth-child(2) {
+  --line-delay: 0.3s;
+}
+.terminal > div:nth-child(3) {
+  --line-delay: 0.6s;
+}
+.terminal > div:nth-child(4) {
+  --line-delay: 0.9s;
+}
+.terminal > div:nth-child(5) {
+  --line-delay: 1.2s;
+}
+.terminal > div:nth-child(6) {
+  --line-delay: 1.5s;
+}
+.terminal > div:nth-child(7) {
+  --line-delay: 1.8s;
+}
+.terminal > div:nth-child(8) {
+  --line-delay: 2.1s;
+}
+.terminal > div:nth-child(9) {
+  --line-delay: 2.4s;
+}
+.terminal.active > div > span {
+  animation: type 0.45s steps(22) both;
+  animation-delay: var(--line-delay, 0s);
+}
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* The timeline on the Logs page fills with green as you scroll past it. */
+@supports (animation-timeline: view()) {
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -8px;
+    width: 12px;
+    border: 3px solid var(--line);
+    background-color: var(--color-neo-green);
+    transform-origin: top;
+    animation: fill linear both;
+    animation-timeline: view();
+    animation-range: cover 25% cover 75%;
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
 }
 
 /* ==========================================================================
