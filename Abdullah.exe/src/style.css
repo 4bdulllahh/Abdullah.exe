@@ -720,29 +720,6 @@ body {
   }
 }
 
-/* The timeline on the Logs page fills with green as you scroll past it. */
-@supports (animation-timeline: view()) {
-  .timeline::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -8px;
-    width: 12px;
-    border: 3px solid var(--line);
-    background-color: var(--color-neo-green);
-    transform-origin: top;
-    animation: fill linear both;
-    animation-timeline: view();
-    animation-range: cover 25% cover 75%;
-  }
-}
-@keyframes fill {
-  from {
-    transform: scaleY(0);
-  }
-}
-
 /* ==========================================================================
    MOBILE MENU
    ========================================================================== */
@@ -1779,6 +1756,512 @@ html:not(.js) :is(#list-toggle, .street-arrows, .street-road) {
   #street {
     gap: 18px;
   }
+}
+
+/* A lift that stops where you are reading (ui/lift.ts), on the About and Logs pages. */
+.lift {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 4px;
+  margin: 0 !important;
+}
+.lift-rope {
+  position: absolute;
+  inset: 0 -4px;
+  border: 3px solid var(--line);
+  background-color: var(--color-neo-green);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.lift-cab {
+  position: absolute;
+  top: 0;
+  left: -18px;
+  z-index: 2;
+  width: 40px;
+}
+.lift-cab,
+.lift-rope {
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.lift-cab svg {
+  display: block;
+  width: 40px;
+  height: 52px;
+}
+.js [data-lift] > p {
+  opacity: 0.65;
+  transition: opacity 0.4s;
+}
+.js [data-lift] > p.is-read {
+  opacity: 1;
+}
+/* Every entry on the Logs page is a floor of a building that is still growing. */
+.timeline::before {
+  position: absolute;
+  top: -58px;
+  left: -30px;
+  width: 150px;
+  height: 58px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 58'%3E%3Cg fill='%23ff9f1c' stroke='%23000' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M20 58V6h16v52z'/%3E%3Cpath d='M4 14h142v11H4z'/%3E%3Cpath d='M4 14h18v20H4z' fill='%23121212'/%3E%3Cpath d='M130 25v14' fill='none'/%3E%3Cpath d='M118 39h24v14h-24z' fill='%23ff2a2a'/%3E%3C/g%3E%3C/svg%3E")
+    no-repeat;
+  content: '';
+}
+[data-lift] > .reveal > div:last-child {
+  transition: --depth 0.3s;
+}
+[data-lift] > .is-read > div:first-child {
+  background-color: var(--color-neo-green);
+}
+@media (min-width: 1024px) {
+  /* Two columns inside an entry: the story on the left, what I did on the right. */
+  .timeline > .reveal > div:last-child:has(details) {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: 3rem;
+  }
+  .timeline > .reveal > div:last-child:has(details) > :first-child {
+    grid-column: 1 / -1;
+  }
+  .timeline > .reveal details {
+    grid-row: 2 / span 4;
+    grid-column: 2;
+  }
+}
+
+/* The small scenes on the About page. They only move while they are in sight (ui/about.ts). */
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+  border: 4px solid var(--line);
+  overflow: hidden;
+}
+.scene:not(.is-playing) *,
+.scene:not(.is-playing) {
+  animation-play-state: paused !important;
+}
+.scene .pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scene-pop 6s infinite;
+}
+.scene .p2 {
+  animation-delay: 2.25s;
+}
+.scene .p3 {
+  animation-delay: 3s;
+}
+.scene .p4 {
+  animation-delay: 5.25s;
+}
+.scene .pulse {
+  offset-path: path('M60 32H260V98H60Z');
+  animation: scene-round 6s linear infinite;
+}
+@keyframes scene-round {
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes scene-pop {
+  0% {
+    scale: 1.35;
+    rotate: -8deg;
+  }
+  9%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+.wall-left {
+  animation: scene-left 5s cubic-bezier(0.6, 0, 0.3, 1) infinite alternate;
+}
+.wall-right {
+  animation: scene-right 5s cubic-bezier(0.6, 0, 0.3, 1) infinite alternate;
+}
+.mush,
+.gem {
+  transform-origin: 160px 64px;
+  animation: scene-mush 5s cubic-bezier(0.6, 0, 0.3, 1) infinite alternate;
+}
+.gem {
+  animation-name: scene-gem;
+}
+@keyframes scene-left {
+  70%,
+  100% {
+    transform: translateX(66px);
+  }
+}
+@keyframes scene-right {
+  70%,
+  100% {
+    transform: translateX(-66px);
+  }
+}
+@keyframes scene-mush {
+  0% {
+    transform: scale(1.7, 0.8);
+  }
+  55% {
+    transform: scale(0.7, 1.4);
+    opacity: 1;
+  }
+  64%,
+  100% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes scene-gem {
+  0%,
+  58% {
+    transform: scale(0);
+  }
+  74% {
+    transform: scale(1.35);
+  }
+  84%,
+  100% {
+    transform: scale(1.1);
+  }
+}
+.rise {
+  animation: scene-rise 3.4s cubic-bezier(0.5, 0, 0.3, 1) infinite alternate;
+}
+.star {
+  transform-origin: 160px 32px;
+  animation: roof-sway 1.6s ease-in-out infinite alternate;
+}
+@keyframes scene-rise {
+  from {
+    transform: translateY(34px);
+  }
+  80%,
+  to {
+    transform: translateY(2px);
+  }
+}
+.ridge.far {
+  animation: scene-walk 26s linear infinite;
+}
+.ridge.near {
+  animation: scene-walk 9s linear infinite;
+}
+@keyframes scene-walk {
+  to {
+    transform: translateX(-160px);
+  }
+}
+.hiker {
+  animation: scene-step 0.35s ease-in-out infinite alternate;
+}
+.hiker .leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: scene-leg 0.7s ease-in-out infinite alternate;
+}
+.hiker .leg.b {
+  animation-delay: -0.7s;
+}
+@keyframes scene-step {
+  to {
+    transform: translateY(-3px);
+  }
+}
+@keyframes scene-leg {
+  from {
+    rotate: 32deg;
+  }
+  to {
+    rotate: -32deg;
+  }
+}
+.scene .ball {
+  offset-path: path('M40 62L160 12L280 70L160 118L40 40L160 118L280 50L160 12Z');
+  offset-rotate: 0deg;
+  animation: scene-round 5s linear infinite;
+}
+.scene .bat {
+  animation: scene-bat 2.5s ease-in-out infinite alternate;
+}
+.scene .bat.right {
+  animation-direction: alternate-reverse;
+}
+@keyframes scene-bat {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(-16px);
+  }
+}
+#music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2%;
+  aspect-ratio: 320 / 130;
+  padding: 0 4%;
+  background-color: #121212;
+}
+#music-bars i {
+  flex: 1;
+  height: 80%;
+  border: 3px solid #000;
+  border-bottom: 0;
+  background-color: var(--color-neo-green);
+  transform-origin: bottom;
+  animation: scene-bar 0.9s ease-in-out infinite alternate;
+}
+#music-bars i:nth-child(3n) {
+  background-color: var(--color-neo-pink);
+  animation-duration: 0.65s;
+}
+#music-bars i:nth-child(3n + 1) {
+  background-color: var(--color-neo-yellow);
+  animation-duration: 1.15s;
+}
+#music-bars i:nth-child(even) {
+  animation-delay: -0.5s;
+}
+#music-bars i:nth-child(5n) {
+  animation-delay: -0.8s;
+}
+@keyframes scene-bar {
+  from {
+    transform: scaleY(0.18);
+  }
+}
+#turret-head {
+  transform-origin: 160px 73px;
+  rotate: 24deg;
+  transition: rotate 0.25s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.laser {
+  animation: scene-laser 1.2s steps(2, jump-none) infinite;
+}
+@keyframes scene-laser {
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* The photo: the signal drops bar by bar, then the ideas come. */
+.no-signal {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 96px;
+  fill: #33ff57;
+}
+.active .no-signal g path {
+  animation: no-signal 1s steps(1) both;
+  animation-delay: calc(1.2s + var(--i, 0) * 0.45s);
+}
+.no-signal g path:nth-child(3) {
+  --i: 1;
+}
+.no-signal g path:nth-child(2) {
+  --i: 2;
+}
+.no-signal g path:nth-child(1) {
+  --i: 3;
+}
+.no-signal-cross {
+  opacity: 0;
+}
+.active .no-signal-cross {
+  animation: roof-blink 1.4s steps(1) 3s infinite;
+}
+@keyframes no-signal {
+  to {
+    fill: #4a4a4a;
+  }
+}
+@keyframes roof-blink {
+  0% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+}
+.ideas {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  width: 30%;
+  overflow: visible;
+}
+.ideas path {
+  transform-origin: 50px 90px;
+  opacity: 0;
+}
+.active .ideas path {
+  animation: idea 5.4s ease-out 3.2s infinite;
+}
+.active .ideas path:nth-child(2) {
+  animation-delay: 5s;
+}
+.active .ideas path:nth-child(3) {
+  animation-delay: 6.8s;
+}
+@keyframes idea {
+  0% {
+    opacity: 0;
+    transform: translate(-20px, 20px) scale(0.1);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.1);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(24px, -60px) rotate(10deg) scale(1);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: translate(40px, -110px) rotate(20deg) scale(0.7);
+  }
+}
+
+/* Beliefs you can put a stamp on. */
+.stamp-button {
+  margin-top: 1.25rem;
+  padding: 0.6rem 1rem;
+  border: 3px solid #000;
+  background-color: #fffdf5;
+  color: #121212;
+  font: 700 0.875rem var(--font-mono);
+}
+.stamp-button:hover,
+.stamp-button[aria-pressed='true'] {
+  background-color: #121212;
+  color: #fff;
+}
+.stamp {
+  position: absolute;
+  right: 18px;
+  bottom: 20px;
+  padding: 2px 12px;
+  border: 6px solid #d00000;
+  background-color: rgb(255 253 245 / 0.86);
+  color: #d00000;
+  font-size: 30px;
+  font-weight: 900;
+  opacity: 0;
+  scale: 3;
+  rotate: -14deg;
+  pointer-events: none;
+}
+.is-agreed .stamp {
+  opacity: 1;
+  scale: 1;
+  transition:
+    scale 0.18s cubic-bezier(0.6, 0, 1, 1),
+    opacity 0.08s;
+}
+
+/* The conveyor belt in How I Work. */
+#belt {
+  position: relative;
+  height: 150px;
+  margin-bottom: 2rem;
+}
+.belt-gates {
+  position: absolute;
+  inset: 0 0 30px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.belt-gates i {
+  position: relative;
+  justify-self: center;
+  width: min(120px, 21vw);
+  border: 4px solid #000;
+  border-bottom: 0;
+  background: linear-gradient(#ff70a6 26px, #000 26px 30px, rgb(0 0 0 / 0.12) 30px);
+  font: 800 14px/26px var(--font-mono);
+  color: #121212;
+  text-align: center;
+}
+#belt[data-at='0'] i:nth-child(1),
+#belt[data-at='1'] i:nth-child(2),
+#belt[data-at='2'] i:nth-child(3),
+#belt[data-at='3'] i:nth-child(4) {
+  background: linear-gradient(#33ff57 26px, #000 26px 30px, rgb(255 255 255 / 0.55) 30px);
+  animation: belt-work 0.24s ease-in-out 0.9s 5 alternate;
+}
+@keyframes belt-work {
+  to {
+    transform: translateY(-5px);
+  }
+}
+.belt-line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 30px;
+  border: 4px solid #000;
+  border-radius: 15px;
+  background: repeating-linear-gradient(90deg, #4a4a4a 0 20px, #121212 20px 40px);
+}
+.belt-crate {
+  position: absolute;
+  bottom: 28px;
+  left: calc(12.5% + var(--at, 0) * 25% - min(40px, 9vw));
+  z-index: 1;
+  width: min(80px, 18vw);
+  overflow: visible;
+  transition: left 0.9s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.belt-crate > g > g {
+  transform-origin: 45px 78px;
+  scale: 0;
+  transition: scale 0.3s cubic-bezier(0.3, 1.8, 0.5, 1) 0.9s;
+}
+#belt[data-at='0'] .belt-crate g > g:nth-child(1),
+#belt[data-at='1'] .belt-crate g > g:nth-child(2),
+#belt[data-at='2'] .belt-crate g > g:nth-child(3),
+#belt[data-at='3'] .belt-crate g > g:nth-child(4) {
+  scale: 1;
+}
+#belt[data-at='3'] .belt-crate {
+  animation: belt-ship 1s cubic-bezier(0.6, 0, 0.9, 0.4) 2.1s both;
+}
+.fire {
+  transform-origin: 45px 64px;
+  animation: belt-fire 0.12s linear infinite alternate;
+}
+@keyframes belt-fire {
+  to {
+    scale: 1 0.6;
+  }
+}
+@keyframes belt-ship {
+  30% {
+    transform: translateY(6px);
+  }
+  100% {
+    transform: translateY(-420px);
+  }
+}
+[data-station].is-working {
+  background-color: #fffdf5;
+  color: #121212;
+}
+[data-station].is-working p {
+  color: #3a3a3a;
+}
+[data-station] {
+  transition: background-color 0.3s;
 }
 
 /* The driving game. The card of the nearest building jumps up from below the screen. */

@@ -31,36 +31,28 @@
   <body class="font-display text-ink antialiased selection:bg-neo-black selection:text-neo-yellow">
     <!-- include nav -->
     <main id="main" tabindex="-1" class="outline-none">
-      <header class="mx-auto max-w-7xl px-4 pt-36 pb-16">
-        <div class="mb-6 inline-block rotate-[-2deg] border-2 border-line bg-paper px-4 py-1 shadow-hard">
-          <span class="mr-2 bg-black px-2 font-mono font-bold text-neo-green">&#9679;</span>
-          <span class="font-mono font-bold">FILE: LOGS.TXT</span>
-        </div>
-
+      <header class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-8 px-4 pt-32 pb-12">
         <h1
           data-hop
-          class="mb-8 text-[15vw] leading-[0.82] font-black tracking-tighter whitespace-nowrap uppercase md:text-[length:min(11vw,13.2rem)]"
+          class="text-[15vw] leading-[0.82] font-black tracking-tighter whitespace-nowrap uppercase md:text-[length:min(9vw,9rem)]"
         >
           EXPERIENCE<br /><span class="text-paper" style="-webkit-text-stroke: 3px var(--line)"
             >&amp; LOGS</span
           >
         </h1>
-
-        <p
-          class="max-w-3xl rotate-1 border-2 border-line bg-neo-yellow p-5 font-mono text-lg shadow-hard md:text-xl"
-        >
+        <p class="max-w-xl rotate-1 border-2 border-line bg-neo-yellow p-5 font-mono shadow-hard md:text-lg">
           Where I've worked, what I actually did there, and what university has added on top. Listed in the
           order it happened, not the order that flatters me most.
         </p>
       </header>
 
       <!-- ============ WORK ============ -->
-      <section class="mx-auto max-w-7xl px-4 py-16">
+      <section class="mx-auto max-w-7xl px-4 py-10">
         <h2 class="mb-14 text-4xl font-black tracking-tighter uppercase md:text-6xl">
           Work<wbr /><span class="text-neo-red">_History</span>
         </h2>
 
-        <div class="timeline relative ml-4 space-y-12 border-l-4 border-line md:ml-10">
+        <div data-lift class="timeline relative ml-4 space-y-12 border-l-4 border-line md:ml-10">
           <!-- TODO(abdullah): drop your real numbers into the OUTCOMES lists below
                  (sites shipped, deal sizes, revenue, client count) and delete this comment. -->
 
@@ -85,50 +77,59 @@
                 into the same wall: a good pitch undone by a bad website.
               </p>
 
-              <h4 class="mb-2 font-mono text-xs font-bold tracking-widest text-muted uppercase">
-                What I did
-              </h4>
-              <ul class="mb-5 list-inside list-disc space-y-1 font-mono text-muted">
-                <li>
-                  Owned the full sales cycle: prospecting, pitching, negotiating and closing B2B uniform
-                  contracts.
-                </li>
-                <li>
-                  Taught myself HTML, CSS and JavaScript on the job to solve real business problems rather
-                  than just talk about them.
-                </li>
-                <li>
-                  Designed and built the
-                  <a
-                    href="https://github.com/4bdulllahh/Uniformers"
-                    target="_blank"
-                    rel="noopener"
-                    class="hl-link cursor-hover"
-                    >company website</a
-                  >, so prospects arrived already convinced.
-                </li>
-                <li>
-                  Built
-                  <a
-                    href="https://github.com/4bdulllahh/LeadPulse"
-                    target="_blank"
-                    rel="noopener"
-                    class="hl-link cursor-hover"
-                    >LeadsVeri (now LeadPulse)</a
-                  >, a Python desktop app that verifies stale lead lists automatically instead of by hand.
-                </li>
-                <li>
-                  Built
-                  <a
-                    href="https://github.com/4bdulllahh/HomingPigeon"
-                    target="_blank"
-                    rel="noopener"
-                    class="hl-link cursor-hover"
-                    >HomingPigeon</a
-                  >
-                  to make our outreach deliverable and compliant rather than a spam-folder lottery.
-                </li>
-              </ul>
+              <details class="story mb-5" open>
+                <summary
+                  class="cursor-hover inline-flex items-center gap-2 py-2 font-mono text-sm font-bold md:hidden"
+                >
+                  <span
+                    class="inline-flex border-2 border-line bg-neo-green p-0.5 text-black"
+                    aria-hidden="true"
+                    ><i class="ri-add-line"></i
+                  ></span>
+                  WHAT I DID
+                </summary>
+                <ul class="mb-5 list-inside list-disc space-y-1 font-mono text-muted">
+                  <li>
+                    Owned the full sales cycle: prospecting, pitching, negotiating and closing B2B uniform
+                    contracts.
+                  </li>
+                  <li>
+                    Taught myself HTML, CSS and JavaScript on the job to solve real business problems rather
+                    than just talk about them.
+                  </li>
+                  <li>
+                    Designed and built the
+                    <a
+                      href="https://github.com/4bdulllahh/Uniformers"
+                      target="_blank"
+                      rel="noopener"
+                      class="hl-link cursor-hover"
+                      >company website</a
+                    >, so prospects arrived already convinced.
+                  </li>
+                  <li>
+                    Built
+                    <a
+                      href="https://github.com/4bdulllahh/LeadPulse"
+                      target="_blank"
+                      rel="noopener"
+                      class="hl-link cursor-hover"
+                      >LeadsVeri (now LeadPulse)</a
+                    >, a Python desktop app that verifies stale lead lists automatically instead of by hand.
+                  </li>
+                  <li>
+                    Built
+                    <a
+                      href="https://github.com/4bdulllahh/HomingPigeon"
+                      target="_blank"
+                      rel="noopener"
+                      class="hl-link cursor-hover"
+                      >HomingPigeon</a
+                    >
+                    to make our outreach deliverable and compliant rather than a spam-folder lottery.
+                  </li>
+                </ul>
+              </details>
 
               <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
                 <span class="bg-neo-black px-2 py-1 text-white">B2B Sales</span>
@@ -161,29 +162,38 @@
                 the coding did.
               </p>
 
-              <h4 class="mb-2 font-mono text-xs font-bold tracking-widest text-muted uppercase">
-                What I did
-              </h4>
-              <ul class="mb-5 list-inside list-disc space-y-1 font-mono text-muted">
-                <li>Hunted my own leads and turned vague client ideas into working, launched websites.</li>
-                <li>
-                  Shipped
-                  <a
-                    href="https://github.com/4bdulllahh/Al-Habibi-Bakery.github.io"
-                    target="_blank"
-                    rel="noopener"
-                    class="hl-link cursor-hover"
-                    >Al Habibi Bakery</a
-                  >, a local business site that became the start of my lead generation.
-                </li>
-                <li>
-                  Handled everything solo: copy, design, build, domain, deploy and the follow-up support
-                  calls.
-                </li>
-                <li>
-                  Learned to scope and quote honestly, and to say no to work that wasn't going to land well.
-                </li>
-              </ul>
+              <details class="story mb-5" open>
+                <summary
+                  class="cursor-hover inline-flex items-center gap-2 py-2 font-mono text-sm font-bold md:hidden"
+                >
+                  <span
+                    class="inline-flex border-2 border-line bg-neo-green p-0.5 text-black"
+                    aria-hidden="true"
+                    ><i class="ri-add-line"></i
+                  ></span>
+                  WHAT I DID
+                </summary>
+                <ul class="mb-5 list-inside list-disc space-y-1 font-mono text-muted">
+                  <li>Hunted my own leads and turned vague client ideas into working, launched websites.</li>
+                  <li>
+                    Shipped
+                    <a
+                      href="https://github.com/4bdulllahh/Al-Habibi-Bakery.github.io"
+                      target="_blank"
+                      rel="noopener"
+                      class="hl-link cursor-hover"
+                      >Al Habibi Bakery</a
+                    >, a local business site that became the start of my lead generation.
+                  </li>
+                  <li>
+                    Handled everything solo: copy, design, build, domain, deploy and the follow-up support
+                    calls.
+                  </li>
+                  <li>
+                    Learned to scope and quote honestly, and to say no to work that wasn't going to land well.
+                  </li>
+                </ul>
+              </details>
 
               <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
                 <span class="bg-neo-black px-2 py-1 text-white">HTML5</span>
@@ -216,28 +226,37 @@
                 anyone above me to catch the dropped balls.
               </p>
 
-              <h4 class="mb-2 font-mono text-xs font-bold tracking-widest text-muted uppercase">
-                What I did
-              </h4>
-              <ul class="mb-5 list-inside list-disc space-y-1 font-mono text-muted">
-                <li>
-                  Built <a href="/work.html" class="hl-link cursor-hover">Dekor</a>, a Swedish furniture
-                  storefront with a product database and a working payment wall.
-                </li>
-                <li>
-                  Built <a href="/work.html" class="hl-link cursor-hover">Prime Real Estate</a>, a property
-                  marketing site with 3D visuals and a listings database.
-                </li>
-                <li>
-                  Built <a href="/work.html" class="hl-link cursor-hover">Hannah Morgan Homes</a> in Vue 3
-                  with a CRM and an analytics dashboard behind it.
-                </li>
-                <li>
-                  Work directly with clients from first brief to launch, translating what they asked for into
-                  what they actually needed.
-                </li>
-                <li>Handle deployment, domains, performance and the maintenance nobody budgets for.</li>
-              </ul>
+              <details class="story mb-5" open>
+                <summary
+                  class="cursor-hover inline-flex items-center gap-2 py-2 font-mono text-sm font-bold md:hidden"
+                >
+                  <span
+                    class="inline-flex border-2 border-line bg-neo-green p-0.5 text-black"
+                    aria-hidden="true"
+                    ><i class="ri-add-line"></i
+                  ></span>
+                  WHAT I DID
+                </summary>
+                <ul class="mb-5 list-inside list-disc space-y-1 font-mono text-muted">
+                  <li>
+                    Built <a href="/work.html" class="hl-link cursor-hover">Dekor</a>, a Swedish furniture
+                    storefront with a product database and a working payment wall.
+                  </li>
+                  <li>
+                    Built <a href="/work.html" class="hl-link cursor-hover">Prime Real Estate</a>, a property
+                    marketing site with 3D visuals and a listings database.
+                  </li>
+                  <li>
+                    Built <a href="/work.html" class="hl-link cursor-hover">Hannah Morgan Homes</a> in Vue 3
+                    with a CRM and an analytics dashboard behind it.
+                  </li>
+                  <li>
+                    Work directly with clients from first brief to launch, translating what they asked for
+                    into what they actually needed.
+                  </li>
+                  <li>Handle deployment, domains, performance and the maintenance nobody budgets for.</li>
+                </ul>
+              </details>
 
               <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
                 <span class="bg-neo-black px-2 py-1 text-white">Vue 3</span>
@@ -253,12 +272,12 @@
       </section>
 
       <!-- ============ EDUCATION ============ -->
-      <section class="mx-auto max-w-7xl px-4 py-16">
+      <section class="mx-auto max-w-7xl px-4 py-10">
         <h2 class="mb-14 text-4xl font-black tracking-tighter uppercase md:text-6xl">
           Education<wbr /><span class="text-neo-blue">_Log</span>
         </h2>
 
-        <div class="timeline relative ml-4 space-y-12 border-l-4 border-line md:ml-10">
+        <div data-lift class="timeline relative ml-4 space-y-12 border-l-4 border-line md:ml-10">
           <div class="reveal relative pl-8 md:pl-16">
             <div class="absolute top-2 -left-[14px] h-6 w-6 border-4 border-line bg-neo-blue"></div>
             <div
@@ -310,7 +329,7 @@
       </section>
 
       <!-- ============ UNIVERSITY ACHIEVEMENTS ============ -->
-      <section class="relative overflow-hidden border-y-4 border-line bg-neo-black py-24 text-neo-white">
+      <section class="relative overflow-hidden border-y-4 border-line bg-neo-black py-16 text-neo-white">
         <div
           class="absolute inset-0 opacity-20"
           style="
@@ -324,12 +343,12 @@
           <h2 class="mb-4 text-4xl font-black tracking-tighter uppercase md:text-7xl">
             University<wbr /><span class="text-neo-green">_Achievements</span>
           </h2>
-          <p class="mb-14 font-mono text-sm text-neo-green">/// VERIFIED_RECORDS</p>
+          <p class="mb-8 font-mono text-sm text-neo-green">/// VERIFIED_RECORDS</p>
 
           <!-- TODO(abdullah): add any awards, Dean's list, society roles, hackathon
                  placements or scholarships here - I only listed what I could verify. -->
 
-          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             <div
               class="reveal tilt border-4 border-white bg-neo-black p-8 shadow-hard [--side:var(--color-neo-green)]"
             >

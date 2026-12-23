@@ -31,34 +31,26 @@
   <body class="font-display text-ink antialiased selection:bg-neo-black selection:text-neo-yellow">
     <!-- include nav -->
     <main id="main" tabindex="-1" class="outline-none">
-      <header class="mx-auto max-w-7xl px-4 pt-36 pb-16">
-        <div class="mb-6 inline-block rotate-[-2deg] border-2 border-line bg-paper px-4 py-1 shadow-hard">
-          <span class="mr-2 bg-black px-2 font-mono font-bold text-neo-green">&#9679;</span>
-          <span class="font-mono font-bold">FILE: ABOUT.MD</span>
-        </div>
-
+      <header class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-8 px-4 pt-32 pb-12">
         <h1
           data-hop
-          class="mb-8 text-[15vw] leading-[0.82] font-black tracking-tighter whitespace-nowrap uppercase md:text-[length:min(11vw,13.2rem)]"
+          class="text-[15vw] leading-[0.82] font-black tracking-tighter whitespace-nowrap uppercase md:text-[length:min(9vw,9rem)]"
         >
           WHO<br /><span class="text-paper" style="-webkit-text-stroke: 3px var(--line)">AM I?</span>
         </h1>
-
-        <p
-          class="max-w-3xl rotate-1 border-2 border-line bg-neo-yellow p-5 font-mono text-lg shadow-hard md:text-xl"
-        >
+        <p class="max-w-xl rotate-1 border-2 border-line bg-neo-yellow p-5 font-mono shadow-hard md:text-lg">
           I started on a sales floor, not in a lecture hall. I learned to code because my customers deserved
           better than what I could sell them. Everything since has been an extension of that.
         </p>
       </header>
 
       <!-- ============ PHOTO + ORIGIN STORY ============ -->
-      <section class="mx-auto mb-24 max-w-7xl px-4">
+      <section class="mx-auto mb-16 max-w-7xl px-4">
         <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <!-- Photo: portrait shot, so it gets a portrait frame instead of a letterbox crop. -->
           <div class="reveal lg:col-span-5">
             <div
-              class="relative mx-auto aspect-[4/5] max-w-xl overflow-hidden border-4 border-line bg-neo-black shadow-hard-lg sm:aspect-[3/4] lg:max-w-none"
+              class="photo relative mx-auto aspect-[4/5] max-w-xl overflow-hidden border-4 border-line bg-neo-black shadow-hard-lg sm:aspect-[3/4] lg:max-w-none"
             >
               <img
                 src="/Assets/images/about-hero.webp"
@@ -66,6 +58,27 @@
                 class="h-full w-full object-cover object-center"
               />
               <div class="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent"></div>
+              <svg class="no-signal" viewBox="0 0 120 40" aria-hidden="true">
+                <g stroke="#000" stroke-width="3">
+                  <path d="M4 26h10v10H4z" />
+                  <path d="M20 19h10v17H20z" />
+                  <path d="M36 12h10v24H36z" />
+                  <path d="M52 5h10v31H52z" />
+                </g>
+                <path
+                  class="no-signal-cross"
+                  d="M74 10l22 22M96 10L74 32"
+                  stroke="#ff2a2a"
+                  stroke-width="7"
+                />
+              </svg>
+              <svg class="ideas" viewBox="0 0 100 100" aria-hidden="true">
+                <g stroke="#000" stroke-width="3" stroke-linejoin="round" fill="#fbff48">
+                  <path d="M42 66V54a16 16 0 1 1 16 0v12zM42 66h16v9H42z" />
+                  <path d="M42 66V54a16 16 0 1 1 16 0v12zM42 66h16v9H42z" />
+                  <path d="M42 66V54a16 16 0 1 1 16 0v12zM42 66h16v9H42z" />
+                </g>
+              </svg>
               <span class="absolute top-3 left-3 border border-line bg-neo-red px-2 py-1 font-mono text-xs"
                 >ABDULLAH.JPG</span
               >
@@ -83,7 +96,10 @@
               The Origin<br /><span class="text-neo-red">Story</span>
             </h2>
 
-            <div class="space-y-6 font-mono text-base leading-relaxed md:text-lg">
+            <div
+              data-lift
+              class="relative space-y-6 border-l-4 border-line pl-8 font-mono text-base leading-relaxed md:pl-12 md:text-lg"
+            >
               <p>
                 In 2022 I was a sales guy at <b>Uniformers</b> with amateur tech experience and a drive to
                 close deals. I was good at the talking part. What bothered me was everything that happened
@@ -95,7 +111,7 @@
                 the fly between calls because I wanted to give my customers a better experience than the one I
                 was selling them.
               </p>
-              <p class="border-l-4 border-neo-purple pl-5 text-muted">
+              <p class="font-bold">
                 That's still the shape of how I work: I don't learn a technology because it's trending. I
                 learn it because something in front of me is broken and that's what fixes it.
               </p>
@@ -112,7 +128,7 @@
 
       <!-- ============ MANIFESTO ============ -->
       <section
-        class="relative mb-24 overflow-hidden border-y-4 border-line bg-neo-black py-24 text-neo-white"
+        class="relative mb-12 overflow-hidden border-y-4 border-line bg-neo-black py-16 text-neo-white"
       >
         <div
           class="absolute inset-0 opacity-20"
@@ -127,60 +143,102 @@
           <h2 class="mb-4 text-5xl font-black tracking-tighter uppercase md:text-8xl">
             WHAT I<wbr /><span class="text-neo-green">_BELIEVE</span>
           </h2>
-          <p class="mb-14 font-mono text-sm text-neo-green">/// OPINIONS, HELD LOOSELY BUT HELD</p>
+          <p class="mb-8 font-mono text-sm text-neo-green">/// OPINIONS, HELD LOOSELY BUT HELD</p>
 
           <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div class="reveal tilt border-4 border-black bg-neo-green p-8 shadow-hard-lg [--side:#6b6b6b]">
-              <div class="mb-3 font-mono text-sm font-bold">&gt;_ 01</div>
+            <div
+              class="belief reveal tilt relative border-4 border-black bg-neo-green p-8 shadow-hard-lg [--side:#6b6b6b]"
+            >
               <h3 class="mb-3 text-2xl font-black uppercase">The web got sanitized</h3>
               <p class="font-mono leading-relaxed">
                 Every site looks like every other site. Same hero, same three cards, same rounded corners. I'd
                 rather build something a person remembers the next morning than something that scores well on
                 a template checklist.
               </p>
+              <button type="button" aria-pressed="false" class="stamp-button cursor-hover">I AGREE</button>
+              <span class="stamp" aria-hidden="true">AGREED</span>
             </div>
 
-            <div class="reveal tilt border-4 border-black bg-neo-pink p-8 shadow-hard-lg [--side:#6b6b6b]">
-              <div class="mb-3 font-mono text-sm font-bold">&gt;_ 02</div>
+            <div
+              class="belief reveal tilt relative border-4 border-black bg-neo-pink p-8 shadow-hard-lg [--side:#6b6b6b]"
+            >
               <h3 class="mb-3 text-2xl font-black uppercase">Shipped beats perfect</h3>
               <p class="font-mono leading-relaxed">
                 A live site earning a business money is worth more than a flawless one still in a branch. Ship
                 it, watch real people use it, then fix what actually broke instead of what you imagined would.
               </p>
+              <button type="button" aria-pressed="false" class="stamp-button cursor-hover">I AGREE</button>
+              <span class="stamp" aria-hidden="true">AGREED</span>
             </div>
 
-            <div class="reveal tilt border-4 border-black bg-neo-blue p-8 shadow-hard-lg [--side:#6b6b6b]">
-              <div class="mb-3 font-mono text-sm font-bold">&gt;_ 03</div>
+            <div
+              class="belief reveal tilt relative border-4 border-black bg-neo-blue p-8 shadow-hard-lg [--side:#6b6b6b]"
+            >
               <h3 class="mb-3 text-2xl font-black uppercase">Code is a means, not the point</h3>
               <p class="font-mono leading-relaxed">
                 Nobody hires a developer because they want more code in the world. They want more customers,
                 less admin, fewer mistakes. Sales taught me to ask what the actual problem is before quoting a
                 solution.
               </p>
+              <button type="button" aria-pressed="false" class="stamp-button cursor-hover">I AGREE</button>
+              <span class="stamp" aria-hidden="true">AGREED</span>
             </div>
 
-            <div class="reveal tilt border-4 border-black bg-neo-yellow p-8 shadow-hard-lg [--side:#6b6b6b]">
-              <div class="mb-3 font-mono text-sm font-bold">&gt;_ 04</div>
+            <div
+              class="belief reveal tilt relative border-4 border-black bg-neo-yellow p-8 shadow-hard-lg [--side:#6b6b6b]"
+            >
               <h3 class="mb-3 text-2xl font-black uppercase">Learn it by building it</h3>
               <p class="font-mono leading-relaxed">
                 I've never finished a tutorial and felt like I knew anything. I learned computer vision by
                 making a turret track my face, and machine learning by trying to predict strokes. Build the
                 thing badly, then find out why.
               </p>
+              <button type="button" aria-pressed="false" class="stamp-button cursor-hover">I AGREE</button>
+              <span class="stamp" aria-hidden="true">AGREED</span>
             </div>
           </div>
+          <p class="mt-10 flex flex-wrap items-center gap-5 font-mono font-bold text-neo-green">
+            <span id="stamp-total" role="status">STAMP THE ONES YOU AGREE WITH</span>
+            <a
+              id="stamp-link"
+              hidden
+              href="/index.html#contact"
+              class="cursor-hover press border-4 border-black bg-neo-green px-5 py-3 text-black [--side:#6b6b6b]"
+              >SO LET'S TALK</a
+            >
+          </p>
         </div>
       </section>
 
       <!-- ============ WORLDVIEW ============ -->
-      <section class="mx-auto mb-12 max-w-7xl px-4 py-20">
+      <section class="mx-auto mb-8 max-w-7xl px-4 py-12">
         <h2 class="mb-12 text-5xl font-black tracking-tighter uppercase md:text-7xl">
           How I See<wbr /><span class="text-neo-purple">_The World</span>
         </h2>
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div class="reveal tilt border-4 border-line bg-surface p-8 shadow-hard">
-            <i class="ri-node-tree mb-4 block text-5xl text-neo-purple"></i>
+            <svg class="scene" viewBox="0 0 320 130" aria-hidden="true">
+              <path d="M0 0h320v130H0z" fill="#a855f7" />
+              <g stroke="#000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M60 32h200v66H60z" fill="none" />
+                <g class="pop p1" fill="#fffdf5">
+                  <path d="M34 14h52v36H34z" />
+                  <path d="M34 24h52" />
+                </g>
+                <g class="pop p2" fill="#fbff48">
+                  <path d="M236 14h48v36h-48z" />
+                  <path d="M260 32l12-10" />
+                  <circle cx="260" cy="32" r="5" />
+                </g>
+                <g class="pop p3" fill="#33ff57"><path d="M234 80h52l-18 20v16h-16v-16z" /></g>
+                <g class="pop p4" fill="#ff70a6">
+                  <circle cx="60" cy="90" r="12" />
+                  <path d="M40 118c0-20 40-20 40 0z" />
+                </g>
+                <circle class="pulse" r="8" fill="#ff2a2a" />
+              </g>
+            </svg>
             <h3 class="mb-3 text-2xl font-black uppercase">It's all one system</h3>
             <p class="font-mono text-sm leading-relaxed text-muted">
               A React component, a servo motor, a sales funnel and a person deciding whether to trust you are
@@ -190,7 +248,25 @@
           </div>
 
           <div class="reveal tilt border-4 border-line bg-surface p-8 shadow-hard">
-            <i class="ri-scales-3-line mb-4 block text-5xl text-neo-blue"></i>
+            <svg class="scene" viewBox="0 0 320 130" aria-hidden="true">
+              <path d="M0 0h320v130H0z" fill="#3b82f6" />
+              <g stroke="#000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <circle class="mush" cx="160" cy="64" r="34" fill="#fbff48" />
+                <path
+                  class="gem"
+                  d="M136 52l14-16h20l14 16-24 34zM136 52h48M152 52l8 34 8-34"
+                  fill="#33ff57"
+                />
+                <g class="wall-left" fill="#121212">
+                  <path d="M-60 6h110v116H-60z" />
+                  <path d="M50 40h16v48H50z" fill="#ff2a2a" />
+                </g>
+                <g class="wall-right" fill="#121212">
+                  <path d="M270 6h110v116H270z" />
+                  <path d="M254 40h16v48h-16z" fill="#ff2a2a" />
+                </g>
+              </g>
+            </svg>
             <h3 class="mb-3 text-2xl font-black uppercase">Constraints are the gift</h3>
             <p class="font-mono text-sm leading-relaxed text-muted">
               Unlimited budget and unlimited time produce mush. A bakery with no budget, a deadline in nine
@@ -200,7 +276,27 @@
           </div>
 
           <div class="reveal tilt border-4 border-line bg-surface p-8 shadow-hard">
-            <i class="ri-robot-2-line mb-4 block text-5xl text-neo-green"></i>
+            <svg class="scene" viewBox="0 0 320 130" aria-hidden="true">
+              <path d="M0 0h320v130H0z" fill="#33ff57" />
+              <g stroke="#000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M0 12h320" stroke-dasharray="14 12" />
+                <path class="star" d="M160 18l5 9 10 2-7 7 1 10-9-5-9 5 1-10-7-7 10-2z" fill="#fbff48" />
+                <g class="rise">
+                  <path d="M70 84h180v14H70z" fill="#fffdf5" />
+                  <g fill="#ff70a6">
+                    <path d="M152 62h16v18h-16z" />
+                    <path d="M150 46h20v16h-20z" fill="#f2c39b" />
+                    <path class="reach" d="M168 66l12-18" fill="none" />
+                  </g>
+                  <g fill="#3b82f6">
+                    <path d="M96 98v-1M224 98v-1" />
+                    <path d="M136 106h48v40h-48z" />
+                    <path d="M136 116l-24-14M184 116l24-14" fill="none" />
+                    <path d="M148 116h6v6h-6zM166 116h6v6h-6z" fill="#fbff48" />
+                  </g>
+                </g>
+              </g>
+            </svg>
             <h3 class="mb-3 text-2xl font-black uppercase">AI raises the floor, not the ceiling</h3>
             <p class="font-mono text-sm leading-relaxed text-muted">
               It makes the boring parts cheap, which means taste and judgement are worth more than they were,
@@ -212,7 +308,7 @@
       </section>
 
       <!-- ============ HOW I WORK ============ -->
-      <section class="mb-24 border-y-4 border-line bg-neo-yellow px-4 py-24">
+      <section class="mb-8 border-y-4 border-line bg-neo-yellow px-4 py-16">
         <div class="mx-auto max-w-7xl">
           <h2
             class="mb-4 text-5xl font-black tracking-tighter text-white uppercase md:text-8xl"
@@ -220,10 +316,37 @@
           >
             How I Work
           </h2>
-          <p class="mb-14 font-mono font-bold">/// IDEA &rarr; DESIGN &rarr; BUILD &rarr; SHIP</p>
+          <p class="mb-10 font-mono font-bold">/// IDEA &rarr; DESIGN &rarr; BUILD &rarr; SHIP</p>
+          <div id="belt" aria-hidden="true" data-at="0">
+            <div class="belt-gates"><i>ASK</i><i>DRAW</i><i>BUILD</i><i>SHIP</i></div>
+            <svg class="belt-crate" viewBox="0 0 90 90">
+              <g stroke="#000" stroke-width="4" stroke-linejoin="round">
+                <g>
+                  <path d="M32 60V48a19 19 0 1 1 26 0v12z" fill="#fbff48" />
+                  <path d="M32 60h26v14H32z" fill="#fffdf5" />
+                </g>
+                <g>
+                  <path d="M10 18h70v58H10z" fill="#3b82f6" />
+                  <path d="M20 28h50v14H20zM20 50h20v16H20zM48 50h22v16H48z" fill="none" stroke="#fffdf5" />
+                </g>
+                <g>
+                  <path d="M10 34h70v42H10z" fill="#a855f7" />
+                  <path d="M10 34l12-14h46l12 14z" fill="#fffdf5" />
+                  <path d="M36 48h18v14H36z" fill="#33ff57" />
+                </g>
+                <g>
+                  <path d="M30 62V34Q45 2 60 34v28z" fill="#fffdf5" />
+                  <circle cx="45" cy="36" r="7" fill="#3b82f6" />
+                  <path d="M30 46L16 66h14zM60 46l14 20H60z" fill="#ff2a2a" />
+                  <path class="fire" d="M36 64h18l-9 22z" fill="#ff9f1c" />
+                </g>
+              </g>
+            </svg>
+            <div class="belt-line"></div>
+          </div>
 
           <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <div class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
+            <div data-station class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
               <div class="mb-4 font-mono text-6xl font-black text-neo-red">01</div>
               <h3 class="mb-3 text-xl font-black uppercase">Understand the business</h3>
               <p class="font-mono text-sm leading-relaxed text-muted">
@@ -232,7 +355,7 @@
               </p>
             </div>
 
-            <div class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
+            <div data-station class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
               <div class="mb-4 font-mono text-6xl font-black text-neo-blue">02</div>
               <h3 class="mb-3 text-xl font-black uppercase">Design in the open</h3>
               <p class="font-mono text-sm leading-relaxed text-muted">
@@ -241,7 +364,7 @@
               </p>
             </div>
 
-            <div class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
+            <div data-station class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
               <div class="mb-4 font-mono text-6xl font-black text-neo-purple">03</div>
               <h3 class="mb-3 text-xl font-black uppercase">Build the spine first</h3>
               <p class="font-mono text-sm leading-relaxed text-muted">
@@ -250,7 +373,7 @@
               </p>
             </div>
 
-            <div class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
+            <div data-station class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
               <div class="mb-4 w-fit bg-neo-green px-3 font-mono text-6xl font-black">04</div>
               <h3 class="mb-3 text-xl font-black uppercase">Ship, then listen</h3>
               <p class="font-mono text-sm leading-relaxed text-muted">
@@ -263,29 +386,60 @@
       </section>
 
       <!-- ============ LIFE OUTSIDE CODE ============ -->
-      <section class="mx-auto mb-12 max-w-7xl px-4 py-20">
+      <section class="mx-auto mb-8 max-w-7xl px-4 py-12">
         <h2 class="mb-4 text-5xl font-black tracking-tighter uppercase md:text-7xl">
           Life Outside<wbr /><span class="text-neo-pink">_The Editor</span>
         </h2>
-        <p class="mb-14 font-mono text-muted">/// THE PART THAT MAKES THE OTHER PART WORK</p>
+        <p class="mb-8 font-mono text-muted">/// THE PART THAT MAKES THE OTHER PART WORK</p>
 
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-          <div class="reveal tilt border-4 border-line bg-surface p-8 shadow-hard">
-            <div class="mb-4 flex items-center gap-4">
-              <i class="ri-landscape-line text-4xl text-neo-green"></i>
-              <h3 class="text-3xl font-black uppercase">Outdoors</h3>
-            </div>
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4">
+          <div class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
+            <svg class="scene" viewBox="0 0 320 130" aria-hidden="true">
+              <path d="M0 0h320v130H0z" fill="#8fd3ff" />
+              <g stroke="#000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <circle cx="262" cy="30" r="15" fill="#fbff48" />
+                <g class="ridge far">
+                  <path
+                    d="M0 130V74l40-34 34 30 30-22 56 26 40-34 34 30 30-22 56 26 40-34 34 30 30-22 56 26v56z"
+                    fill="#a855f7"
+                  />
+                </g>
+                <g class="ridge near">
+                  <path d="M-4 134V104q40-22 80 0t80 0 80 0 80 0 80 0 80 0 80 0v30z" fill="#33ff57" />
+                </g>
+                <g class="hiker">
+                  <path d="M148 60h16v22h-16z" fill="#ff2a2a" />
+                  <path d="M140 62h9v17h-9z" fill="#ff9f1c" />
+                  <path d="M148 44h16v16h-16z" fill="#f2c39b" />
+                  <path d="M144 46h24" />
+                  <path class="leg a" d="M152 82v14" />
+                  <path class="leg b" d="M160 82v14" />
+                  <path d="M164 68l12 4v24" fill="none" />
+                </g>
+              </g>
+            </svg>
+            <h3 class="mb-3 text-2xl font-black uppercase">Outdoors</h3>
             <p class="font-mono text-sm leading-relaxed text-muted">
               Hiking, mountains, anywhere the signal drops. I solve more problems walking up a ridge with no
               laptop than I do staring at the bug. It's the only reliable debugger I've found for my own head.
             </p>
           </div>
 
-          <div class="reveal tilt border-4 border-line bg-surface p-8 shadow-hard">
-            <div class="mb-4 flex items-center gap-4">
-              <i class="ri-gamepad-line text-4xl text-neo-purple"></i>
-              <h3 class="text-3xl font-black uppercase">Games</h3>
-            </div>
+          <div class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
+            <svg class="scene" viewBox="0 0 320 130" aria-hidden="true">
+              <path d="M0 0h320v130H0z" fill="#121212" />
+              <g stroke="#000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <g stroke="none" fill="#33ff57">
+                  <path
+                    d="M158 4h4v12h-4zM158 28h4v12h-4zM158 52h4v12h-4zM158 76h4v12h-4zM158 100h4v12h-4z"
+                  />
+                  <path class="bat left" d="M24 40h10v44H24z" fill="#ff70a6" />
+                  <path class="bat right" d="M286 40h10v44h-10z" fill="#fbff48" />
+                  <path class="ball" d="M-6-6H6V6H-6z" fill="#fff" />
+                </g>
+              </g>
+            </svg>
+            <h3 class="mb-3 text-2xl font-black uppercase">Games</h3>
             <p class="font-mono text-sm leading-relaxed text-muted">
               I play them and I make them. <b>Dragons &amp; Knights</b> in Unity and <b>Hallways</b>, a
               branching horror piece in Twine, both started as "I wonder if I could" on a weekend. Game design
@@ -293,11 +447,12 @@
             </p>
           </div>
 
-          <div class="reveal tilt border-4 border-line bg-surface p-8 shadow-hard">
-            <div class="mb-4 flex items-center gap-4">
-              <i class="ri-headphone-line text-4xl text-neo-blue"></i>
-              <h3 class="text-3xl font-black uppercase">Music</h3>
+          <div class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
+            <div id="music-bars" class="scene" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+              ><i></i>
             </div>
+            <h3 class="mb-3 text-2xl font-black uppercase">Music</h3>
             <p class="font-mono text-sm leading-relaxed text-muted">
               Headphones on is the default state. There's a direct relationship between what's playing and
               what gets built: one album for wiring up a backend, something entirely different for pushing
@@ -305,11 +460,22 @@
             </p>
           </div>
 
-          <div class="reveal tilt border-4 border-line bg-surface p-8 shadow-hard">
-            <div class="mb-4 flex items-center gap-4">
-              <i class="ri-tools-line text-4xl text-neo-orange"></i>
-              <h3 class="text-3xl font-black uppercase">Tinkering</h3>
-            </div>
+          <div class="reveal tilt border-4 border-line bg-surface p-6 shadow-hard">
+            <svg class="scene" viewBox="0 0 320 130" aria-hidden="true">
+              <path d="M0 0h320v130H0z" fill="#ff9f1c" />
+              <g stroke="#000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M0 112h320" />
+                <path d="M118 112l12-26h60l12 26z" fill="#121212" />
+                <g id="turret-head">
+                  <path d="M152 60V16h16v44z" fill="#fffdf5" />
+                  <path class="laser" d="M160 14v-160" stroke="#ff2a2a" stroke-width="3" />
+                  <circle cx="160" cy="73" r="25" fill="#3b82f6" />
+                  <circle cx="160" cy="62" r="10" fill="#fffdf5" />
+                  <circle cx="160" cy="58" r="4" fill="#000" />
+                </g>
+              </g>
+            </svg>
+            <h3 class="mb-3 text-2xl font-black uppercase">Tinkering</h3>
             <p class="font-mono text-sm leading-relaxed text-muted">
               Arduino boards, servos, 3D-printed parts and things that move when they're told to. The
               <a href="/work.html" class="hl-link cursor-hover">face-tracking turret</a> exists purely because
@@ -320,7 +486,7 @@
       </section>
 
       <!-- ============ FAST FACTS ============ -->
-      <section class="mb-12 px-4 py-24">
+      <section class="px-4 py-12">
         <div class="mx-auto max-w-5xl overflow-hidden border-4 border-line bg-neo-black shadow-hard-xl">
           <div class="flex items-center gap-2 border-b-2 border-white/10 bg-white/5 p-4">
             <div class="flex gap-2">
@@ -328,7 +494,7 @@
               <div class="h-3 w-3 rounded-full border border-line bg-yellow-500"></div>
               <div class="h-3 w-3 rounded-full border border-line bg-green-500"></div>
             </div>
-            <span class="ml-4 font-mono text-sm font-bold text-white">abdullah@portfolio: ~ $ whoami</span>
+            <span class="ml-4 font-mono text-sm font-bold text-white">visitor@abdullah.exe: ~</span>
           </div>
 
           <div class="reveal terminal space-y-3 p-6 font-mono text-sm md:p-10 md:text-base">
@@ -370,10 +536,35 @@
                     TODO(abdullah): add spoken languages + hometown here if you want them public. -->
             </div>
           </div>
+          <div class="border-t-2 border-white/10 p-6 pt-4 font-mono text-sm md:px-10 md:text-base">
+            <div id="shell-out" role="log" class="space-y-1"></div>
+            <form id="shell" class="mt-2 flex items-center gap-3">
+              <label for="shell-input" class="text-neo-green"
+                >$<span class="sr-only"> Type a command</span></label
+              >
+              <input
+                id="shell-input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="go"
+                maxlength="60"
+                placeholder="type help"
+                class="min-w-0 flex-1 bg-transparent py-2 text-base text-white outline-none placeholder:text-gray-400"
+              />
+              <button
+                type="submit"
+                class="cursor-hover border-2 border-white/40 px-3 py-2 text-white hover:bg-neo-green hover:text-black"
+              >
+                RUN
+              </button>
+            </form>
+          </div>
         </div>
       </section>
 
-      <section class="mx-auto max-w-5xl px-4 py-24 text-center">
+      <section class="mx-auto max-w-5xl px-4 py-12 text-center">
         <p class="mb-10 font-mono text-xl md:text-2xl">
           Enough about how I think. Here's what I've actually built.
         </p>

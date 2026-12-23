@@ -49,8 +49,8 @@ The whole site is a city for little people. Text stays real HTML, everything pau
 | C3  | The Climb and the contact form animation                        | M    | Done   |
 | C4  | Skills tree                                                     | M    | Done   |
 | C5  | Work page as a street of buildings                              | M    | Done   |
-| C6  | About page                                                      | M    |        |
-| C7  | Logs page                                                       | S    |        |
+| C6  | About page                                                      | M    | Done   |
+| C7  | Logs page                                                       | S    | Done   |
 | C8  | Game: buildings shaped by the type and size of the project      | M    |        |
 | C9  | Game: every building has its own personality                    | M    |        |
 | C10 | Phone, tablet and laptop checks, speed, polish                  | S    |        |
