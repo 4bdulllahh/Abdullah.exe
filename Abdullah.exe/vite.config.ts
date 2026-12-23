@@ -2,10 +2,12 @@ import { readFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
+import { PROJECTS } from './src/data/projects.ts';
+import { featuredCard, projectCard } from './src/lib/render-projects.ts';
 
 const PAGES = ['index', 'about', 'skills', 'logs', 'work'];
 
-/** Replaces `<!-- include nav -->` with src/partials/nav.html and marks the current page's link. */
+/** Fills in the project lists, replaces `<!-- include nav -->` with src/partials/nav.html and marks the current page's link. */
 function partials(): Plugin {
   const dir = resolve(import.meta.dirname, 'src/partials');
   return {
@@ -17,6 +19,12 @@ function partials(): Plugin {
         return html
           .replace(/<!-- include ([a-z]+) -->/g, (_, name: string) =>
             readFileSync(resolve(dir, `${name}.html`), 'utf8'),
+          )
+          .replace('<!-- projects all -->', () => PROJECTS.map(projectCard).join(''))
+          .replace('<!-- projects featured -->', () =>
+            PROJECTS.filter((project) => project.featured)
+              .map(featuredCard)
+              .join(''),
           )
           .replaceAll(`data-page="${page}"`, `data-page="${page}" aria-current="page"`);
       },

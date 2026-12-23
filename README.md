@@ -48,6 +48,8 @@ The full breakdown, with the project each skill was used on, is at [abdullahexe.
 
 | Project | What it is |
 |---|---|
+| [**JackarooArena**](https://jackarooarena.com) | Online 3D board game for friends and bots. TypeScript, Three.js, Cloudflare Workers |
+| [**QRscape**](https://qrscape-ten.vercel.app) | Turns any link into a tiny voxel world that is also a QR code. TypeScript, React, Three.js |
 | [**DocSanitize**](https://docsanitize.vercel.app) | 55 private PDF, image and media tools that run entirely in the browser. TypeScript, Next.js, WebAssembly |
 | [**Paperless**](https://paperless-bay-zeta.vercel.app) | Private, local-first invoicing with live PDF preview for 63 countries. TypeScript, React, Vite |
 | [**HomingPigeon**](https://github.com/4bdulllahh/HomingPigeon) | Desktop app for safe, compliant business cold email. Python, PyQt6, SQLite |
@@ -58,9 +60,11 @@ The full breakdown, with the project each skill was used on, is at [abdullahexe.
 | [**GeoHarvest**](https://github.com/4bdulllahh/GeoHarvest) | Google Maps lead finder with AI lead scoring, no API key. Python, PyQt6, httpx |
 | [**Typencut**](https://typencut-two.vercel.app) | 3D typing game that steers a sports car through traffic. TypeScript, Next.js, Three.js |
 | [**Matrixii**](https://matrixii.vercel.app) | Turns your webcam or any video into Matrix rain in the browser. JavaScript, Canvas |
+| [**Imbalance**](https://github.com/4bdulllahh/imbalance) | CS2 trade-up and price finder that runs on your PC. TypeScript, Next.js, SQLite |
+| [**ration**](https://github.com/4bdulllahh/ration) | Claude Code plugin that saves tokens. Shell |
 | [**Stroke Prediction**](https://www.kaggle.com/code/abood186/stroke-prediction-using-randomforestclassifier) | RandomForest classifier on clinical data. Python, pandas, scikit-learn |
 
-All twenty-three projects are at [abdullahexe.online/work.html](https://abdullahexe.online/work.html).
+All 27 projects are at [abdullahexe.online/work.html](https://abdullahexe.online/work.html).
 
 ## About this repo
 

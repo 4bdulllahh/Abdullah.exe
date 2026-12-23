@@ -3,7 +3,7 @@
 @import '@fontsource-variable/jetbrains-mono';
 @import 'remixicon/fonts/remixicon.css';
 
-@theme {
+@theme static {
   --color-neo-yellow: #fbff48;
   --color-neo-pink: #ff70a6;
   --color-neo-blue: #3b82f6;

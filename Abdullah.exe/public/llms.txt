@@ -142,12 +142,33 @@ Self-taught software engineer and Full Stack Developer based in the United Arab 
 - **Description:** A five-page marketing site for a UAE company that builds car park shades, pergolas and canopies and does home maintenance, with a filterable project gallery, WhatsApp quick-connect and enquiry forms, built to the client's design system. Demo build for client review.
 - **Stack:** TypeScript, React, Vite, React Router, Tailwind CSS, Vercel.
 
+### 24. JackarooArena (Multiplayer 3D Board Game)
+- **Live URL:** https://jackarooarena.com
+- **Description:** Online Jackaroo in a 3D majlis: 2v2, 1v1v1 or 1v1 with friends or bots, private and public rooms, replays and a spectator view. All hands and moves are handled on the server.
+- **Stack:** TypeScript, Three.js, Vite, Cloudflare Workers, Durable Objects, WebSockets.
+
+### 25. QRscape (3D QR Code Worlds)
+- **Live URL:** https://qrscape-ten.vercel.app
+- **Code Repository:** https://github.com/4bdulllahh/qrscape
+- **Description:** Turns any link into a small voxel world that is also a working QR code, with 30 scenes, GIF download and an embed code. Runs entirely in the browser.
+- **Stack:** TypeScript, React, Three.js, Vite, Tailwind CSS.
+
+### 26. Imbalance (CS2 Market Scanner)
+- **Code Repository:** https://github.com/4bdulllahh/imbalance
+- **Description:** Runs on the user's own PC. Finds CS2 trade-ups that come out ahead after fees and skins listed below their usual price, and tracks purchases and sales.
+- **Stack:** TypeScript, Next.js, React, SQLite, Zod.
+
+### 27. ration (Claude Code Plugin)
+- **Code Repository:** https://github.com/4bdulllahh/ration
+- **Description:** Makes Claude Code spend fewer tokens by sending easy jobs to cheaper models and keeping replies short.
+- **Stack:** Shell, Claude Code plugins, GitHub Actions.
+
 ## Site Structure
-- **/** - Landing page: hero, about summary, tech stack grid (62 nodes), experience and education logs, selected works (3x3 grid of nine projects), draggable certifications carousel, contact form.
+- **/** - Landing page: hero, about summary, tech stack grid (62 nodes), experience and education logs, six selected projects, draggable certifications carousel, contact form.
 - **/about.html** - Full biography: origin story, technical beliefs, worldview, working process, life outside code, fast facts terminal.
 - **/skills.html** - Complete technical breakdown across seven categories with proficiency levels and the project each skill was used on.
 - **/logs.html** - Detailed work history, education record and verified university achievements.
-- **/work.html** - All nineteen projects with the problem solved, what was built, and the stack used. Filterable by Web / Mobile / AI & Data / Hardware / Games.
+- **/work.html** - All 27 projects with the problem solved, what was built, and the stack used. Filterable by Web / Mobile / AI & Data / Hardware / Games.
 
 ## Professional Milestone Log
 

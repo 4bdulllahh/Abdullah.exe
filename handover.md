@@ -8,7 +8,8 @@ carry on with the next milestone. The plan below is approved, including pushing 
 
 - **Main page:** headline, short about, 6 projects, skills highlights, short timeline, certificates, contact.
 - **The 6:** JackarooArena, QRscape, DocSanitize, Typencut, HomingPigeon, Face-Tracking Laser.
-- **New on Works:** JackarooArena, QRscape, Imbalance, ration, SkillBridge.
+- **New on Works:** JackarooArena, QRscape, Imbalance, ration. SkillBridge is left out: it is a fork and
+  every commit is by abubakarzahid01. Add it only if the user says which part they made.
 - **3D:** big moments only (headline and game). Elsewhere thick blocks that tilt and press.
 - **Headline:** FULL STACK DEVELOPER in 3D letters that lean from the mouse, can be thrown, then snap back.
 - **Cursor:** a hard-edged block that stretches with speed, snaps to buttons, and shows OPEN or DRAG.
@@ -25,8 +26,8 @@ carry on with the next milestone. The plan below is approved, including pushing 
 | --- | --- | --- | --- |
 | M1 | Contact form really sends | S | Done, waiting for the inbox confirmation |
 | M2 | Vite and TypeScript base, same look | M | Done |
-| M3 | All projects in one list, plus the 5 new ones | M | Next |
-| M4 | Design base: 3D blocks, light and dark | M | |
+| M3 | All projects in one list, plus the new ones | M | Done |
+| M4 | Design base: 3D blocks, light and dark | M | Next |
 | M5 | Cursor, leaning buttons, smooth scroll, loading screen | M | |
 | M6 | Smashable 3D headline. **Stop for review** | M | |
 | M7 | Main page shortened | M | |
@@ -39,7 +40,7 @@ carry on with the next milestone. The plan below is approved, including pushing 
 
 ## Current state
 
-- **Next:** M3. Move the project cards in `work.html` and `index.html` into one typed list.
+- **Next:** M4. Projects live in `src/data/projects.ts` and `src/lib/render-projects.ts` draws both card types.
 - **Open question:** did the FormSubmit confirmation email arrive, and was it clicked? One real test was
   sent on 2026-12-23 and got no answer within 30 seconds, because the service was slow. If it stays
   slow or unreliable, suggest Web3Forms.
