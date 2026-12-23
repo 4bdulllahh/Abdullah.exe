@@ -46,11 +46,11 @@ The whole site is a city for little people. Text stays real HTML, everything pau
 | --- | --------------------------------------------------------------- | ---- | ------ |
 | C1  | Space bug in the game, "Wi-Fi", smaller pictures and icons      | M    | Done   |
 | C2  | Little people who walk, climb, work, sleep and can be picked up | M    | Done   |
-| C3  | The Climb and the contact form animation. **Stop for review**   | M    |        |
-| C4  | Skills tree                                                     | M    |        |
+| C3  | The Climb and the contact form animation                        | M    | Done   |
+| C4  | Skills tree                                                     | M    | Done   |
 | C5  | Work page as a street of buildings                              | M    |        |
 | C6  | About page                                                      | M    |        |
-| C7  | Logs page. **Stop for review**                                  | S    |        |
+| C7  | Logs page                                                       | S    |        |
 | C8  | Game: buildings shaped by the type and size of the project      | M    |        |
 | C9  | Game: every building has its own personality                    | M    |        |
 | C10 | Phone, tablet and laptop checks, speed, polish                  | S    |        |

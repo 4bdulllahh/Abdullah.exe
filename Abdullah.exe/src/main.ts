@@ -1,6 +1,7 @@
 import 'virtual:icons.css';
 import { reduceMotion } from './lib/motion';
 import { initCertRail } from './ui/cert-rail';
+import { initClimb } from './ui/climb';
 import { initClue } from './ui/clue';
 import { initContactForm } from './ui/contact-form';
 import { initCursor } from './ui/cursor';
@@ -8,6 +9,7 @@ import { initFolk } from './ui/folk';
 import { initHop } from './ui/hop';
 import { initLeanAway } from './ui/lean-away';
 import { initMobileMenu, initProgressBar, initProjectFilter, initReveal } from './ui/page';
+import { initSkillTree } from './ui/skill-tree';
 import { initSmoothScroll } from './ui/scroll';
 import { initSound } from './ui/sound';
 import { initTheme } from './ui/theme';
@@ -28,6 +30,8 @@ initCertRail();
 initProjectFilter();
 initTilt();
 initContactForm();
+initClimb();
+initSkillTree();
 initFolk();
 
 /** The visitor asked for less data, or the device is very small. */

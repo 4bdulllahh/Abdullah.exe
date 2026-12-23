@@ -323,6 +323,15 @@ export function initFolk() {
         Object.assign(person, { home: undefined, mood: 'fall', vx: 0, vy: -330, y: person.y - 2 });
     }
   });
+  // A message arrived: everyone in sight jumps.
+  document.addEventListener('folk-cheer', () => {
+    for (const who of citizens) {
+      if (who.el.classList.contains('is-off') || who.person.home === undefined) continue;
+      speak(who, pick(['Mail!', 'It arrived!', 'Woohoo!']), 3);
+      if (!reduceMotion)
+        Object.assign(who.person, { home: undefined, mood: 'fall', vx: 0, vy: -520, y: who.person.y - 2 });
+    }
+  });
   const guide = citizens[0]!;
   window.setTimeout(
     () => speak(guide, page === 'index' ? 'Pick me up!' : pick(here.length ? here : POKE), 5),

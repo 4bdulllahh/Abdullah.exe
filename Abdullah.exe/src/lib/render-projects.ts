@@ -4,6 +4,13 @@ import type { Kind, Project } from '../data/projects';
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 export const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (char) => ESCAPES[char] ?? char);
 
+/** The name in the address, such as work.html#al-habibi-bakery. */
+export const slug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 const accent = (project: Project) => `style="--accent: var(--color-neo-${project.color})"`;
 
 const tags = (stack: string[]) =>
@@ -38,7 +45,7 @@ export function projectCard(project: Project) {
   <div class="flex flex-1 flex-col p-6 ${featured ? 'lg:p-10' : ''}">
     <h3 class="glitch-hover mb-1 text-3xl font-black uppercase ${featured ? 'md:text-5xl' : ''}">${escapeHtml(name)}</h3>
     <p class="mb-4 border-b-4 border-(--accent) pb-2 font-mono text-xs font-bold uppercase">${escapeHtml(tagline)}</p>
-    <details class="story mb-2" ${featured ? 'open' : ''}><summary class="cursor-hover inline-flex items-center gap-2 self-start py-2 font-mono text-sm font-bold ${featured ? 'md:hidden' : ''}" aria-label="${escapeHtml(`The story of ${name}`)}"><i class="ri-add-line border-2 border-line bg-(--accent) px-1 text-black" aria-hidden="true"></i> THE STORY</summary><div class="pt-3">${story}</div></details>
+    <details class="story mb-2" ${featured ? 'open' : ''}><summary class="cursor-hover inline-flex items-center gap-2 self-start py-2 font-mono text-sm font-bold ${featured ? 'md:hidden' : ''}" aria-label="${escapeHtml(`The story of ${name}`)}"><span class="inline-flex border-2 border-line bg-(--accent) px-1 text-black p-0.5" aria-hidden="true"><i class="ri-add-line"></i></span> THE STORY</summary><div class="pt-3">${story}</div></details>
     <div class="project-card-footer pt-4">
       <div class="mb-5 flex flex-wrap gap-2 font-mono text-xs font-bold">${tags(stack)}</div>
       <div class="flex flex-wrap gap-3">${buttons.join('')}</div>

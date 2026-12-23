@@ -678,17 +678,6 @@ body {
   animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
 }
 
-/* ==========================================================================
-   SKILL BARS
-   ========================================================================== */
-.skill-bar-fill {
-  width: 0;
-  --side: #6b6b6b;
-  --depth: 6px;
-  @apply extrude;
-  transition: width 1s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
 /* Big page titles: the letters drop in one by one, then hop when touched (see ui/hop.ts). */
 .hop {
   display: inline-block;
@@ -1132,6 +1121,241 @@ body {
 }
 .sky-blink {
   animation: clue-lamps 11s steps(1) infinite;
+}
+
+/* The ball that reads along (ui/climb.ts). The step it sits on comes forward. */
+#climb-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  transform: translate(0, -300vh);
+  pointer-events: none;
+}
+#climb-ball svg {
+  display: block;
+  transform-origin: 50% 100%;
+}
+.step.is-read {
+  --depth: 22px;
+}
+.step h3 {
+  transform-origin: 0 100%;
+  transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.step.is-read h3 {
+  scale: 1.05;
+}
+
+/* The transmitter in the contact form. Every finished field switches on a lamp, then the letter really travels. */
+.tx-lamps circle {
+  fill: var(--surface);
+  transition: fill 0.2s;
+}
+#contact-form[data-lamps='1'] .tx-lamps circle:nth-child(-n + 1),
+#contact-form[data-lamps='2'] .tx-lamps circle:nth-child(-n + 2),
+#contact-form[data-lamps='3'] .tx-lamps circle {
+  fill: #33ff57;
+}
+.tx-dish {
+  transform-origin: 242px 62px;
+  rotate: -24deg;
+  transition: rotate 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#contact-form:is([data-lamps='3'], [data-state='sending'], [data-state='sent']) .tx-dish {
+  rotate: 8deg;
+}
+.tx-star {
+  transform-origin: 326px 34px;
+  animation: roof-sway 3s ease-in-out infinite alternate;
+}
+.tx-mail {
+  opacity: 0;
+  offset-path: path('M35 76Q150 100 242 52');
+  offset-rotate: 0deg;
+}
+.tx-waves path {
+  opacity: 0;
+}
+.tx-stamp {
+  fill: #0a7a24;
+  stroke: var(--surface);
+  stroke-width: 9;
+  paint-order: stroke;
+  font: 800 26px var(--font-mono);
+  text-anchor: middle;
+  opacity: 0;
+  scale: 2.4;
+  rotate: -7deg;
+  transform-origin: 180px 74px;
+}
+[data-theme='dark'] .tx-stamp {
+  fill: #33ff57;
+}
+#contact-form[data-state='sending'] .tx-wire {
+  stroke-dasharray: 9 7;
+  animation: tx-wire 0.4s linear infinite;
+}
+#contact-form[data-state='sending'] .tx-mail {
+  animation: tx-mail 1.1s cubic-bezier(0.5, 0, 0.6, 1) both;
+}
+#contact-form[data-state='sending'] .tx-waves path {
+  animation: tx-wave 0.9s linear 1s infinite;
+}
+#contact-form[data-state='sending'] .tx-waves path:nth-child(2) {
+  animation-delay: 1.15s;
+}
+#contact-form[data-state='sending'] .tx-waves path:nth-child(3) {
+  animation-delay: 1.3s;
+}
+#contact-form[data-state='sent'] .tx-star {
+  animation: tx-spin 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+#contact-form[data-state='sent'] .tx-stamp,
+#contact-form[data-state='failed'] .tx-stamp {
+  opacity: 1;
+  scale: 1;
+  transition:
+    scale 0.22s cubic-bezier(0.6, 0, 1, 1),
+    opacity 0.1s;
+}
+#contact-form[data-state='failed'] .tx-stamp {
+  fill: #d00000;
+}
+[data-theme='dark'] #contact-form[data-state='failed'] .tx-stamp {
+  fill: #ff7a7a;
+}
+#contact-form[data-state='failed'] .tx-mail {
+  opacity: 1;
+  offset-distance: 0%;
+  animation: tx-back 0.8s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+#contact-form[data-lamps='3']:not([data-state='sending']) button[type='submit'] {
+  animation: tx-ready 1.6s ease-in-out infinite;
+}
+@keyframes tx-wire {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@keyframes tx-mail {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+    scale: 0.3;
+  }
+  25% {
+    scale: 1;
+  }
+  88% {
+    offset-distance: 100%;
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    scale: 0.1;
+  }
+}
+@keyframes tx-back {
+  from {
+    offset-distance: 100%;
+    rotate: 540deg;
+  }
+}
+@keyframes tx-wave {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes tx-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes tx-ready {
+  50% {
+    background-color: #33ff57;
+  }
+}
+
+/* The skill tree (ui/skill-tree.ts). */
+.tree-stage {
+  height: max(196vw, 700px);
+  padding-bottom: 15rem; /* Room for the card under the tree on phones. */
+}
+.tree-stage #tree-card {
+  min-height: 12rem;
+}
+@media (min-width: 768px) {
+  .tree-stage {
+    height: calc(80vw + 15rem);
+  }
+}
+@media (min-width: 1024px) {
+  .tree-stage {
+    height: clamp(620px, 58vw, 860px);
+    padding-bottom: 0;
+  }
+  .tree-stage #tree-card {
+    min-height: 0;
+  }
+}
+#tree {
+  touch-action: pan-y;
+}
+#tree-card {
+  z-index: 2;
+}
+#tree-card.is-new {
+  animation: tree-card 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#tree-bar {
+  transition: width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+@keyframes tree-card {
+  from {
+    rotate: -3deg;
+    translate: 0 14px;
+  }
+}
+.tree-chip {
+  background-color: var(--surface);
+}
+.tree-chip[aria-pressed='true'],
+.tree-chip:hover {
+  background-color: var(--accent);
+  color: #121212;
+}
+/* Skills I am still learning grow while you look at them. */
+.sapling {
+  width: 64px;
+  height: 75px;
+  margin-bottom: 1rem;
+  overflow: visible;
+}
+.sapling .leaf {
+  transform-origin: 30px 48px;
+  animation: sapling 5s cubic-bezier(0.3, 1.3, 0.5, 1) infinite alternate;
+}
+@keyframes sapling {
+  from {
+    scale: 0.35;
+    rotate: -8deg;
+  }
+  to {
+    scale: 1;
+    rotate: 6deg;
+  }
 }
 
 /* The driving game. The card of the nearest building jumps up from below the screen. */

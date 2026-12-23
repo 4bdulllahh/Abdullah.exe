@@ -260,7 +260,7 @@
         <h2 class="mb-12 text-6xl font-black tracking-tighter uppercase md:text-8xl">
           THE<wbr /><span class="text-neo-red">_CLIMB</span>
         </h2>
-        <ol class="grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:items-end lg:gap-5">
+        <ol id="climb" class="relative grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:items-end lg:gap-5">
           <li class="step reveal border-4 border-line bg-neo-yellow p-6 shadow-hard-lg">
             <p class="mb-3 font-mono text-sm font-bold">Jun 2022 - now</p>
             <h3 class="text-3xl leading-none font-black uppercase">Sales Manager</h3>
@@ -528,7 +528,10 @@
       </section>
 
       <section id="contact" class="mx-auto max-w-5xl px-4 py-24">
-        <div class="reveal relative mt-12 border-4 border-line bg-surface p-8 shadow-hard-xl md:p-12">
+        <div
+          data-home="busy"
+          class="reveal relative mt-12 border-4 border-line bg-surface p-8 shadow-hard-xl md:p-12"
+        >
           <div
             class="absolute -top-10 -left-2 rotate-[-5deg] border-4 border-line bg-neo-yellow px-6 py-2 shadow-hard lg:-left-6"
           >
@@ -550,7 +553,7 @@
                   </div>
                   <a
                     href="mailto:abdullahworkaholic@gmail.com"
-                    class="cursor-hover text-base font-bold break-all hover:bg-neo-blue sm:text-xl"
+                    class="cursor-hover text-[min(3.7vw,1rem)] font-bold hover:bg-neo-blue sm:text-xl"
                     >abdullahworkaholic@gmail.com</a
                   >
                 </div>
@@ -624,6 +627,40 @@
                   class="cursor-hover resize-none border-2 border-line bg-surface p-3 font-bold transition-all focus:bg-neo-yellow focus:shadow-hard-sm focus:outline-none"
                 ></textarea>
               </div>
+              <svg id="transmitter" viewBox="0 0 360 112" aria-hidden="true" class="w-full overflow-visible">
+                <g stroke="var(--line)" stroke-width="3" stroke-linejoin="round">
+                  <path d="M0 110h360" />
+                  <path class="tx-wire" d="M62 62Q150 100 236 66" fill="none" />
+                  <path d="M8 110V66l27-20 27 20v44z" fill="#ff70a6" />
+                  <path d="M26 110V84h18v26z" fill="#121212" />
+                  <path d="M228 110l14-46 14 46M233 94h18M238 78h8" fill="none" />
+                  <g class="tx-dish">
+                    <path d="M222 44a26 26 0 0 0 40 20z" fill="#fffdf5" />
+                    <path d="M242 54l14-16" />
+                    <circle cx="257" cy="37" r="4" fill="#ff2a2a" />
+                  </g>
+                  <g class="tx-lamps">
+                    <circle cx="100" cy="24" r="8" />
+                    <circle cx="130" cy="24" r="8" />
+                    <circle cx="160" cy="24" r="8" />
+                  </g>
+                  <g class="tx-star">
+                    <path d="M318 26h16v16h-16z" fill="#3b82f6" />
+                    <path d="M296 28h16v12h-16zM340 28h16v12h-16z" fill="#fbff48" />
+                    <path d="M326 42v8" />
+                  </g>
+                  <g class="tx-mail">
+                    <path d="M-15-10h30v20h-30z" fill="#fbff48" />
+                    <path d="M-15-10L0 2 15-10" fill="none" />
+                  </g>
+                </g>
+                <g class="tx-waves" fill="none" stroke="#33ff57" stroke-width="5">
+                  <path d="M270 40a14 14 0 0 0-4-16" />
+                  <path d="M282 38a28 28 0 0 0-8-26" />
+                  <path d="M294 36a42 42 0 0 0-12-36" />
+                </g>
+                <text x="180" y="82" class="tx-stamp"></text>
+              </svg>
               <button
                 type="submit"
                 class="cursor-hover press w-full border-2 border-line bg-neo-blue py-4 text-xl font-black shadow-hard hover:bg-neo-black hover:text-white"

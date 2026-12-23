@@ -22,7 +22,6 @@ function onceVisible(selector: string, threshold: number, show: (el: HTMLElement
 
 export function initReveal() {
   onceVisible('.reveal', 0.1, (el) => el.classList.add('active'));
-  onceVisible('.skill-bar-fill', 0.4, (el) => (el.style.width = `${el.dataset.level ?? 0}%`));
 }
 
 export function initProgressBar() {
