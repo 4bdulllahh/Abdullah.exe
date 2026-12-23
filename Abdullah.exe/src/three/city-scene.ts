@@ -29,7 +29,7 @@ import { Font, type FontData } from 'three/addons/loaders/FontLoader.js';
 import fontData from '../assets/space-grotesk-bold.json';
 import { CELL, CITY, HALL, PARKS, PLACES, SLAB, TREES, type CityProp, type Place } from '../data/city';
 import type { Color as ColorName } from '../data/projects';
-import { WORLD_BRICKS, type Brick } from '../data/world';
+import { BEND_DASHES, WORLD_BRICKS, type Brick } from '../data/world';
 import { makeBuildings } from './buildings';
 import { makeEffects } from './effects';
 import { makeRallyCar } from './rally-car';
@@ -52,11 +52,15 @@ const RIM = 0.16;
 const font = new Font(fontData as unknown as FontData);
 const unit = new BoxGeometry(1, 1, 1);
 
+/** A block of the city. `owner` is the id of the building it belongs to. */
+type CityBrick = Brick & { owner?: string; round?: boolean };
+
 /** All the blocks that never move. They are drawn together, which keeps phones fast. */
-function bricks() {
-  const list: Brick[] = [];
+function bricks(): CityBrick[] {
+  const list: CityBrick[] = [];
+  let owner: string | undefined;
   const add = (x: number, y: number, z: number, w: number, h: number, d: number, color: string, turn = 0) =>
-    list.push({ x, y: y + h / 2, z, w, h, d, color, turn });
+    list.push({ x, y: y + h / 2, z, w, h, d, color, turn, ...(owner && { owner }) });
 
   for (let cx = -3; cx <= 3; cx++) {
     for (let cz = -3; cz <= 3; cz++) {
@@ -64,32 +68,25 @@ function bricks() {
       const z = cz * CELL;
       const park = PARKS.find((p) => p.x === x && p.z === z);
       const plaza = cx === 0 && cz === 0;
-      add(x, 0, z, SLAB, 0.12, SLAB, plaza ? NEON.yellow : park ? NEON.green : 'surface');
-      // Dashes in the middle of the road on two sides of every block.
+      const color = plaza ? NEON.yellow : park ? NEON.green : 'surface';
+      list.push({ x, y: 0.06, z, w: SLAB, h: 0.12, d: SLAB, color, round: true });
+    }
+  }
+  // Dashes in the middle of every road, and around the four corners of the city.
+  const dash = (x: number, z: number, turn = 0) =>
+    list.push({ x, y: 0.03, z, w: 0.5, h: 0.04, d: 2.6, color: WHITE, flat: true, turn });
+  const LAST = CELL * 3.5;
+  for (let road = -LAST; road <= LAST; road += CELL) {
+    for (let block = -3; block <= 3; block++) {
       for (let i = -2; i <= 2; i++) {
-        list.push({
-          x: x + CELL / 2,
-          y: 0.03,
-          z: z + i * 6,
-          w: 0.5,
-          h: 0.04,
-          d: 2.6,
-          color: WHITE,
-          flat: true,
-        });
-        list.push({
-          x: x + i * 6,
-          y: 0.03,
-          z: z + CELL / 2,
-          w: 2.6,
-          h: 0.04,
-          d: 0.5,
-          color: WHITE,
-          flat: true,
-        });
+        const along = block * CELL + i * 6;
+        if (Math.abs(road) === LAST && Math.abs(along) > LAST - 12) continue;
+        dash(road, along);
+        dash(along, road, Math.PI / 2);
       }
     }
   }
+  for (const { x, z, turn } of BEND_DASHES) dash(x, z, turn);
   for (const { x, z } of TREES) {
     add(x, 0, z, 1.2, 3, 1.2, '#8a4b20');
     add(x, 2.6, z, 4.2, 2.6, 4.2, '#1fa83a', 0.2);
@@ -105,6 +102,7 @@ function bricks() {
     add(x + 2, y + 3.4, z, 8, 4, 6, 'cloud');
   }
   for (const place of PLACES) {
+    owner = place.id;
     if (place.landmark) landmark(place, add);
     else {
       const { x, z, size, height, color } = place;
@@ -248,6 +246,25 @@ async function smallTexture(file: string) {
   return texture;
 }
 
+/** A pavement of size 1 with round corners. */
+function pavement() {
+  const r = 3.4 / SLAB;
+  const outline = new Shape();
+  [0, 1, 2, 3].forEach((i) => {
+    const angle = (i * Math.PI) / 2;
+    const [x, y] = [
+      [0.5 - r, 0.5 - r],
+      [r - 0.5, 0.5 - r],
+      [r - 0.5, r - 0.5],
+      [0.5 - r, r - 0.5],
+    ][i]!;
+    outline.absarc(x!, y!, r, angle, angle + Math.PI / 2, false);
+  });
+  return new ExtrudeGeometry(outline, { depth: 1, bevelEnabled: false, curveSegments: 6 })
+    .translate(0, 0, -0.5)
+    .rotateX(-Math.PI / 2);
+}
+
 export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: boolean) {
   const renderer = new WebGLRenderer({ canvas, antialias: true });
   renderer.shadowMap.enabled = true;
@@ -288,26 +305,25 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
   const world = makeWorld(scene, outline);
 
   const list = bricks();
-  const solid = list.filter((b) => !b.flat);
-  const walls = new InstancedMesh(unit, new MeshLambertMaterial(), list.length);
-  const edges = new InstancedMesh(unit, outline, solid.length);
-  walls.castShadow = walls.receiveShadow = true;
-  const place = new Object3D();
-  list.forEach((b, i) => {
-    place.position.set(b.x, b.y, b.z);
-    place.rotation.y = b.turn ?? 0;
-    place.scale.set(b.w, b.h, b.d);
-    place.updateMatrix();
-    walls.setMatrixAt(i, place.matrix);
+  const pose = new Object3D();
+  const put = (mesh: InstancedMesh, i: number, b: CityBrick, rim: number, by = 1) => {
+    pose.position.set(b.x, b.y * by, b.z);
+    pose.rotation.y = b.turn ?? 0;
+    pose.scale.set(b.w + rim, b.h * by + rim, b.d + rim);
+    pose.updateMatrix();
+    mesh.setMatrixAt(i, pose.matrix);
+  };
+  const sets = [list.filter((b) => !b.round), list.filter((b) => b.round)].map((all, n) => {
+    const solid = all.filter((b) => !b.flat);
+    const shape = n ? pavement() : unit;
+    const walls = new InstancedMesh(shape, new MeshLambertMaterial(), all.length);
+    const edges = new InstancedMesh(shape, outline, solid.length);
+    walls.castShadow = walls.receiveShadow = true;
+    all.forEach((b, i) => put(walls, i, b, 0));
+    solid.forEach((b, i) => put(edges, i, b, RIM * 2));
+    scene.add(walls, edges);
+    return { all, solid, walls, edges };
   });
-  solid.forEach((b, i) => {
-    place.position.set(b.x, b.y, b.z);
-    place.rotation.y = b.turn ?? 0;
-    place.scale.set(b.w + RIM * 2, b.h + RIM * 2, b.d + RIM * 2);
-    place.updateMatrix();
-    edges.setMatrixAt(i, place.matrix);
-  });
-  scene.add(walls, edges);
 
   for (const ramp of CITY.ramps) {
     const side = new Shape();
@@ -372,7 +388,7 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
         scene.add(inner);
       }
     }
-    return { spot, picture, asked: false };
+    return { spot, picture, mesh, asked: false };
   });
   function loadScreens(x: number, z: number) {
     for (const screen of screens) {
@@ -421,9 +437,26 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     return group;
   });
 
+  /** Which blocks each building is made of. */
+  const parts = new Map(
+    PLACES.map(({ id }) => {
+      const own = (from: CityBrick[]) => from.flatMap((b, i) => (b.owner === id ? [i] : []));
+      return [id, { walls: own(sets[0]!.all), edges: own(sets[0]!.solid) }];
+    }),
+  );
   const rally = makeRallyCar(outline, font);
   scene.add(rally.car);
-  const buildings = makeBuildings(scene, outline, PLACES);
+  const buildings = makeBuildings(scene, outline, PLACES, (spot, by) => {
+    const { all, solid, walls, edges } = sets[0]!;
+    const own = parts.get(spot.id)!;
+    for (const i of own.walls) put(walls, i, all[i]!, 0, by);
+    for (const i of own.edges) put(edges, i, solid[i]!, RIM * 2, by);
+    walls.instanceMatrix.needsUpdate = edges.instanceMatrix.needsUpdate = true;
+    const screen = screens.find((s) => s.spot === spot);
+    if (!screen) return;
+    screen.mesh.scale.y = by;
+    screen.mesh.position.y = (spot.height - ((spot.size * 2 + 0.36) * 9) / 16 / 2 - 0.5) * by;
+  });
   const effects = makeEffects(scene, phone);
 
   // More than white, so windows shine at night.
@@ -435,10 +468,12 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
     const themed: Record<string, string> = dark
       ? { surface: '#565078', cloud: '#4a3a78' }
       : { surface: '#e9e6da', cloud: '#ffffff', window: WHITE };
-    list.forEach((b, i) =>
-      walls.setColorAt(i, dark && b.color === 'window' ? shine : new Color(themed[b.color] ?? b.color)),
-    );
-    walls.instanceColor!.needsUpdate = true;
+    for (const { all, walls } of sets) {
+      all.forEach((b, i) =>
+        walls.setColorAt(i, dark && b.color === 'window' ? shine : new Color(themed[b.color] ?? b.color)),
+      );
+      walls.instanceColor!.needsUpdate = true;
+    }
   }
   const lamps = props.filter((p) => p.kind === 'lamp');
   const sky = makeSky(scene, camera, ambient, sun, fog, lamps.length, phone, paint);

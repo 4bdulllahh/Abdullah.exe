@@ -3,6 +3,8 @@ import { play } from './sound';
 
 const HITS = 4;
 const WORD = 'drive';
+const CALLS = ['psst', 'hey!', 'click me', "i'm a secret", 'over here', "don't tell anyone"];
+const OUCH = ['ow!', 'again!', 'one more!'];
 const NEON = ['#fbff48', '#ff70a6', '#33ff57', '#3b82f6', '#ff9f1c', '#a855f7', '#ff2a2a'];
 
 /** Goes through a real link, so the page change plays its curtain. */
@@ -58,9 +60,27 @@ export function initClue() {
       pupils.style.transform = `translate(${x / far}px, ${y / far}px)`;
     });
   }
+  const bubble = document.getElementById('clue-says');
+  let call = 0;
+  let hush = 0;
+  function speak(words: string, time = 2400) {
+    if (!bubble) return;
+    bubble.textContent = words;
+    bubble.classList.add('is-on');
+    clearTimeout(hush);
+    hush = window.setTimeout(() => bubble.classList.remove('is-on'), time);
+  }
+  if (bubble) {
+    const callOut = () => {
+      if (!hits && !document.hidden) speak(CALLS[call++ % CALLS.length]!);
+    };
+    window.setTimeout(callOut, 1800);
+    window.setInterval(callOut, 5200);
+  }
   block?.addEventListener('click', () => {
     if (hits >= HITS) return;
     hits++;
+    if (hits < HITS) speak(OUCH[hits - 1]!, 4000);
     block.dataset.hits = String(hits);
     if (hits < HITS) {
       play('knock');

@@ -44,6 +44,8 @@ export interface Car {
   /** Fuel for the boost, from 0 to 1. Style fills it up. */
   boost: number;
   boosting: boolean;
+  /** The boost ran dry. It works again after letting go of the button. */
+  spent: boolean;
   drifting: boolean;
   /** Seconds since the wheels left the ground. */
   air: number;
@@ -55,7 +57,7 @@ export interface Car {
   flipped: boolean;
   /** The jump button was already down, so holding it does not jump again. */
   held: boolean;
-  /** The loop it is in, and how far round, in radians. */
+  /** The loop it is in, and how far round, in radians. Below zero when driven towards -z. */
   loop?: Loop;
   angle: number;
 }
@@ -69,7 +71,7 @@ export interface Input {
   jump: boolean;
 }
 
-/** A vertical loop, driven towards +z. It comes out `shift` further to the right. */
+/** A vertical loop. Towards +z it starts at `x` and comes out `shift` further to the right. Towards -z it is the other way round. */
 export interface Loop {
   x: number;
   z: number;
@@ -118,6 +120,7 @@ export const makeCar = (x: number, z: number, heading: number): Car => ({
   grounded: true,
   boost: 1,
   boosting: false,
+  spent: false,
   drifting: false,
   air: 0,
   flip: 0,
@@ -194,17 +197,18 @@ const LOOP_SPEED = 17; // Slower than this and the car does not make it round.
 
 /** Carries the car round a loop. It keeps its speed, minus a little for the climb. */
 function rideLoop(car: Car, loop: Loop, dt: number) {
+  const way = Math.sign(car.vz);
   const speed = Math.max(LOOP_SPEED, Math.hypot(car.vx, car.vz) - 3 * dt);
-  car.angle += (speed / loop.radius) * dt;
-  const done = car.angle >= Math.PI * 2;
-  const angle = Math.min(car.angle, Math.PI * 2);
+  car.angle += way * (speed / loop.radius) * dt;
+  const done = Math.abs(car.angle) >= Math.PI * 2;
+  const angle = done ? way * Math.PI * 2 : car.angle;
   // Right is -x for a car that looks along +z.
-  car.x = loop.x - loop.shift * (angle / (Math.PI * 2));
+  car.x = loop.x - loop.shift * (angle / (Math.PI * 2) + (way < 0 ? 1 : 0));
   car.y = loop.radius * (1 - Math.cos(angle));
   car.z = loop.z + loop.radius * Math.sin(angle);
   car.vx = 0;
-  car.vz = speed;
-  car.heading = 0;
+  car.vz = way * speed;
+  car.heading = way < 0 ? Math.PI : 0;
   if (!done) return;
   car.loop = undefined;
   car.angle = 0;
@@ -226,9 +230,12 @@ export function stepCar(car: Car, input: Input, city: City, dt: number) {
   const pressed = input.jump && !car.held;
   car.held = input.jump;
   const fill = (amount: number) => (car.boost = Math.min(1, car.boost + amount));
-  car.boosting = input.boost && input.throttle >= 0 && car.boost > 0;
-  if (car.boosting) car.boost = Math.max(0, car.boost - 0.42 * dt);
-  else fill(0.03 * dt);
+  if (!input.boost) car.spent = false;
+  car.boosting = input.boost && input.throttle >= 0 && !car.spent && car.boost > 0;
+  if (car.boosting) {
+    car.boost = Math.max(0, car.boost - 0.42 * dt);
+    car.spent = car.boost === 0;
+  } else fill(0.03 * dt);
 
   if (car.grounded) {
     const speed = forwardSpeed(car);
@@ -284,8 +291,10 @@ export function stepCar(car: Car, input: Input, city: City, dt: number) {
   car.x += car.vx * dt;
   car.z += car.vz * dt;
   for (const loop of city.loops ?? []) {
-    const enters = oldZ < loop.z && car.z >= loop.z && Math.abs(car.x - loop.x) < 3;
-    if (enters && car.y < 1 && car.vz > LOOP_SPEED && Math.cos(car.heading) > 0.8) {
+    const way = Math.sign(car.vz);
+    const lane = way < 0 ? loop.x - loop.shift : loop.x;
+    const enters = (oldZ - loop.z) * way < 0 && (car.z - loop.z) * way >= 0 && Math.abs(car.x - lane) < 3.5;
+    if (enters && car.y < 1 && car.vz * way > LOOP_SPEED && Math.cos(car.heading) * way > 0.8) {
       car.loop = loop;
       car.angle = 0;
       car.drifting = false;

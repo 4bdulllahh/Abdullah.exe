@@ -1,4 +1,4 @@
-import { Quaternion, Vector3 } from 'three';
+import { Matrix4, Quaternion, Vector3 } from 'three';
 import {
   CITY,
   PARKS,
@@ -46,6 +46,7 @@ const VIEWS = [
   { name: 'CHASE', back: 12, rise: 0.38, follow: 4.5 },
   { name: 'CLOSE', back: 7.5, rise: 0.42, follow: 7 },
   { name: 'SKY', back: 26, rise: 1.25, follow: 2.5 },
+  { name: 'DRIVER', back: 0, rise: 0, follow: 9 },
 ];
 
 /** Dust in the colour of the ground. Hard ground makes none. */
@@ -58,8 +59,11 @@ const DUST: Partial<Record<Surface, string[]>> = {
 /** These fall over flat instead of rolling. */
 const TOPPLES = new Set<CityProp['kind']>(['lamp', 'sign', 'fence', 'umbrella', 'bench']);
 const METAL = new Set<CityProp['kind']>(['lamp', 'sign', 'hydrant', 'bin', 'barrel']);
+/** The eyes of the driver, measured from the middle of the car. */
+const SEAT = new Vector3(0.36, 2.02, -0.85);
 const START_VIEW = { ...START, y: 0 };
 const UP = new Vector3(0, 1, 0);
+const RIGHT = new Vector3(1, 0, 0);
 
 function readFound() {
   try {
@@ -103,7 +107,15 @@ export function startCity(root: HTMLElement) {
 
   // ---- Controls -----------------------------------------------------------------------------
   const atlas = find<HTMLDialogElement>('atlas');
-  const busy = () => list.open || atlas.open || games.open || !driving;
+  const controls = find<HTMLDialogElement>('controls');
+  const showControls = () => {
+    held.clear();
+    controls.showModal();
+  };
+  find('open-controls').addEventListener('click', showControls);
+  find('close-controls').addEventListener('click', () => controls.close());
+  controls.addEventListener('close', () => canvas.focus());
+  const busy = () => list.open || atlas.open || controls.open || games.open || !driving;
   window.addEventListener('keydown', (event) => {
     if (busy() || event.ctrlKey || event.metaKey || event.altKey) return;
     // Keyboard users can still tab to the buttons and press them.
@@ -116,6 +128,7 @@ export function startCity(root: HTMLElement) {
     if (event.code === 'KeyR') reset();
     if (event.code === 'KeyG') games.showMenu();
     if (event.code === 'KeyP') openAtlas();
+    if (event.code === 'KeyK') showControls();
     if (event.code === 'KeyC') nextView();
     if (event.code === 'KeyM') tune();
     if (event.code === 'KeyT') nextSky();
@@ -133,13 +146,30 @@ export function startCity(root: HTMLElement) {
     knob.style.translate = `${stick.x - 56}px ${stick.y - 56}px`;
     (knob.firstElementChild as HTMLElement).style.translate = `${stick.dx * 36}px ${stick.dy * 36}px`;
   };
+  /** Looking around: hold the right mouse button, or use a second finger. */
+  const orbit = { id: -1, x: 0, y: 0, yaw: 0, pitch: 0 };
+  canvas.addEventListener('contextmenu', (event) => event.preventDefault());
   canvas.addEventListener('pointerdown', (event) => {
-    if (busy() || event.pointerType === 'mouse' || stick.id >= 0) return;
+    if (busy()) return;
+    const mouse = event.pointerType === 'mouse';
+    if (mouse ? event.button === 2 : stick.id >= 0 && orbit.id < 0) {
+      canvas.setPointerCapture(event.pointerId);
+      Object.assign(orbit, { id: event.pointerId, x: event.clientX, y: event.clientY });
+    }
+    if (mouse || stick.id >= 0) return;
     canvas.setPointerCapture(event.pointerId);
     Object.assign(stick, { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, dy: 0 });
     showStick();
   });
   canvas.addEventListener('pointermove', (event) => {
+    if (event.pointerId === orbit.id) {
+      orbit.yaw = Math.atan2(
+        Math.sin(orbit.yaw - (event.clientX - orbit.x) * 0.006),
+        Math.cos(orbit.yaw - (event.clientX - orbit.x) * 0.006),
+      );
+      orbit.pitch = Math.max(-0.5, Math.min(1.1, orbit.pitch + (event.clientY - orbit.y) * 0.004));
+      Object.assign(orbit, { x: event.clientX, y: event.clientY });
+    }
     if (event.pointerId !== stick.id) return;
     const dx = (event.clientX - stick.x) / 55;
     const dy = (event.clientY - stick.y) / 55;
@@ -148,6 +178,7 @@ export function startCity(root: HTMLElement) {
     showStick();
   });
   const release = (event: PointerEvent) => {
+    if (event.pointerId === orbit.id) orbit.id = -1;
     if (event.pointerId !== stick.id) return;
     Object.assign(stick, { id: -1, dx: 0, dy: 0 });
     showStick();
@@ -588,7 +619,7 @@ export function startCity(root: HTMLElement) {
     {
       text: phone
         ? 'GAMES has five minigames. Tap the map for secrets'
-        : 'G has five minigames, P has the map and secrets',
+        : 'G: minigames, P: map, K: all controls',
       done: () => tipAge > 7,
     },
   ];
@@ -636,7 +667,7 @@ export function startCity(root: HTMLElement) {
   const goal = new Vector3();
 
   /** Keeps buildings from getting between the camera and the car. */
-  function clearDistance(wanted: number, rise: number) {
+  function clearDistance(wanted: number, rise: number, yaw: number) {
     for (let d = 4; d < wanted; d += 0.75) {
       const x = car.x - Math.sin(yaw) * d;
       const z = car.z - Math.cos(yaw) * d;
@@ -654,15 +685,50 @@ export function startCity(root: HTMLElement) {
   }
   let distance = 15;
 
+  const seat = new Matrix4();
+  const flat = new Quaternion();
+  /** From behind the steering wheel. Returns false in the other views. */
+  function sitInside() {
+    const inside = driving && VIEWS[viewIndex]!.name === 'DRIVER';
+    rally.shell.visible = !inside;
+    rally.cabin.visible = inside;
+    const near = inside ? 0.15 : 0.5;
+    if (camera.near !== near) camera.near = near;
+    if (!inside) return false;
+    rally.cabin.position.copy(rally.shell.position);
+    rally.cabin.rotation.copy(rally.shell.rotation);
+    rally.steering.rotation.z = car.steer * 1.6;
+    rally.car.updateMatrixWorld(true);
+    seat.copy(rally.cabin.matrixWorld);
+    camera.position.copy(SEAT).applyMatrix4(seat);
+    // With reduced motion the view stays level, also in a flip.
+    if (reduceMotion) camera.quaternion.setFromAxisAngle(UP, car.heading);
+    else camera.quaternion.setFromRotationMatrix(seat);
+    // A camera looks along -z, the car along +z.
+    camera.quaternion.multiply(flat.setFromAxisAngle(UP, Math.PI + orbit.yaw));
+    camera.quaternion.multiply(flat.setFromAxisAngle(RIGHT, -orbit.pitch - 0.08));
+    eye.copy(camera.position);
+    look.set(car.x + Math.sin(car.heading) * 5, car.y + 2.4, car.z + Math.cos(car.heading) * 5);
+    yaw = car.heading;
+    return true;
+  }
+
   function moveCamera(dt: number) {
+    // Back behind the car, once it drives and nobody holds the view.
+    if (orbit.id < 0 && Math.hypot(car.vx, car.vz) > 5) {
+      orbit.yaw *= Math.exp(-dt * 2.2);
+      orbit.pitch *= Math.exp(-dt * 2.2);
+    }
+    const seated = sitInside();
     if (!driving) {
       // Behind the start panel the camera circles over the city.
       if (!reduceMotion) intro += dt * 0.12;
       eye.set(Math.sin(intro + 2.6) * 95, 62, Math.cos(intro + 2.6) * 95);
       look.set(0, 0, 0);
-    } else {
+    } else if (!seated) {
       const speed = Math.hypot(car.vx, car.vz);
-      const { back, rise, follow } = VIEWS[viewIndex]!;
+      const { back, rise: normal, follow } = VIEWS[viewIndex]!;
+      const rise = Math.max(0.06, normal + orbit.pitch);
       // In a slide the camera looks where the car is going, not where its nose points.
       const going = speed > 8 && forwardSpeed(car) > 0 ? Math.atan2(car.vx, car.vz) : car.heading;
       let slip = (going - car.heading) % (Math.PI * 2);
@@ -673,37 +739,38 @@ export function startCity(root: HTMLElement) {
       if (turn < -Math.PI) turn += Math.PI * 2;
       yaw += turn * (1 - Math.exp(-dt * follow));
       const wanted = back * (camera.aspect < 1 ? 1.3 : 1) + speed * 0.07;
-      const free = clearDistance(wanted, rise);
+      const around = yaw + orbit.yaw;
+      const free = clearDistance(wanted, rise, around);
       distance += (free - distance) * (1 - Math.exp(-dt * (free < distance ? 14 : 3)));
       goal.set(
-        car.x - Math.sin(yaw) * distance,
+        car.x - Math.sin(around) * distance,
         car.y + 2.2 + distance * rise,
-        car.z - Math.cos(yaw) * distance,
+        car.z - Math.cos(around) * distance,
       );
       // The loop is best seen from the side.
-      if (car.loop && !reduceMotion) goal.set(car.loop.x + 24, 13, car.loop.z - 16);
+      if (car.loop && !reduceMotion) goal.set(car.loop.x + 24, 13, car.loop.z - 16 * Math.sign(car.vz));
       else if (inCut(goal.x, goal.z) && car.y < 3 && (covered(goal.z) || covered(car.z))) goal.y = 4.6;
       else if ((hallAt(car.x, car.z) || (goal.y < 9 && hallAt(goal.x, goal.z))) && car.y < 3)
         goal.y = Math.min(goal.y, 4.4);
       else goal.y = Math.max(goal.y, terrainAt(goal.x, goal.z, goal.y) + 1.5);
-      eye.lerp(goal, 1 - Math.exp(-dt * (reduceMotion ? 60 : 9)));
+      eye.lerp(goal, 1 - Math.exp(-dt * (reduceMotion || orbit.id >= 0 ? 60 : 9)));
       // Looks a little into the corner.
       const side = -car.steer * Math.min(3.5, speed * 0.1);
       goal.set(
-        car.x + Math.sin(yaw) * 5 + Math.cos(yaw) * side,
+        car.x + Math.sin(around) * 5 + Math.cos(around) * side,
         car.y + 2.4,
-        car.z + Math.cos(yaw) * 5 - Math.sin(yaw) * side,
+        car.z + Math.cos(around) * 5 - Math.sin(around) * side,
       );
       look.lerp(goal, 1 - Math.exp(-dt * 12));
     }
-    camera.position.copy(eye);
+    if (!seated) camera.position.copy(eye);
     // Speed widens the view.
     const wide =
       driving && !reduceMotion
         ? Math.min(1, Math.hypot(car.vx, car.vz) / 60) * 12 + (car.boosting ? 8 : 0)
         : 0;
     zoom += (wide - zoom) * (1 - Math.exp(-dt * 5));
-    camera.fov = (camera.aspect < 1 ? 68 : 55) + zoom;
+    camera.fov = (camera.aspect < 1 ? 68 : 55) + (seated ? 12 : 0) + zoom;
     camera.updateProjectionMatrix();
     if (car.boosting) shake = Math.max(shake, 0.12);
     if (shake > 0.01 && !reduceMotion) {
@@ -711,7 +778,7 @@ export function startCity(root: HTMLElement) {
       camera.position.y += (Math.random() - 0.5) * shake;
     }
     shake *= Math.exp(-dt * 8);
-    camera.lookAt(look);
+    if (!seated) camera.lookAt(look);
   }
 
   const { rally } = view;
@@ -726,12 +793,12 @@ export function startCity(root: HTMLElement) {
     rally.car.rotation.set(-car.angle, car.heading, 0);
 
     // The body leans out of corners, dips under braking and bounces on its springs.
-    const roll = car.steer * Math.min(1, Math.abs(speed) / 25) * (car.drifting ? 0.2 : 0.13);
+    const roll = car.steer * Math.min(1, Math.abs(speed) / 25) * (car.drifting ? 0.12 : 0.09);
     lean += (roll - lean) * Math.min(1, dt * 8);
     const pull = Math.max(-1, Math.min(1, (speed - lastSpeed) / Math.max(dt, 0.001) / 60));
-    nod += ((car.grounded ? -pull * 0.09 : 0) - nod) * Math.min(1, dt * 8);
+    nod += ((car.grounded ? -pull * 0.06 : 0) - nod) * Math.min(1, dt * 8);
     squashSpeed += (-squash * 260 - squashSpeed * 13) * dt;
-    squash = Math.max(-0.32, Math.min(0.2, squash + squashSpeed * dt));
+    squash = Math.max(-0.2, Math.min(0.2, squash + squashSpeed * dt));
     const rattle = Math.min(1, Math.abs(speed) / 30) * 0.015 * Math.sin(spin * 1.7);
     rally.shell.position.y = squash + rattle;
     rally.shell.rotation.set(nod, 0, lean);
@@ -761,8 +828,8 @@ export function startCity(root: HTMLElement) {
 
     spin += (speed * dt) / rally.wheelRadius;
     const aim = Math.max(
-      -0.6,
-      Math.min(0.6, -input.steer * 0.42 + (car.drifting ? Math.atan2(side, speed) : 0)),
+      -0.55,
+      Math.min(0.55, -input.steer * 0.42 + (car.drifting ? Math.atan2(side, speed) : 0)),
     );
     for (const { wheel, roll: tyre, front: steers } of rally.wheels) {
       tyre.rotation.x = spin;
@@ -895,6 +962,7 @@ export function startCity(root: HTMLElement) {
         yaw = heading;
       },
       __where: () => ({ ...car }),
+      __camera: () => camera.position.toArray(),
       __life: { traffic, crowd },
       __ids: () => PLACES.map((p) => p.id),
       __target: () => games.target,
@@ -1043,7 +1111,9 @@ export function startCity(root: HTMLElement) {
     });
     stepCrowd(crowd, car, dt * pace, ({ cat }) => driving && play(cat ? 'meow' : 'hop'));
     if (Math.hypot(car.vx, car.vz) > 4 && life.scareBirds(car.x, car.z, 12)) play('flutter');
-    view.updateBuildings(dt * pace, driving ? car : START_VIEW, calm);
+    view.updateBuildings(dt * pace, driving ? car : START_VIEW, calm, (i) => {
+      if (driving) play('hello', i % 5);
+    });
     life.update(dt * pace, now / 1000);
     traffic.forEach((c, i) => sky.setBeam(i, c.x, c.y - c.radius, c.z, c.heading, !c.knocked));
     const inTunnel = inCut(car.x, car.z) && covered(car.z) && car.y < 4;

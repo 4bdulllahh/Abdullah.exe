@@ -82,7 +82,7 @@ test('knocks things over and they come to rest', () => {
 
 test('the boost runs out, and drifting fills it again', () => {
   const car = run(undefined, { throttle: 1, boost: true }, EMPTY, 3);
-  expect(car.boost).toBeLessThan(0.01);
+  expect(car.boost).toBeLessThan(0.05); // Empty after 2.4 seconds, then it slowly fills.
   run(car, { throttle: 1, steer: 1, jump: true }, EMPTY, 2);
   expect(car.drifting).toBe(true);
   expect(car.boost).toBeGreaterThan(0.6);
@@ -103,4 +103,15 @@ test('flips once per jump and always ends the right way up', () => {
   run(car, { jump: true }, EMPTY, 0.1);
   expect(car.flip).toBeGreaterThan(0);
   expect(run(car, {}, EMPTY, 2)).toMatchObject({ flip: 0, grounded: true, flipped: false });
+});
+
+test('an empty boost stays off until the button is let go', () => {
+  const car = run(undefined, { throttle: 1, boost: true }, EMPTY, 3);
+  for (let i = 0; i < 600; i++) {
+    stepCar(car, { throttle: 1, steer: 0, boost: true, jump: false }, EMPTY, 1 / 120);
+    expect(car.boosting).toBe(false);
+  }
+  stepCar(car, { throttle: 1, steer: 0, boost: false, jump: false }, EMPTY, 1 / 120);
+  stepCar(car, { throttle: 1, steer: 0, boost: true, jump: false }, EMPTY, 1 / 120);
+  expect(car.boosting).toBe(true);
 });

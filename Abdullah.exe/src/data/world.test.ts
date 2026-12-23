@@ -66,6 +66,20 @@ test('both gravel roads can be driven from start to end', () => {
   );
 });
 
+test('the loop also works from the other side', () => {
+  const [loop] = LOOPS;
+  const car = makeCar(loop!.x - loop!.shift, 228, Math.PI);
+  let highest = 0;
+  for (let i = 0; i < 600 && car.z > 165; i++) {
+    stepCar(car, { throttle: 1, steer: 0, boost: false, jump: false }, CITY, 1 / 120);
+    highest = Math.max(highest, car.y);
+  }
+  expect(highest).toBeCloseTo(loop!.radius * 2, 0);
+  expect(car).toMatchObject({ angle: 0, grounded: true, loop: undefined });
+  expect(Math.abs(car.x - loop!.x)).toBeLessThan(1);
+  expect(car.z).toBeLessThan(166);
+});
+
 test('the loop turns the car once and lets it out one lane over', () => {
   const [loop] = LOOPS;
   let highest = 0;

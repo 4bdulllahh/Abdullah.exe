@@ -4,12 +4,12 @@ import { mixer } from '../ui/sound';
 /** How loud each part gets at most. The engine stays low on purpose, so it never gets tiring. */
 const LOUD = {
   idle: 0.12,
-  pull: 0.34,
+  pull: 0.22,
   turbo: 0.012,
-  tyres: 0.2,
-  wind: 0.14,
-  boost: 0.34,
-  gravel: 0.3,
+  tyres: 0.1,
+  wind: 0.1,
+  boost: 0.16,
+  gravel: 0.18,
   rain: 0.12,
 };
 
@@ -161,10 +161,10 @@ export function makeCarAudio() {
       if (released) {
         // The "stu-tu-tu" of an old turbo when the driver lifts.
         for (let i = 0; i < 6; i++)
-          hiss(2600 - i * 180, 1300, 0.045, 0.16 * (1 - i / 7), i * 0.052 + i * i * 0.003);
+          hiss(2600 - i * 180, 1300, 0.045, 0.08 * (1 - i / 7), i * 0.052 + i * i * 0.003);
         const pops = 1 + Math.floor(Math.random() * 3);
         for (let i = 0; i < pops; i++)
-          hiss(900, 120, 0.07, 0.5, 0.12 + i * 0.11 + Math.random() * 0.06, 'lowpass');
+          hiss(900, 120, 0.07, 0.2, 0.12 + i * 0.11 + Math.random() * 0.06, 'lowpass');
       }
     },
   };

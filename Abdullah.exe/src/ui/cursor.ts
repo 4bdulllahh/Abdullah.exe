@@ -81,8 +81,16 @@ export function initCursor() {
     wake();
   }
 
+  /** An open dialog is drawn over everything else, so the cursor has to move into it. */
+  function follow() {
+    const home = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document.body;
+    if (cursor.parentElement !== home) home.append(cursor);
+  }
+  document.addEventListener('close', follow, true);
+
   document.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
+    follow();
     if (!cursor.classList.contains('is-on')) {
       now.x = event.clientX;
       now.y = event.clientY;

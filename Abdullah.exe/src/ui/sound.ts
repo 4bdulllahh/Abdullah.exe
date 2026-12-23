@@ -20,6 +20,7 @@ type Sound =
   | 'splash'
   | 'coin'
   | 'ufo'
+  | 'hello'
   | 'beep'
   | 'meow'
   | 'hop'
@@ -27,8 +28,8 @@ type Sound =
   | 'keydown'
   | 'keyup';
 
-/** The volume of the whole site. */
-const VOLUME = 0.088;
+/** The volume of the whole site. The game is quieter: driving around should feel calm. */
+const VOLUME = document.getElementById('city') ? 0.05 : 0.088;
 
 let context: AudioContext | undefined;
 let output: GainNode | undefined;
@@ -161,6 +162,10 @@ export function play(sound: Sound, step = 0, force = 1) {
   if (sound === 'hop') tone(audio, 'triangle', 420 + Math.random() * 260, 900, 0.12, 0.2);
   if (sound === 'flutter')
     for (let i = 0; i < 3; i++) noise(audio, 'bandpass', 900 + i * 300, 500, 0.12 + i * 0.07, 0.14);
+  if (sound === 'hello')
+    [0, 2].forEach((n, i) =>
+      tone(audio, 'sine', noteFrequency(step + n), noteFrequency(step + n), 0.4, 0.16, i * 0.13),
+    );
   if (sound === 'coin') {
     tone(audio, 'square', 988, 988, 0.07, 0.12);
     tone(audio, 'square', 1319, 1319, 0.28, 0.12, 0.07);

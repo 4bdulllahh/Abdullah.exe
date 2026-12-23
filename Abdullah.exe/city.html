@@ -38,10 +38,7 @@
             <li><b>Arrows or WASD</b> drive</li>
             <li><b>Space</b> jumps. In a corner it drifts, in the air it flips</li>
             <li><b>Shift</b> boosts. Drifts, jumps and flips fill it up</li>
-            <li><b>C</b> camera, <b>H</b> horn, <b>M</b> radio, <b>T</b> weather</li>
-            <li><b>G</b> minigames, <b>P</b> map and progress</li>
-            <li><b>Enter</b> opens the building next to you</li>
-            <li><b>R</b> puts everything back</li>
+            <li><b>K</b> shows all controls</li>
           </ul>
           <p class="mb-6 hidden border-l-4 border-neo-purple pl-4 font-mono text-sm pointer-coarse:block">
             Put your thumb anywhere on the road and push where you want to go. JUMP drifts in corners and
@@ -135,6 +132,13 @@
             class="cursor-hover press border-2 border-line bg-neo-yellow px-3 py-2 font-mono text-sm font-bold text-black shadow-hard-sm"
           >
             HORN
+          </button>
+          <button
+            id="city-open-controls"
+            type="button"
+            class="cursor-hover press border-2 border-line bg-neo-pink px-3 py-2 font-mono text-sm font-bold text-black shadow-hard-sm"
+          >
+            CONTROLS
           </button>
         </div>
 
@@ -237,6 +241,154 @@
         </div>
       </div>
 
+      <dialog
+        id="city-controls"
+        aria-label="Controls"
+        data-lenis-prevent
+        class="m-auto max-h-[85dvh] w-[min(56rem,calc(100%-2rem))] overflow-y-auto border-4 border-line bg-paper p-5 text-ink backdrop:bg-black/70 md:p-8"
+      >
+        <div class="mb-5 flex items-center justify-between gap-4">
+          <h2 class="text-3xl font-black uppercase md:text-5xl">Controls</h2>
+          <button
+            id="city-close-controls"
+            type="button"
+            class="cursor-hover press border-2 border-line bg-neo-pink px-3 py-2 font-mono text-sm font-bold text-black shadow-hard-sm"
+          >
+            CLOSE
+          </button>
+        </div>
+        <dl class="grid gap-x-8 font-mono text-sm md:grid-cols-2 pointer-coarse:hidden">
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Drive and steer</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">WASD</kbd
+              ><kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">ARROWS</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Boost</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">SHIFT</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Jump, and flip in the air</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">SPACE</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Drift in a corner</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">HOLD SPACE</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Look around</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">RIGHT CLICK + DRAG</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Change camera, also driver view</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">C</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Open the building next to you</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">ENTER</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Horn</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">H</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Next radio station, or off</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">M</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Next weather</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">T</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Minigames</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">G</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Map and progress</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">P</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Put everything back</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">R</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>This menu</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">K</kbd>
+            </dd>
+          </div>
+        </dl>
+        <dl class="hidden gap-x-8 font-mono text-sm md:grid-cols-2 pointer-coarse:grid">
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Drive and steer</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">PUSH ANYWHERE</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Look around</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">SECOND FINGER</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Jump, and flip in the air</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">JUMP</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Drift in a corner</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">HOLD JUMP</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Boost</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">HOLD BOOST</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Change camera, also driver view</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">CAMERA</kbd>
+            </dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b-2 border-line py-2">
+            <dt>Map and progress</dt>
+            <dd class="flex flex-wrap justify-end gap-1 font-bold">
+              <kbd class="border-2 border-line bg-neo-yellow px-2 py-0.5 text-black">TAP THE MAP</kbd>
+            </dd>
+          </div>
+        </dl>
+      </dialog>
       <dialog
         id="city-atlas"
         aria-label="Map and progress"

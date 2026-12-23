@@ -2,7 +2,7 @@ import { STATIONS, notesAt, stepTime, type Note } from '../lib/stations';
 import { mixer } from '../ui/sound';
 
 /** Very faint: it should feel like it comes from the car, not from the page. */
-const VOLUME = 0.14;
+const VOLUME = 0.23;
 const AHEAD = 0.35; // Seconds of music that are planned in advance.
 const OFF = STATIONS.length;
 

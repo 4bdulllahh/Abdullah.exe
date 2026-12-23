@@ -71,6 +71,10 @@ Phones get lighter effects. The plain list of projects stays.
 - **Secrets:** `src/data/secrets.ts` has the 24 coins and the painted tunnels, `src/three/secrets.ts` draws the coins and the UFO
   (only at night, over the farm). Coins are saved by their place in the list under `city-coins`, so only add new ones at the end.
   Every place, medal and coin together make 100%, which turns the car gold. P opens the map. First-visit tips: `city-tips`.
+- **Greetings:** buildings wave, peek and bounce when the car is close (`makeGreeter` in `src/three/buildings.ts`).
+- **Round corners:** the ground is made of 3 m squares, so `BENDS` in `src/data/world.ts` lays round pieces on top.
+- **Views:** C also has a driver view (`rally.cabin`). Right click and drag, or a second finger, looks around. K lists all controls.
+- **Sound:** the game runs at a lower volume than the site on purpose (`VOLUME` in `src/ui/sound.ts`). It should feel calm.
 - **Minigames:** `src/lib/games.ts` has the rules, times and medals, `src/three/minigames.ts` runs and draws them. Best scores are saved
   in the browser under `city-games`. Combos also count while driving around freely. G opens the menu.
 - `npx vite build --mode test-drive` adds `window.__car(x, y, z, heading)` to jump anywhere. The normal build leaves it out.

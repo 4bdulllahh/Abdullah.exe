@@ -12,6 +12,7 @@ import {
   type Scene,
 } from 'three';
 import {
+  BENDS,
   EDGE,
   HEIGHTS,
   HILL,
@@ -26,7 +27,8 @@ import {
   chance,
   covered,
   inCut,
-  surfaceAt,
+  terrainAt,
+  tileSurface,
   type Surface,
 } from '../data/world';
 import { makeKit } from './kit';
@@ -80,12 +82,29 @@ export function makeWorld(scene: Scene, outline: Material) {
       const x = (col + 0.5) * TILE - EDGE;
       const z = (row + 0.5) * TILE - EDGE;
       if (Math.max(Math.abs(x), Math.abs(z)) < TOWN) continue;
-      if (!inCut(x, z)) tile(row, col, surfaceAt(x, z), false);
+      if (!inCut(x, z)) tile(row, col, tileSurface(x, z), false);
       else {
         const roofed = covered(z);
         tile(row, col, roofed ? 'tunnel' : 'road', true);
         if (roofed) tile(row, col, 'grass', false);
       }
+    }
+  }
+  for (const { x, z, dx, dz, r, kind } of BENDS) {
+    const parts = 8;
+    const at = (i: number) => {
+      const angle = (i / parts) * (Math.PI / 2);
+      const px = x + dx * (r - Math.cos(angle) * r);
+      const pz = z + dz * (r - Math.sin(angle) * r);
+      return [px, terrainAt(px, pz, 0) + 0.03, pz];
+    };
+    const tip = [x, 0.03, z];
+    for (let i = 0; i < parts; i++) {
+      const [a, b] = dx * dz > 0 ? [at(i), at(i + 1)] : [at(i + 1), at(i)];
+      // Two triangles for every piece of ground, so the second one here is empty.
+      points.push(...tip, ...a, ...b, ...tip, ...tip, ...tip);
+      kinds.push(kind);
+      tints.push(0);
     }
   }
   const shape = new BufferGeometry();

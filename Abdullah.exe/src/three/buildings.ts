@@ -1,19 +1,15 @@
 import {
   BoxGeometry,
-  BufferGeometry,
   Color,
   ConeGeometry,
   CylinderGeometry,
   Group,
   IcosahedronGeometry,
   InstancedMesh,
-  Line,
-  LineBasicMaterial,
   Mesh,
   MeshBasicMaterial,
   MeshLambertMaterial,
   Object3D,
-  Vector3,
   type Material,
   type Scene,
 } from 'three';
@@ -210,7 +206,7 @@ const SHOWROOMS: Record<string, Build> = {
   },
 
   /** The turret looks at you. All the time. */
-  'face-tracking-laser-turret'(outline, place) {
+  'face-tracking-laser-turret'(outline) {
     const foot = model(outline, ({ add, box }) => {
       add(new CylinderGeometry(1.8, 2.6, 1.6, 8), BLACK, [0, 0.8, 0]);
       box(5, 0.4, 5, N.yellow, [0, 0.2, 0]);
@@ -222,28 +218,9 @@ const SHOWROOMS: Record<string, Build> = {
       box(0.45, 0.45, 0.2, N.red, [0, 1.1, 1.45], undefined, false);
     });
     head.position.y = 2.7;
-    // A line keeps its width, even when it passes right by the camera.
-    const beam = new Line(
-      new BufferGeometry().setFromPoints([new Vector3(), new Vector3(0, 0, 1)]),
-      new LineBasicMaterial({ color: '#ff1a1a' }),
-    );
-    beam.frustumCulled = false;
-    beam.position.y = 2.7;
-    const dot = new Mesh(new BoxGeometry(0.4, 0.4, 0.4), new MeshBasicMaterial({ color: '#ff1a1a' }));
-    const aim = new Object3D();
     return {
-      group: new Group().add(foot, head, beam, dot),
-      move(time, awake, car) {
-        // Everything here is measured from the middle of the roof.
-        const at = { x: car.x - place.x, y: car.y + 1.5 - place.height - 0.6, z: car.z - place.z };
-        head.lookAt(car.x, car.y + 1.5, car.z);
-        aim.position.copy(head.position);
-        aim.lookAt(at.x, at.y, at.z);
-        beam.quaternion.copy(aim.quaternion);
-        beam.scale.z = Math.hypot(at.x, at.y - 2.7, at.z);
-        dot.position.set(at.x, at.y, at.z);
-        beam.visible = dot.visible = awake > 0.5 && Math.sin(time * 18) > -0.7;
-      },
+      group: new Group().add(foot, head),
+      move: (_time, _awake, car) => head.lookAt(car.x, car.y + 1.5, car.z),
     };
   },
 };
@@ -428,7 +405,91 @@ function neonFrame({ size, height, color }: Place) {
   return { frame, base: new Color(N[color]) };
 }
 
-export function makeBuildings(scene: Scene, outline: Material, places: Place[]) {
+const HELLO = 13; // Metres from the wall where a building says hello.
+
+/** Two arms, and eyes that peek over the edge of the roof. */
+function makeGreeter(scene: Scene, outline: Material, { x, z, size, height, color, landmark }: Place) {
+  const body = new Group();
+  body.position.set(x, 0, z);
+  const arms = [-1, 1].map((side) => {
+    const arm = model(outline, ({ box }) => {
+      box(0.9, 4, 0.9, N[color], [0, -1.8, 0]);
+      box(1.3, 0.5, 1.3, BLACK, [0, -3.9, 0]);
+      box(1.7, 1.6, 0.9, WHITE, [0, -4.8, 0]);
+      for (const f of [-0.6, 0, 0.6]) box(0.45, 1, 0.7, WHITE, [f, -5.9, 0]);
+      box(0.9, 0.5, 0.7, WHITE, [side * -1.1, -4.7, 0], [0, 0, side * 0.5]);
+    });
+    arm.position.set(side * (size + 0.3), Math.min(height * 0.6, 9), size * 0.35);
+    body.add(arm);
+    return arm;
+  });
+  const face = new Group();
+  face.scale.setScalar(1.25);
+  body.add(face);
+  const eyes = landmark
+    ? []
+    : [-1.25, 1.25].map((side) => {
+        const white = model(outline, ({ box }) => box(2, 2.4, 0.6, WHITE, [0, 0, 0]));
+        const pupil = model(outline, ({ box }) => box(0.9, 1.1, 0.2, BLACK, [0, 0, 0], undefined, false));
+        pupil.position.z = 0.35;
+        const eye = new Group().add(white, pupil);
+        eye.position.x = side;
+        face.add(eye);
+        return { eye, pupil };
+      });
+  scene.add(body);
+  const raised = [0, 0];
+
+  return (time: number, shown: number, stretch: number, car: Target, calm: boolean) => {
+    body.visible = shown > 0.02;
+    if (!body.visible) return;
+    const [dx, dz] = [car.x - x, car.z - z];
+    // The arms belong to the side of the building where the car is.
+    const side = (Math.round(Math.atan2(dx, dz) / (Math.PI / 2)) * Math.PI) / 2;
+    const turn = side - body.rotation.y;
+    body.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * (calm ? 1 : 0.12);
+    body.scale.y = stretch;
+    // Waves with the arm on the car's side. The other one would be behind a corner.
+    const sin = Math.sin(body.rotation.y);
+    const cos = Math.cos(body.rotation.y);
+    const waving = dx * cos - dz * sin < 0 ? 0 : 1;
+    arms.forEach((arm, i) => {
+      raised[i]! += (Number(i === waving) - raised[i]!) * (calm ? 1 : 0.1);
+      const up = 2.45 + (calm ? 0 : Math.sin(time * 8) * 0.38);
+      const down = 0.45 + (calm ? 0 : Math.sin(time * 3) * 0.12);
+      arm.rotation.z = (i ? 1 : -1) * shown * (down + (up - down) * raised[i]!);
+      arm.scale.setScalar(shown);
+    });
+    // The eyes slide along the edge of the roof and always look at the car.
+    const edge = (size - 0.5) / Math.max(1, Math.abs(dx), Math.abs(dz));
+    face.position.set((dx * cos - dz * sin) * edge, 0, (dx * sin + dz * cos) * edge);
+    face.rotation.y = Math.atan2(dx, dz) - body.rotation.y;
+    face.position.y = height + 0.6 + 1.6 - (1 - shown) * 4;
+    const blink = !calm && time % 3.4 < 0.13 ? 0.1 : 1;
+    for (const { eye, pupil } of eyes) {
+      eye.scale.y = blink;
+      pupil.position.x = calm ? 0 : Math.sin(time * 0.9) * 0.18;
+      pupil.position.y = -0.5;
+    }
+  };
+}
+
+export function makeBuildings(
+  scene: Scene,
+  outline: Material,
+  places: Place[],
+  /** Makes the walls of a building taller or shorter. */
+  stretchWalls: (place: Place, by: number) => void,
+) {
+  const greeters = places.map((place, i) => ({
+    place,
+    draw: undefined as ReturnType<typeof makeGreeter> | undefined,
+    shown: 0,
+    /** Seconds since the car came close. */
+    age: 9,
+    close: false,
+    time: i,
+  }));
   const pieces = places.flatMap((place, i) => {
     if (place.landmark) return [];
     const show = SHOWROOMS[place.id];
@@ -452,12 +513,37 @@ export function makeBuildings(scene: Scene, outline: Material, places: Place[]) 
       scene.add(neon.frame);
     }
     move(i, 0, { x: place.x, y: 0, z: place.z + 40 });
-    return [{ place, move, neon, awake: 0, time: i }];
+    return [{ place, group, move, neon, awake: 0, time: i }];
   });
 
   return {
-    /** `calm` shows every piece finished and still. */
-    update(dt: number, car: Target, calm: boolean) {
+    /** `calm` shows every piece finished and still. `onHello` runs when a building starts to wave. */
+    update(dt: number, car: Target, calm: boolean, onHello: (index: number) => void) {
+      greeters.forEach((g, i) => {
+        const { place } = g;
+        const gap = Math.max(Math.abs(car.x - place.x), Math.abs(car.z - place.z)) - place.size;
+        // A little further to leave than to arrive, or it would flicker on the border.
+        const close = gap < HELLO + (g.close ? 3 : 0) && car.y < 30;
+        if (close && !g.close) {
+          g.age = 0;
+          onHello(i);
+        }
+        g.close = close;
+        if (!close && g.shown === 0) return;
+        g.draw ??= makeGreeter(scene, outline, place);
+        g.shown += (Number(close) - g.shown) * (calm ? 1 : 1 - Math.exp(-dt * 6));
+        if (!close && g.shown < 0.01) g.shown = 0;
+        g.time += dt;
+        g.age += dt;
+        // A happy bounce at first, then slow breathing.
+        const bounce = Math.exp(-g.age * 2.6) * Math.sin(g.age * 13) * 0.09;
+        const by = calm ? 1 : 1 + (bounce + Math.sin(g.time * 3) * 0.012) * g.shown;
+        g.draw(g.time, g.shown, by, car, calm);
+        stretchWalls(place, by);
+        const piece = pieces.find((p) => p.place === place);
+        if (piece) piece.group.position.y = place.height * by + 0.6 * by;
+        if (piece?.neon) piece.neon.frame.scale.y = by;
+      });
       for (const piece of pieces) {
         const { place, neon } = piece;
         const near = Math.hypot(place.x - car.x, place.z - car.z) < WAKE;

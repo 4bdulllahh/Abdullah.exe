@@ -164,8 +164,58 @@ for (let row = 0; row <= TILES; row++) {
   }
 }
 
+/**
+ * Round road corners. The ground is made of squares, so each corner gets a small piece on top.
+ * `x`, `z` is the sharp corner, `dx`, `dz` point to the middle of the curve, `kind` fills the tip.
+ */
+export interface Bend {
+  x: number;
+  z: number;
+  dx: number;
+  dz: number;
+  r: number;
+  kind: Surface;
+}
+const bend = (x: number, z: number, dx: number, dz: number, r: number, kind: Surface): Bend => ({ x, z, dx, dz, r, kind }); // prettier-ignore
+const BOTH = [-1, 1];
+export const BENDS: Bend[] = [
+  ...BOTH.flatMap((a) => BOTH.map((b) => bend(a * TOWN, b * TOWN, -a, -b, 17, 'grass'))),
+  // The two turns of the hill road, outside and inside.
+  bend(192, -63, -1, 1, 15, 'grass'),
+  bend(192, 81, -1, -1, 15, 'grass'),
+  bend(180, -51, -1, 1, 6, 'road'),
+  bend(180, 69, -1, -1, 6, 'road'),
+  // Where a road leaves the city.
+  ...[-63, 69].map((z) => bend(TOWN, z, 1, -1, 5, 'road')),
+  ...[-51, 81].map((z) => bend(TOWN, z, 1, 1, 5, 'road')),
+  ...BOTH.map((a) => bend(a * 6, TOWN, a, 1, 5, 'road')),
+  ...BOTH.map((a) => bend(-TOWN, a * 6, -1, a, 5, 'road')),
+  ...BOTH.map((a) => bend(a * 99, 141, -a, 1, 10, 'grass')),
+];
+const bendAt = (x: number, z: number) =>
+  BENDS.find((b) => {
+    const across = (x - b.x) * b.dx;
+    const along = (z - b.z) * b.dz;
+    if (across < 0 || along < 0 || across > b.r || along > b.r) return false;
+    return Math.hypot(b.r - across, b.r - along) > b.r;
+  });
+/** The middle line of the big turns. */
+export const BEND_DASHES = BENDS.slice(0, 6).flatMap(({ x, z, dx, dz, r }, i) => {
+  const out = r - (i < 4 ? 7 : 6);
+  return [0.18, 0.5, 0.82].map((part) => {
+    const angle = (part * Math.PI) / 2;
+    return {
+      x: x + dx * (r - Math.cos(angle) * out),
+      z: z + dz * (r - Math.sin(angle) * out),
+      turn: -dx * dz * angle,
+    };
+  });
+});
+
 const tile = (v: number) => Math.max(0, Math.min(TILES - 1, Math.floor((v + EDGE) / TILE)));
-export const surfaceAt = (x: number, z: number) => SURFACES[GROUND[tile(z) * TILES + tile(x)]!]!;
+/** What a whole square is made of, without the round corners that lie on top. */
+export const tileSurface = (x: number, z: number) => SURFACES[GROUND[tile(z) * TILES + tile(x)]!]!;
+export const surfaceAt = (x: number, z: number) => bendAt(x, z)?.kind ?? tileSurface(x, z);
 
 /** The two sides of the road cut into the hill, and whether the hill closes over it. */
 export const inCut = (x: number, z: number) =>
@@ -213,6 +263,8 @@ for (const [x1, z1, x2, z2] of ROADS) {
   const across = x2 - x1 > z2 - z1;
   const length = across ? x2 - x1 : z2 - z1;
   for (let at = 3; at < length; at += 6) {
+    // The turns of the hill road have their own dashes.
+    if (across ? x1 + at > 177 : x1 === 180 && (at < 15 || at > length - 15)) continue;
     WORLD_BRICKS.push({
       x: across ? x1 + at : (x1 + x2) / 2,
       y: 0.03,
@@ -396,9 +448,27 @@ for (let i = 0; i < 6; i++) {
   show(0, 2.2, z, 12.2, 1.1, 3.8, BLACK);
   for (const x of [-4, 4]) show(x, 0, z, 1.8, 1.4, 3.9, BLACK);
 }
-/** Drives up the inside and comes out one lane further. */
+/** Drives up the inside and comes out one lane further. Works from both sides, each with its own lane. */
 export const LOOPS: Loop[] = [{ x: 48, z: 189, radius: 9, shift: 7 }];
 for (const { x, z, radius, shift } of LOOPS) {
+  // Arrows on the ground show the lane.
+  for (const way of [-1, 1]) {
+    for (let i = 0; i < 4; i++) {
+      for (const side of [-1, 1]) {
+        WORLD_BRICKS.push({
+          x: (way < 0 ? x : x - shift) + side * 0.75,
+          y: 0.04,
+          z: z + way * (13 + i * 3.4),
+          w: 0.6,
+          h: 0.06,
+          d: 2.4,
+          color: N.yellow,
+          turn: side * way * 0.75,
+          flat: true,
+        });
+      }
+    }
+  }
   const parts = 28;
   for (let i = 0; i < parts; i++) {
     // Drawn by the scene as tilted plates. These are only the posts that hold it up.
