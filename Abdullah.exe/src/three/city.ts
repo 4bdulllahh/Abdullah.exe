@@ -1,11 +1,24 @@
 import { Quaternion, Vector3 } from 'three';
-import { CITY, PLACES, START, makeProps, placeNear, type CityProp, type Place } from '../data/city';
+import {
+  CITY,
+  PARKS,
+  PLACES,
+  START,
+  makeProps,
+  placeNear,
+  weather,
+  type CityProp,
+  type Place,
+} from '../data/city';
 import { EDGE, SEA, areaAt, covered, inCut, surfaceAt, terrainAt, type Surface } from '../data/world';
 import { forwardSpeed, groundAt, makeCar, stepCar, stepProps, type Input } from '../lib/car';
+import { makeCrowd, startle, stepCrowd } from '../lib/crowd';
 import { reduceMotion } from '../lib/motion';
+import { makeTraffic, stepTraffic } from '../lib/traffic';
 import { play } from '../ui/sound';
 import { makeCarAudio } from './car-audio';
 import { NEON, makeScene } from './city-scene';
+import { makeLife } from './life-models';
 import { makeRadio } from './radio';
 
 const STEP = 1 / 120;
@@ -40,6 +53,7 @@ const DUST: Partial<Record<Surface, string[]>> = {
 /** These fall over flat instead of rolling. */
 const TOPPLES = new Set<CityProp['kind']>(['lamp', 'sign', 'fence', 'umbrella', 'bench']);
 const METAL = new Set<CityProp['kind']>(['lamp', 'sign', 'hydrant', 'bin', 'barrel']);
+const START_VIEW = { ...START, y: 0 };
 const UP = new Vector3(0, 1, 0);
 
 function readFound() {
@@ -64,7 +78,16 @@ export function startCity(root: HTMLElement) {
   const phone = window.matchMedia('(pointer: coarse)').matches;
   const props = makeProps();
   const view = makeScene(canvas, props, phone);
-  const { renderer, scene, camera, sun } = view;
+  const { renderer, scene, camera, sky } = view;
+  const traffic = makeTraffic(phone ? 10 : 22);
+  const blocks = [...PLACES, ...PARKS];
+  const crowd = makeCrowd(blocks, phone ? 36 : 90, phone ? 6 : 16);
+  const birdSpots = [
+    { x: 6, z: -4 },
+    ...PARKS.map(({ x, z }) => ({ x: x + 7, z: z + 7 })),
+    { x: -60, z: -136 },
+  ];
+  const life = makeLife(scene, view.outline, traffic, crowd, birdSpots, phone ? 18 : 42);
 
   let car = makeCar(START.x, START.z, START.heading);
   const held = new Set<string>();
@@ -87,6 +110,7 @@ export function startCity(root: HTMLElement) {
     if (event.code === 'KeyR') reset();
     if (event.code === 'KeyC') nextView();
     if (event.code === 'KeyM') tune();
+    if (event.code === 'KeyT') nextSky();
     if (event.code === 'KeyH' && !event.repeat) honk();
     if ((event.code === 'Enter' || event.code === 'KeyE') && !onControl && !event.repeat) {
       find('links').querySelector('a')?.click();
@@ -151,6 +175,7 @@ export function startCity(root: HTMLElement) {
     car = makeCar(START.x, START.z, START.heading);
     const fresh = makeProps();
     props.forEach((prop, i) => Object.assign(prop, fresh[i]));
+    makeTraffic(traffic.length).forEach((fresh, i) => Object.assign(traffic[i]!, fresh));
     resetProps();
     spouts.length = 0;
     trail.length = 0;
@@ -166,11 +191,17 @@ export function startCity(root: HTMLElement) {
       mesh.position.set(prop.x, prop.y, prop.z);
       view.syncProp(prop);
     });
+    view.lamps.forEach((lamp, i) => showPool(lamp, i, true));
+  }
+  /** The light on the ground under a street lamp. Gone when the lamp is knocked over. */
+  function showPool({ x, z, turn }: CityProp, i: number, on: boolean) {
+    sky.setPool(i, x + Math.sin(turn) * 1.8, z + Math.cos(turn) * 1.8, on);
   }
   resetProps();
   /** Broken hydrants. */
   const spouts: { x: number; y: number; z: number; until: number }[] = [];
   function onKnock(prop: CityProp, i: number) {
+    if (prop.kind === 'lamp') showPool(prop, view.lamps.indexOf(prop), false);
     if (prop.kind !== 'hydrant' || falls[i]!.tip) return;
     falls[i]!.tip = 1;
     spouts.push({ x: prop.x, y: prop.y, z: prop.z, until: performance.now() + 14000 });
@@ -232,8 +263,24 @@ export function startCity(root: HTMLElement) {
     tune();
     canvas.focus();
   });
+  function showSky() {
+    find('sky').textContent = sky.name;
+    weather.grip = sky.raining ? 0.72 : 1;
+  }
+  showSky();
+  function nextSky() {
+    sky.next();
+    say(sky.name);
+    showSky();
+  }
+  find('sky').addEventListener('click', () => {
+    nextSky();
+    canvas.focus();
+  });
   function honk() {
     play('horn');
+    startle(crowd, car.x, car.z);
+    life.scareBirds(car.x, car.z, 26);
   }
   find('horn').addEventListener('click', () => {
     honk();
@@ -362,6 +409,8 @@ export function startCity(root: HTMLElement) {
       pen.fillStyle = found.has(place.id) ? NEON[place.color] : '#77738a';
       pen.fillRect(at(place.x) - side / 2, at(place.z) - side / 2, side, side);
     }
+    pen.fillStyle = '#ffffff';
+    for (const { x, z } of traffic) pen.fillRect(at(x) - 2, at(z) - 2, 4, 4);
     pen.save();
     pen.translate(at(car.x), at(car.z));
     pen.rotate(-car.heading);
@@ -626,7 +675,10 @@ export function startCity(root: HTMLElement) {
     camera.aspect = width / height;
   }
   new ResizeObserver(resize).observe(root);
-  new MutationObserver(view.paint).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  new MutationObserver(() => {
+    sky.followTheme();
+    showSky();
+  }).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   resize();
 
   /** One sound per kind of thing at a time, or a full strike would be a wall of noise. */
@@ -650,6 +702,7 @@ export function startCity(root: HTMLElement) {
         yaw = heading;
       },
       __where: () => ({ ...car }),
+      __life: { traffic, crowd },
     });
   }
 
@@ -680,6 +733,10 @@ export function startCity(root: HTMLElement) {
         if (byCar) knock = Math.max(knock, strength);
         if (byCar) onKnock(prop, props.indexOf(prop));
         if (strength > 3) clack(prop.kind, Math.min(1, strength / 24));
+      });
+      stepProps(traffic, car, CITY, STEP, (_, strength, byCar) => {
+        if (byCar) knock = Math.max(knock, strength);
+        if (strength > 5) clack('bin', Math.min(1, strength / 30));
       });
       if (wasGrounded && !car.grounded && input.jump) play('jump');
       if (!wasGrounded && car.grounded) land(fall);
@@ -753,9 +810,22 @@ export function startCity(root: HTMLElement) {
     for (const sign of view.signs) {
       sign.rotation.y = Math.atan2(camera.position.x - sign.position.x, camera.position.z - sign.position.z);
     }
-    const focus = driving ? car : START;
-    sun.position.set(focus.x + 45, 80, focus.z - 35);
-    sun.target.position.set(focus.x, 0, focus.z);
+    // The city goes on behind the start panel too.
+    const calm = reduceMotion;
+    stepTraffic(traffic, car, dt * pace, Math.random, ({ x, z }) => {
+      if (driving && Math.hypot(x - car.x, z - car.z) < 40) play('beep');
+    });
+    stepCrowd(crowd, car, dt * pace, ({ cat }) => driving && play(cat ? 'meow' : 'hop'));
+    if (Math.hypot(car.vx, car.vz) > 4 && life.scareBirds(car.x, car.z, 12)) play('flutter');
+    life.update(dt * pace, now / 1000);
+    traffic.forEach((c, i) => sky.setBeam(i, c.x, c.y - c.radius, c.z, c.heading, !c.knocked));
+    const inTunnel = inCut(car.x, car.z) && covered(car.z) && car.y < 4;
+    const newSky = sky.update(dt, now / 1000, driving ? car : START_VIEW, {
+      running: driving,
+      inside: inTunnel,
+      calm,
+    });
+    if (newSky) showSky();
     if (driving) {
       const place = placeNear(car.x, car.z);
       if (place !== near) showPlace(place);
@@ -771,6 +841,7 @@ export function startCity(root: HTMLElement) {
             slide,
             boosting: car.boosting,
             grounded: car.grounded,
+            rain: sky.raining && !inTunnel,
             gravel: DUST[surfaceAt(car.x, car.z)] !== undefined,
           },
           dt,

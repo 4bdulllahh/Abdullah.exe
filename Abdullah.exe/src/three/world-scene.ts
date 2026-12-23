@@ -170,6 +170,7 @@ export function makeWorld(scene: Scene, outline: Material) {
       banner.rotation.y = Math.sin(time * 1.6) * 0.35;
       foam.position.set(Math.sin(time * 0.4) * 3, SEA + 0.04 + Math.sin(time * 1.3) * 0.06, 0);
     },
+    /** Night has its own colours, because dark versions of the day's look muddy. */
     paint(dark: boolean) {
       const colors = GROUND[dark ? 'dark' : 'light'];
       const mix = new Color();

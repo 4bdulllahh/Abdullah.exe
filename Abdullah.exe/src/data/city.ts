@@ -250,12 +250,18 @@ const FEEL: Record<Surface, Feel> = {
   water: { grip: 0.5, pace: 0.4 },
 };
 
+/** Rain makes every road a little slippery. */
+export const weather = { grip: 1 };
+
 export const CITY: City = {
   half: EDGE,
   ramps: [...RAMPS, ...WORLD_RAMPS],
   loops: LOOPS,
   terrain: terrainAt,
-  feel: (x, z) => FEEL[surfaceAt(x, z)],
+  feel: (x, z) => {
+    const { grip, pace } = FEEL[surfaceAt(x, z)];
+    return { grip: grip * weather.grip, pace };
+  },
   boxes: [
     ...PLACES.map(({ x, z, size, height }): Box => ({ x, z, w: size, d: size, top: height })),
     ...TREES.map(({ x, z }): Box => ({ x, z, w: 0.7, d: 0.7, top: 6 })),

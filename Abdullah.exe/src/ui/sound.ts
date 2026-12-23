@@ -18,6 +18,10 @@ type Sound =
   | 'letter'
   | 'clang'
   | 'splash'
+  | 'beep'
+  | 'meow'
+  | 'hop'
+  | 'flutter'
   | 'keydown'
   | 'keyup';
 
@@ -143,6 +147,14 @@ export function play(sound: Sound, step = 0, force = 1) {
     tone(audio, 'triangle', 900 + Math.random() * 500, 620, 0.07, 0.4 * force);
     noise(audio, 'bandpass', 2600, 1500, 0.04, 0.35 * force);
   }
+  if (sound === 'beep') for (const pitch of [330, 415]) tone(audio, 'square', pitch, pitch, 0.2, 0.05);
+  if (sound === 'meow') {
+    tone(audio, 'sawtooth', 620, 880, 0.12, 0.07);
+    tone(audio, 'triangle', 880, 480, 0.34, 0.16);
+  }
+  if (sound === 'hop') tone(audio, 'triangle', 420 + Math.random() * 260, 900, 0.12, 0.2);
+  if (sound === 'flutter')
+    for (let i = 0; i < 3; i++) noise(audio, 'bandpass', 900 + i * 300, 500, 0.12 + i * 0.07, 0.14);
   if (sound === 'splash') {
     noise(audio, 'lowpass', 2400, 260, 0.6, 0.7);
     noise(audio, 'bandpass', 3600, 1200, 0.3, 0.25);

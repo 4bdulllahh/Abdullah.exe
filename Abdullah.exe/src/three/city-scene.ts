@@ -34,6 +34,7 @@ import { makeEffects } from './effects';
 import { makeRallyCar } from './rally-car';
 import { makeStreet } from './street-models';
 import { makeWorld } from './world-scene';
+import { makeSky } from './sky';
 
 export const NEON: Record<ColorName, string> = {
   yellow: '#fbff48',
@@ -115,8 +116,8 @@ function bricks() {
       add(x, 0, z, through, 3, 2.6, BLACK);
       if (place.height > 14) {
         for (const at of [-4.6, 4.6]) {
-          add(x + at, 2.6, z, 2.4, 2.8, through, WHITE);
-          add(x, 2.6, z + at, through, 2.8, 2.4, WHITE);
+          add(x + at, 2.6, z, 2.4, 2.8, through, 'window');
+          add(x, 2.6, z + at, through, 2.8, 2.4, 'window');
         }
       }
     }
@@ -392,37 +393,37 @@ export function makeScene(canvas: HTMLCanvasElement, props: CityProp[], phone: b
   scene.add(rally.car);
   const effects = makeEffects(scene, phone);
 
-  function paint() {
-    const css = getComputedStyle(document.documentElement);
-    const token = (name: string) => css.getPropertyValue(name).trim();
-    const dark = document.documentElement.dataset.theme === 'dark';
-    (scene.background as Color).set(dark ? '#1d1233' : token('--paper'));
-    fog.color.set(dark ? '#1d1233' : token('--paper'));
-    outline.color.set(dark ? '#000000' : token('--line'));
-    signFace.color.set(token('--ink'));
+  // More than white, so windows shine at night.
+  const shine = new Color('#ffd84a').multiplyScalar(2.4);
+  function paint(dark: boolean) {
+    outline.color.set(dark ? '#000000' : BLACK);
+    signFace.color.set(dark ? WHITE : BLACK);
     world.paint(dark);
-    ambient.intensity = dark ? 1.1 : 1.5;
-    sun.intensity = dark ? 1.5 : 2.1;
     const themed: Record<string, string> = dark
       ? { surface: '#565078', cloud: '#4a3a78' }
-      : { surface: '#e9e6da', cloud: '#ffffff' };
-    list.forEach((b, i) => walls.setColorAt(i, new Color(themed[b.color] ?? b.color)));
+      : { surface: '#e9e6da', cloud: '#ffffff', window: WHITE };
+    list.forEach((b, i) =>
+      walls.setColorAt(i, dark && b.color === 'window' ? shine : new Color(themed[b.color] ?? b.color)),
+    );
     walls.instanceColor!.needsUpdate = true;
   }
-  paint();
+  const lamps = props.filter((p) => p.kind === 'lamp');
+  const sky = makeSky(scene, camera, ambient, sun, fog, lamps.length, phone, paint);
+  paint(sky.name === 'NIGHT');
 
   return {
     renderer,
     scene,
     camera,
-    sun,
     rally,
     effects,
     propMeshes,
     syncProp: street.sync,
     updateWorld: world.update,
     signs,
-    paint,
+    sky,
+    lamps,
+    outline,
     loadScreens,
   };
 }

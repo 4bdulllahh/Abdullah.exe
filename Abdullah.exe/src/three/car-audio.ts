@@ -2,7 +2,16 @@ import { makeGearbox, stepGearbox, type EngineState } from '../lib/gearbox';
 import { mixer } from '../ui/sound';
 
 /** How loud each part gets at most. The engine stays low on purpose, so it never gets tiring. */
-const LOUD = { idle: 0.12, pull: 0.34, turbo: 0.012, tyres: 0.2, wind: 0.14, boost: 0.34, gravel: 0.3 };
+const LOUD = {
+  idle: 0.12,
+  pull: 0.34,
+  turbo: 0.012,
+  tyres: 0.2,
+  wind: 0.14,
+  boost: 0.34,
+  gravel: 0.3,
+  rain: 0.12,
+};
 
 /** Firing pulses of a five cylinder engine, written into a loop. No two pulses are the same. */
 function engineLoop(audio: AudioContext, bite: number) {
@@ -42,6 +51,7 @@ export interface CarNoise extends EngineState {
   boosting: boolean;
   grounded: boolean;
   gravel: boolean;
+  rain: boolean;
 }
 
 export function makeCarAudio() {
@@ -75,6 +85,7 @@ export function makeCarAudio() {
       tyres: loop(noise, squeal),
       wind: loop(noise, filter('lowpass', 420)),
       boost: loop(noise, filter('bandpass', 700, 0.7)),
+      rain: loop(noise, filter('highpass', 2400, 0.4)),
       gravel: loop(noise, filter('bandpass', 1500, 0.5)),
     };
   }
@@ -143,6 +154,7 @@ export function makeCarAudio() {
       level('tyres', slide, 0.05);
       parts.squeal.frequency.setTargetAtTime(820 + slide * 260 + Math.sin(now * 23) * 40, now, 0.03);
       level('gravel', car.grounded && car.gravel ? car.speed / 30 + car.slide / 20 : 0);
+      level('rain', car.rain ? 1 : 0, 0.6);
       level('wind', (car.speed / 58) ** 2, 0.15);
       level('boost', car.boosting ? 1 : 0, 0.09);
 

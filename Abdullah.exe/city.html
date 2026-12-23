@@ -23,11 +23,8 @@
         class="absolute inset-0 h-full w-full touch-none outline-none"
       ></canvas>
 
-      <div
-        id="city-intro"
-        class="absolute inset-0 flex items-center justify-center overflow-y-auto p-4 pt-24"
-      >
-        <div class="w-full max-w-xl border-4 border-line bg-surface p-6 shadow-hard-lg md:p-8">
+      <div id="city-intro" class="absolute inset-0 flex overflow-y-auto p-4 pt-24">
+        <div class="m-auto w-full max-w-xl border-4 border-line bg-surface p-6 shadow-hard-lg md:p-8">
           <h2 class="mb-3 text-5xl leading-[0.85] font-black tracking-tighter uppercase md:text-7xl">
             You found<br />the city
           </h2>
@@ -41,7 +38,7 @@
             <li><b>Arrows or WASD</b> drive</li>
             <li><b>Space</b> jumps. In a corner it drifts, in the air it flips</li>
             <li><b>Shift</b> boosts. Drifts, jumps and flips fill it up</li>
-            <li><b>C</b> camera, <b>H</b> horn, <b>M</b> radio</li>
+            <li><b>C</b> camera, <b>H</b> horn, <b>M</b> radio, <b>T</b> weather</li>
             <li><b>Enter</b> opens the building next to you</li>
             <li><b>R</b> puts everything back</li>
           </ul>
@@ -98,6 +95,12 @@
             CAMERA
           </button>
           <button
+            id="city-sky"
+            type="button"
+            title="Next weather"
+            class="cursor-hover press border-2 border-line bg-neo-green px-3 py-2 font-mono text-sm font-bold text-black shadow-hard-sm"
+          ></button>
+          <button
             id="city-radio"
             type="button"
             title="Next radio station"
@@ -118,7 +121,7 @@
           class="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 border-4 border-black bg-neo-yellow px-4 py-1 text-3xl font-black whitespace-nowrap text-black opacity-0 shadow-hard md:text-5xl"
         ></p>
         <div
-          class="absolute bottom-6 left-4 w-40 border-4 border-black bg-neo-black shadow-hard-sm md:w-64 pointer-coarse:top-60 pointer-coarse:bottom-auto pointer-coarse:w-24 md:pointer-coarse:top-80 md:pointer-coarse:w-40"
+          class="absolute bottom-6 left-4 w-40 border-4 border-black bg-neo-black shadow-hard-sm md:w-40 lg:w-64 pointer-coarse:top-60 pointer-coarse:bottom-auto pointer-coarse:w-24 md:pointer-coarse:top-80 md:pointer-coarse:w-40"
         >
           <p class="bg-neo-yellow px-2 py-0.5 text-center font-mono text-xs font-bold text-black">BOOST</p>
           <div id="city-meter" class="h-6 origin-left bg-neo-pink"></div>
