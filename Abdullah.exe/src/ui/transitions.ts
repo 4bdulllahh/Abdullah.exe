@@ -1,6 +1,8 @@
 import { reduceMotion } from '../lib/motion';
+import { pauseScroll, scrollToElement } from './scroll';
 
-const COVER_MS = 250; // The curtain needs 220 ms to cover the screen.
+const COVER_MS = 600; // The last slab lands after 580 ms.
+const BOOT_LINES = ['Stacking blocks', 'Painting it loud', 'Hiding a secret', 'Ready'];
 const root = document.documentElement;
 const pagePath = (path: string) => path.replace(/\/index\.html$/, '/');
 
@@ -13,6 +15,8 @@ export function playBoot(): Promise<boolean> {
   }
   const fill = document.getElementById('boot-bar-fill');
   const counter = document.getElementById('boot-counter');
+  const line = document.getElementById('boot-line');
+  pauseScroll(true);
 
   return new Promise((done) => {
     let progress = 0;
@@ -20,10 +24,13 @@ export function playBoot(): Promise<boolean> {
       progress = Math.min(100, progress + Math.random() * 18 + 6);
       if (fill) fill.style.width = `${progress}%`;
       if (counter) counter.textContent = `${String(Math.floor(progress)).padStart(3, '0')}%`;
+      if (line) line.textContent = BOOT_LINES[Math.floor(progress / 34)] ?? '';
       if (progress < 100) return;
+      if (line) line.textContent = BOOT_LINES.at(-1) ?? '';
       window.clearInterval(timer);
       window.setTimeout(() => {
         preloader.classList.add('booted');
+        pauseScroll(false);
         window.setTimeout(() => {
           root.classList.remove('boot-active');
           preloader.remove();
@@ -51,22 +58,22 @@ export function initPageTransitions(skipArrival: boolean) {
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     if (link.origin !== location.origin) return;
     if (link.hash && pagePath(link.pathname) === pagePath(location.pathname)) {
-      const target = document.querySelector(link.hash);
+      const target = document.querySelector<HTMLElement>(link.hash);
       if (!target) return;
       event.preventDefault();
       history.pushState(null, '', link.hash);
-      target.scrollIntoView();
+      scrollToElement(target);
       return;
     }
 
     event.preventDefault();
-    // Snap the curtain below the screen first, so it always fills from the bottom up.
+    // Put the slabs back below the screen without animating, so they always rise.
+    root.classList.remove('transition-page');
     curtain.classList.remove('is-leaving');
-    curtain.style.transition = 'none';
-    curtain.style.transform = 'translateY(100%)';
+    const slabs = [...curtain.querySelectorAll('i')];
+    for (const slab of slabs) slab.style.transition = 'none';
     void curtain.offsetHeight;
-    curtain.style.transition = '';
-    curtain.style.transform = '';
+    for (const slab of slabs) slab.style.transition = '';
     curtain.classList.add('is-covering');
     window.setTimeout(() => location.assign(link.href), COVER_MS);
   });
@@ -74,6 +81,7 @@ export function initPageTransitions(skipArrival: boolean) {
   // Coming back with the browser's Back button can restore a half-covered page.
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
+    root.classList.add('transition-page');
     curtain.classList.remove('is-covering');
     curtain.classList.add('is-leaving');
   });

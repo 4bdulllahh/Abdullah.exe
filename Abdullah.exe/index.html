@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,27 +31,24 @@
   </head>
 
   <body class="font-display text-ink antialiased selection:bg-neo-black selection:text-neo-yellow">
-    <!-- ============ BOOT SEQUENCE ============ -->
+    <!-- ============ LOADING SCREEN ============ -->
     <div id="preloader" aria-hidden="true">
-      <div class="relative z-10 flex w-full flex-col items-center px-6 text-center">
-        <!-- The caret is absolutely positioned so it blinks beside the name
-                 without nudging the name off-centre. -->
+      <div class="shutter"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="boot-inner relative z-10 flex w-full flex-col items-center px-6 text-center">
         <div
-          class="relative inline-block text-[12vw] leading-[0.85] font-black tracking-tighter whitespace-nowrap text-white uppercase md:text-[8vw]"
+          class="boot-name loud-3d text-[12vw] leading-none font-black tracking-tighter whitespace-nowrap text-white md:text-[9vw]"
         >
-          Abdullah<span class="text-neo-green">.exe</span
-          ><span class="boot-caret absolute bottom-0 left-full text-neo-green">_</span>
+          <b style="--i: 0">A</b><b style="--i: 1">B</b><b style="--i: 2">D</b><b style="--i: 3">U</b
+          ><b style="--i: 4">L</b><b style="--i: 5">L</b><b style="--i: 6">A</b><b style="--i: 7">H</b
+          ><b style="--i: 8" class="text-neo-green">.</b><b style="--i: 9" class="text-neo-green">E</b
+          ><b style="--i: 10" class="text-neo-green">X</b><b style="--i: 11" class="text-neo-green">E</b>
         </div>
-
-        <div class="w-full max-w-3xl">
-          <div class="mt-10 h-6 w-full border-4 border-white bg-black">
+        <div class="mt-12 w-full max-w-3xl">
+          <div class="h-9 w-full border-4 border-white bg-black p-1">
             <div id="boot-bar-fill" class="h-full bg-neo-green"></div>
           </div>
-
-          <div
-            class="mt-4 flex justify-between font-mono text-xs font-bold text-gray-400 uppercase md:text-sm"
-          >
-            <span>Loading system<span class="boot-caret">…</span></span>
+          <div class="mt-4 flex justify-between font-mono text-sm font-bold text-white uppercase">
+            <span id="boot-line">Stacking blocks</span>
             <span id="boot-counter" class="text-neo-green">000%</span>
           </div>
         </div>
@@ -1102,6 +1099,7 @@
       </div>
 
       <div
+        data-cursor="DRAG"
         class="cert-rail px-4 md:px-[max(1rem,calc((100vw-80rem)/2))]"
         role="region"
         aria-label="Certificates carousel"

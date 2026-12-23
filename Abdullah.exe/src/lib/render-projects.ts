@@ -29,7 +29,7 @@ export function projectCard(project: Project) {
   );
   return `
 <article data-stack="${kinds.join(' ')}" ${accent(project)} class="reveal project-card tilt group border-4 border-line bg-surface shadow-hard transition-all hover:shadow-hard-xl">
-  <div class="relative flex aspect-video items-center justify-center overflow-hidden border-b-4 border-line bg-neo-black">${picture(project)}</div>
+  <div data-cursor="LOOK" class="relative flex aspect-video items-center justify-center overflow-hidden border-b-4 border-line bg-neo-black">${picture(project)}</div>
   <div class="flex flex-1 flex-col p-6">
     ${featured ? '<span class="mb-3 inline-block self-start border-2 border-line bg-(--accent) px-2 py-1 font-mono text-[10px] font-black text-black uppercase">Featured</span>' : ''}
     <h3 class="glitch-hover mb-1 text-3xl font-black uppercase">${escapeHtml(name)}</h3>
@@ -50,7 +50,7 @@ export function featuredCard(project: Project) {
   const { name, tagline, stack, links } = project;
   return `
 <article ${accent(project)} class="reveal project-card tilt group border-4 border-line bg-surface p-4 shadow-hard">
-  <div class="relative mb-6 flex aspect-video items-center justify-center overflow-hidden border-2 border-line bg-black">${picture(project)}</div>
+  <div data-cursor="LOOK" class="relative mb-6 flex aspect-video items-center justify-center overflow-hidden border-2 border-line bg-black">${picture(project)}</div>
   <div class="project-card-footer flex items-start justify-between gap-4">
     <div>
       <h3 class="glitch-hover mb-2 text-3xl font-black uppercase">${escapeHtml(name)}</h3>

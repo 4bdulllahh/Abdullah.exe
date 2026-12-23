@@ -1,13 +1,17 @@
 import { initCertRail } from './ui/cert-rail';
 import { initContactForm } from './ui/contact-form';
 import { initCursor } from './ui/cursor';
+import { initLeanAway } from './ui/lean-away';
 import { initMobileMenu, initProgressBar, initProjectFilter, initReveal } from './ui/page';
+import { initSmoothScroll } from './ui/scroll';
 import { initTheme } from './ui/theme';
 import { initTilt } from './ui/tilt';
 import { initPageTransitions, playBoot } from './ui/transitions';
 
 initTheme();
+initSmoothScroll();
 initCursor();
+initLeanAway();
 initReveal();
 initProgressBar();
 initMobileMenu();

@@ -110,12 +110,6 @@
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: none;
-  }
-}
-
 /* A solid 3D block: eight stacked slices from the face to --depth, drawn towards (--lx, --ly). */
 @utility extrude {
   --slice: calc(var(--depth) / 8);
@@ -206,37 +200,43 @@ body {
   background-color: #ff70a6;
 }
 
-/* Touch devices get the real cursor back - there is no pointer to replace. */
-@media (hover: none), (pointer: coarse) {
-  body {
-    cursor: auto;
-  }
-
-  #cursor {
-    display: none !important;
-  }
+/* Hides the normal pointer once ui/cursor.ts has taken over. Touch screens never get here. */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
 }
 
-/* --------------------------------------------------------------------------
-   Custom Cursor
-   -------------------------------------------------------------------------- */
 #cursor {
-  pointer-events: none;
   position: fixed;
-  z-index: 9999;
-  mix-blend-mode: difference;
-  transition:
-    width 0.2s,
-    height 0.2s,
-    background-color 0.2s,
-    transform 0.1s;
+  top: 0;
+  left: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid #000;
+  background-color: var(--color-neo-pink);
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform, width, height;
+  transition: background-color 0.15s;
 }
 
-#cursor.is-active {
-  width: 60px;
-  height: 60px;
-  background-color: #fbff48;
-  mix-blend-mode: normal;
+#cursor.is-on {
+  visibility: visible;
+}
+
+#cursor.is-frame {
+  border: 4px solid var(--color-neo-pink);
+  background-color: transparent;
+}
+
+#cursor span {
+  color: #121212;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
 }
 
 /* --------------------------------------------------------------------------
@@ -244,6 +244,7 @@ body {
    -------------------------------------------------------------------------- */
 .marquee-container {
   overflow: hidden;
+  transform: skewX(var(--skew, 0deg));
 }
 
 .marquee-content {
@@ -354,11 +355,61 @@ body {
 }
 
 /* ==========================================================================
-   BOOT SEQUENCE (index.html only)
+   LOADING SCREEN AND PAGE CHANGES
+   Both use a shutter: six black slabs with neon edges that rise one after another.
    ========================================================================== */
-/* Hidden by default. An inline <head> script adds .boot-active to <html> only
-   when JS is running and the session hasn't seen the boot yet - so a visitor
-   with JS off never meets a black screen they can't dismiss. */
+.loud-3d {
+  text-shadow:
+    1px 1px 0 #a855f7,
+    2px 2px 0 #a855f7,
+    3px 3px 0 #a855f7,
+    4px 4px 0 #a855f7,
+    5px 5px 0 #a855f7,
+    6px 6px 0 #a855f7,
+    7px 7px 0 #a855f7,
+    8px 8px 0 #a855f7;
+}
+
+.shutter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.shutter i {
+  flex: 1;
+  margin-right: -1px; /* No hairline gaps between slabs. */
+  border-block: 14px solid var(--edge);
+  background-color: #121212;
+  transition: translate 0.38s cubic-bezier(0.76, 0, 0.24, 1);
+  translate: 0 var(--y, 0);
+}
+
+.shutter i:nth-child(1) {
+  --edge: #fbff48;
+}
+.shutter i:nth-child(2) {
+  --edge: #ff70a6;
+  transition-delay: 0.04s;
+}
+.shutter i:nth-child(3) {
+  --edge: #33ff57;
+  transition-delay: 0.08s;
+}
+.shutter i:nth-child(4) {
+  --edge: #3b82f6;
+  transition-delay: 0.12s;
+}
+.shutter i:nth-child(5) {
+  --edge: #ff9f1c;
+  transition-delay: 0.16s;
+}
+.shutter i:nth-child(6) {
+  --edge: #ff2a2a;
+  transition-delay: 0.2s;
+}
+
+/* boot.js adds .boot-active only when JavaScript runs, so nobody gets stuck behind this screen. */
 #preloader {
   display: none;
 }
@@ -368,48 +419,43 @@ body {
   inset: 0;
   z-index: 10000;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background-color: #121212;
-  transform: translateY(0);
-  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  overflow: hidden;
 }
 
-.boot-active #preloader.booted {
-  transform: translateY(-100%);
-  pointer-events: none;
-}
-
-/* While the boot sequence owns the screen, keep the page behind it still. */
 .boot-active body {
   overflow: hidden;
 }
 
-/* Faint terminal grid behind the boot text, matching the tech-stack section. */
-#preloader::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.2;
-  background-image:
-    linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px);
-  background-size: 40px 40px;
+.boot-inner {
+  transition:
+    translate 0.4s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.3s;
 }
 
-.boot-caret {
-  animation: boot-blink 0.8s steps(1) infinite;
+#preloader.booted {
+  pointer-events: none;
 }
 
-@keyframes boot-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
+#preloader.booted .shutter {
+  --y: -105%;
+}
 
-  50%,
-  100% {
-    opacity: 0;
+#preloader.booted .boot-inner {
+  opacity: 0;
+  translate: 0 -30vh;
+}
+
+.boot-name b {
+  display: inline-block;
+  animation: boot-drop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: calc(var(--i) * 0.05s);
+}
+
+@keyframes boot-drop {
+  from {
+    rotate: -25deg;
+    translate: 0 -70vh;
   }
 }
 
@@ -418,51 +464,55 @@ body {
   transition: width 0.12s linear;
 }
 
-/* ==========================================================================
-   PAGE TRANSITION CURTAIN
-   Fills bottom -> top on leave, continues up and off-screen on arrival.
-   ========================================================================== */
 #page-transition {
   position: fixed;
   inset: 0;
   z-index: 9998;
   display: flex;
+  visibility: hidden;
   align-items: center;
   justify-content: center;
-  background-color: #121212;
-  transform: translateY(100%);
+  overflow: hidden;
   pointer-events: none;
-  will-change: transform;
 }
 
-#page-transition::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.2;
-  background-image:
-    linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px);
-  background-size: 40px 40px;
+#page-transition .shutter {
+  --y: 105%;
 }
 
-/* Sub-pages render with the curtain already down so there is no white flash
-   between the old page unloading and the new one painting. */
-.transition-page #page-transition {
-  transform: translateY(0);
+#page-transition > span {
+  opacity: 0;
+  transition: opacity 0.15s 0.2s;
 }
 
-/* Covering the screen, on the way in. */
+/* A new page starts covered, so there is no flash between the two pages. */
+.transition-page #page-transition,
+#page-transition.is-covering,
+#page-transition.is-leaving {
+  visibility: visible;
+}
+
+.transition-page #page-transition .shutter,
+#page-transition.is-covering .shutter {
+  --y: 0%;
+}
+
+.transition-page #page-transition > span,
+#page-transition.is-covering > span {
+  opacity: 1;
+}
+
 #page-transition.is-covering {
-  transform: translateY(0);
-  transition: transform 0.22s cubic-bezier(0.76, 0, 0.24, 1);
   pointer-events: all;
 }
 
-/* Sweeping up and away, on arrival. */
-#page-transition.is-leaving {
-  transform: translateY(-100%);
-  transition: transform 0.25s cubic-bezier(0.76, 0, 0.24, 1);
-  pointer-events: none;
+.transition-page #page-transition.is-leaving .shutter {
+  --y: -105%;
+}
+
+.transition-page #page-transition.is-leaving > span {
+  opacity: 0;
+  transition-delay: 0s;
 }
 
 /* ==========================================================================

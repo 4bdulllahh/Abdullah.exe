@@ -28,8 +28,8 @@ carry on with the next milestone. The plan below is approved, including pushing 
 | M2 | Vite and TypeScript base, same look | M | Done |
 | M3 | All projects in one list, plus the new ones | M | Done |
 | M4 | Design base: 3D blocks, light and dark | M | Done |
-| M5 | Cursor, leaning buttons, smooth scroll, loading screen | M | Next |
-| M6 | Smashable 3D headline. **Stop for review** | M | |
+| M5 | Cursor, leaning buttons, smooth scroll, loading screen | M | Done |
+| M6 | Smashable 3D headline. **Stop for review** | M | Next |
 | M7 | Main page shortened | M | |
 | M8 | Works page | M | |
 | M9 | About, Skills and Logs | M | |
